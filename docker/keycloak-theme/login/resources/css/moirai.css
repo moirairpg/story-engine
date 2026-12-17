@@ -1,0 +1,230 @@
+/* Same look as AuthScreenLayout in moirai-ui. The colours come from its index.css. */
+:root {
+    --moirai-background: 0 0% 100%;
+    --moirai-foreground: 222.2 84% 4.9%;
+    --moirai-card: 0 0% 100%;
+    --moirai-primary: 221.2 83.2% 53.3%;
+    --moirai-primary-foreground: 210 40% 98%;
+    --moirai-muted-foreground: 215.4 16.3% 46.9%;
+    --moirai-accent: 210 40% 96.1%;
+    --moirai-border: 214.3 31.8% 91.4%;
+    --moirai-error: 0 72% 45%;
+    --moirai-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root.pf-v5-theme-dark {
+    --moirai-background: 220 5% 8%;
+    --moirai-foreground: 210 10% 93%;
+    --moirai-card: 220 5% 12%;
+    --moirai-primary: 220 10% 55%;
+    --moirai-primary-foreground: 220 5% 8%;
+    --moirai-muted-foreground: 220 5% 65%;
+    --moirai-accent: 220 5% 22%;
+    --moirai-border: 220 5% 20%;
+    --moirai-error: 0 80% 72%;
+}
+
+.login-pf body {
+    --pf-v5-global--FontFamily--text: var(--moirai-font);
+    --pf-v5-global--FontFamily--heading: var(--moirai-font);
+    --pf-v5-global--link--Color: hsl(var(--moirai-primary));
+    --pf-v5-global--link--Color--hover: hsl(var(--moirai-primary));
+    background: url("../img/background.jpg") no-repeat center / cover fixed;
+    color: hsl(var(--moirai-foreground));
+    font-family: var(--moirai-font);
+}
+
+/* Card */
+.pf-v5-c-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.pf-v5-c-login__container {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 28rem;
+    margin: 0;
+    padding: 2rem;
+    border: 1px solid hsl(var(--moirai-border));
+    border-radius: 0.5rem;
+    background: hsl(var(--moirai-card) / 0.9);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.pf-v5-c-login__main {
+    margin: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pf-v5-c-login__header,
+.pf-v5-c-login__main-header,
+.pf-v5-c-login__main-body,
+.pf-v5-c-login__main-footer {
+    padding: 0;
+}
+
+/* Logo in place of the realm name */
+#kc-header-wrapper {
+    width: 4rem;
+    height: 4rem;
+    margin: 0 auto 1rem;
+    border-radius: 0.5rem;
+    background: url("../img/logo.png") center / cover;
+    font-size: 0;
+}
+
+.pf-v5-c-login__main-header {
+    display: block;
+    margin-bottom: 1.5rem;
+    border-top: 0;
+    text-align: center;
+}
+
+#kc-page-title {
+    color: hsl(var(--moirai-foreground));
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 2rem;
+}
+
+/* Fields */
+.pf-v5-c-form {
+    --pf-v5-c-form--GridGap: 1rem;
+}
+
+.pf-v5-c-form__label-text {
+    color: hsl(var(--moirai-foreground));
+    font-weight: 500;
+}
+
+.pf-v5-c-form-control {
+    --pf-v5-c-form-control--before--BorderWidth: 0;
+    --pf-v5-c-form-control--after--BorderBottomWidth: 0;
+    border: 1px solid hsl(var(--moirai-border));
+    border-radius: 0.375rem;
+    background: hsl(var(--moirai-background));
+    font-size: 0.875rem;
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after {
+    border: 0;
+}
+
+.pf-v5-c-form-control > input {
+    border-radius: inherit;
+    outline: none;
+    color: hsl(var(--moirai-foreground));
+}
+
+.pf-v5-c-form-control > input:-webkit-autofill {
+    box-shadow: inset 0 0 0 100px hsl(var(--moirai-background));
+    -webkit-text-fill-color: hsl(var(--moirai-foreground));
+}
+
+.pf-v5-c-form-control:focus-within {
+    border-color: hsl(var(--moirai-primary));
+    box-shadow: 0 0 0 1px hsl(var(--moirai-primary));
+}
+
+.pf-v5-c-form-control.pf-m-error {
+    border-color: hsl(var(--moirai-error));
+}
+
+.pf-v5-c-helper-text__item-text.pf-m-error,
+.pf-v5-c-form__label-required {
+    color: hsl(var(--moirai-error));
+}
+
+/* The password field and its show button read as one field */
+.pf-v5-c-input-group > * + * {
+    border: 0;
+}
+
+.pf-v5-c-input-group__item.pf-m-fill .pf-v5-c-form-control {
+    border-radius: 0.375rem 0 0 0.375rem;
+}
+
+.pf-v5-c-input-group__item.pf-m-fill .pf-v5-c-form-control:not(:focus-within) {
+    border-right-color: transparent;
+}
+
+.pf-v5-c-button.pf-m-control {
+    height: 100%;
+    border: 1px solid hsl(var(--moirai-border));
+    border-left: 0;
+    border-radius: 0 0.375rem 0.375rem 0;
+    background: hsl(var(--moirai-background));
+    color: hsl(var(--moirai-muted-foreground));
+}
+
+.pf-v5-c-button.pf-m-control::after {
+    border: 0;
+}
+
+/* Buttons */
+.pf-v5-c-button.pf-m-primary,
+.pf-v5-c-button.pf-m-secondary {
+    padding: 0.625rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+}
+
+.pf-v5-c-button.pf-m-primary {
+    background: hsl(var(--moirai-primary));
+    color: hsl(var(--moirai-primary-foreground));
+}
+
+.pf-v5-c-button.pf-m-primary:hover {
+    background: hsl(var(--moirai-primary) / 0.9);
+}
+
+.pf-v5-c-button.pf-m-secondary {
+    border: 1px solid hsl(var(--moirai-muted-foreground) / 0.5);
+    background: transparent;
+    color: hsl(var(--moirai-foreground));
+}
+
+.pf-v5-c-button.pf-m-secondary:hover {
+    background: hsl(var(--moirai-accent) / 0.5);
+}
+
+.pf-v5-c-button.pf-m-secondary::after {
+    border: 0;
+}
+
+.pf-v5-c-button:focus-visible,
+a:focus-visible {
+    outline: 2px solid hsl(var(--moirai-primary));
+    outline-offset: 2px;
+}
+
+/* Messages and footer */
+.pf-v5-c-alert {
+    border-radius: 0.375rem;
+}
+
+.pf-v5-c-login__main-footer-band {
+    padding: 1rem 0 0;
+    background: transparent;
+    text-align: center;
+}
+
+.pf-v5-c-login__main-footer-band a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.moirai-footer {
+    margin: 1.5rem 0 0;
+    color: hsl(var(--moirai-muted-foreground));
+    font-size: 0.875rem;
+    text-align: center;
+}

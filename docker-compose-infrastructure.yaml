@@ -5,7 +5,7 @@ services:
     restart: always
     container_name: postgresql
     hostname: postgresql
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     networks:
       - moirai_network
     ports:
@@ -58,18 +58,38 @@ services:
       mc anonymous set public minio/moirai;
       exit 0;
       "
-  discord-mock:
+  keycloak:
     restart: always
-    container_name: discord-mock
-    hostname: discord-mock
-    image: wiremock/wiremock:3.13.2
+    container_name: keycloak
+    hostname: keycloak
+    image: quay.io/keycloak/keycloak:26.8.3
+    command: start-dev --import-realm
+    networks:
+      - moirai_network
+    environment:
+      KC_HOSTNAME: http://localhost:8081
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+      - ./docker/keycloak:/opt/keycloak/data/import:ro
+      - ./docker/keycloak-theme:/opt/keycloak/themes/moirai:ro
+  discord-proxy:
+    restart: always
+    container_name: discord-proxy
+    hostname: discord-proxy
+    image: nginx:1.30.9-alpine
+    depends_on:
+      - keycloak
     networks:
       - moirai_network
     ports:
       - "8081:8080"
     volumes:
-      - ./docker/wiremock:/home/wiremock
+      - ./docker/discord-proxy/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/discord-proxy/discord.js:/etc/nginx/discord.js:ro
 
 volumes:
+  keycloak_data:
   minio_data:
   postgresql_data:
