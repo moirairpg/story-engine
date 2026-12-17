@@ -73,6 +73,7 @@ services:
     volumes:
       - keycloak_data:/opt/keycloak/data
       - ./docker/keycloak:/opt/keycloak/data/import:ro
+      - ./docker/keycloak-theme:/opt/keycloak/themes/moirai:ro
   discord-proxy:
     restart: always
     container_name: discord-proxy

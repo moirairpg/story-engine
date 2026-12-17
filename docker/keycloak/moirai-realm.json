@@ -2,6 +2,7 @@
   "realm": "moirai",
   "enabled": true,
   "displayName": "MoirAI (local)",
+  "loginTheme": "moirai",
   "sslRequired": "none",
   "registrationAllowed": true,
   "verifyEmail": false,
@@ -30,6 +31,17 @@
       "defaultClientScopes": ["basic", "profile", "email"],
       "optionalClientScopes": [],
       "protocolMappers": [
+        {
+          "name": "own-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "moirai",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        },
         {
           "name": "discord-id",
           "protocol": "openid-connect",
@@ -112,7 +124,7 @@
       "username": "service-account-moirai-user-lookup",
       "enabled": true,
       "serviceAccountClientId": "moirai-user-lookup",
-      "clientRoles": { "realm-management": ["view-users"] }
+      "clientRoles": { "realm-management": ["view-users", "manage-users"] }
     }
   ]
 }

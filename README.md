@@ -34,7 +34,7 @@ MoirAI uses Discord exclusively for user authentication. Users sign up and sign 
 
 **Local development.** No Discord application is needed. `docker-compose-infrastructure.yaml` starts Keycloak behind a small proxy on port 8081, which answers at Discord's addresses, so the engine's login code is the same as in production. Run the engine with the `local` Spring profile (`SPRING_PROFILES_ACTIVE=local`), which sets everything login and the database need: leave `AUTHORIZE_URL`, the `DISCORD_*` and the `POSTGRES_*` variables unset.
 
-Then sign in from the web UI as `alice`, `bob` or `carol`, who is an admin (the password is the username). They already have MoirAI accounts. To test signing up, register a new account on Keycloak's page. Use a private window or a separate browser profile for each account you want signed in at the same time. Never use this profile outside local development.
+Then sign in from the web UI as `alice`, `bob` or `carol`, who is an admin (the password is the username). They already have MoirAI accounts. To test signing up, click **Sign up** and fill in the registration form. To switch accounts, sign out first; to use two at once, open a private window or a separate browser profile for each. Never use this profile outside local development.
 
 **With Discord.** Create an application in the Discord Developer dashboard and register two OAuth2 redirect URIs, one for signing up and one for signing in, pointing at the engine's callbacks through the same host that serves the web UI. Use the same two URIs for the redirect URL variables, set `AUTHORIZE_URL` to `https://discord.com/oauth2/authorize`, leave `DISCORD_API_BASE_URL` unset, and use the application's client ID, client secret and bot token.
 
