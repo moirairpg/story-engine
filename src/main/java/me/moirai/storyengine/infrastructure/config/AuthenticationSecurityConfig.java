@@ -82,7 +82,9 @@ public class AuthenticationSecurityConfig {
         configuration.setAllowedOrigins(List.of(allowedOrigins));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of(allowedHeaders));
-        configuration.setExposedHeaders(List.of(AuthenticationFilter.SESSION_RENEWED_HEADER));
+        configuration.setExposedHeaders(List.of(
+                AuthenticationFilter.SESSION_RENEWED_HEADER,
+                AuthenticationFilter.ACCOUNT_DEACTIVATED_HEADER));
         configuration.setAllowCredentials(true);
 
         var source = new UrlBasedCorsConfigurationSource();

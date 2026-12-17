@@ -92,6 +92,10 @@ public class User extends Asset {
         domainEvents.add(new UserDeletedEvent(this.id, this.publicId, this.username.getName()));
     }
 
+    public void communicateUserDeactivated() {
+        domainEvents.add(new UserDeactivatedEvent(this.id));
+    }
+
     public Long getId() {
         return id;
     }

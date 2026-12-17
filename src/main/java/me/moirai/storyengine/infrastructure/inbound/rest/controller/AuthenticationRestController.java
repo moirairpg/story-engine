@@ -60,6 +60,7 @@ public class AuthenticationRestController extends SecurityContextAware {
     private final String logoutPath;
     private final String signupPath;
     private final String notRegisteredPath;
+    private final String deactivatedPath;
     private final DiscordAuthenticationPort discordAuthenticationPort;
     private final QueryRunner queryRunner;
     private final CommandRunner commandRunner;
@@ -77,6 +78,7 @@ public class AuthenticationRestController extends SecurityContextAware {
             @Value("${moirai.security.redirect-path.logout}") String logoutPath,
             @Value("${moirai.security.redirect-path.signup}") String signupPath,
             @Value("${moirai.security.redirect-path.not-registered}") String notRegisteredPath,
+            @Value("${moirai.security.redirect-path.deactivated}") String deactivatedPath,
             DiscordAuthenticationPort discordAuthenticationPort,
             QueryRunner queryRunner,
             CommandRunner commandRunner,
@@ -93,6 +95,7 @@ public class AuthenticationRestController extends SecurityContextAware {
         this.failPath = failPath;
         this.signupPath = signupPath;
         this.notRegisteredPath = notRegisteredPath;
+        this.deactivatedPath = deactivatedPath;
         this.discordAuthenticationPort = discordAuthenticationPort;
         this.queryRunner = queryRunner;
         this.commandRunner = commandRunner;
@@ -136,6 +139,11 @@ public class AuthenticationRestController extends SecurityContextAware {
             return;
         }
 
+        if (!authenticatedUser.isActive()) {
+            response.sendRedirect(deactivatedPath);
+            return;
+        }
+
         handleSessionAuthentication(response, authenticatedUser, successPath);
     }
 
@@ -155,6 +163,12 @@ public class AuthenticationRestController extends SecurityContextAware {
         }
 
         var authenticatedUser = commandRunner.run(new AuthenticateUser(code, signUpRedirectUri));
+
+        if (authenticatedUser.isRegistered() && !authenticatedUser.isActive()) {
+            response.sendRedirect(deactivatedPath);
+            return;
+        }
+
         var redirectPath = authenticatedUser.isRegistered() ? successPath : signupPath;
 
         handleSessionAuthentication(response, authenticatedUser, redirectPath);

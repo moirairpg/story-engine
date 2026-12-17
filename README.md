@@ -50,7 +50,7 @@ You will need your OpenAI API key and, outside local development, your Discord O
     - `DISCORD_BOT_SIGNIN_REDIRECT_URL` — your Discord OAuth2 redirect URI for signing in
     - `DISCORD_BOT_SIGNUP_REDIRECT_URL` — your Discord OAuth2 redirect URI for signing up
     - `AUTHORIZE_URL` — the authorize page users are sent to when they sign in or sign up (`https://discord.com/oauth2/authorize`)
-    - `AUTH_SUCCESS_REDIRECT_URL`, `AUTH_FAIL_REDIRECT_URL`, `AUTH_LOGOUT_REDIRECT_URL`, `AUTH_SIGNUP_REDIRECT_URL`, `AUTH_NOT_REGISTERED_REDIRECT_URL` — the web UI pages users land on after each authentication step
+    - `AUTH_SUCCESS_REDIRECT_URL`, `AUTH_FAIL_REDIRECT_URL`, `AUTH_LOGOUT_REDIRECT_URL`, `AUTH_SIGNUP_REDIRECT_URL`, `AUTH_NOT_REGISTERED_REDIRECT_URL`, `AUTH_DEACTIVATED_REDIRECT_URL` — the web UI pages users land on after each authentication step
     - `ALLOWED_ORIGINS` — the web UI's origin (e.g. `http://localhost:5173`); only pages from it may send changes
     - `ALLOWED_HEADERS` — headers allowed in CORS requests (e.g. `Content-Type`)
     - `OPENAI_API_TOKEN` — your OpenAI API key

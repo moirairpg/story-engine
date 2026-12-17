@@ -101,6 +101,7 @@ public class DiscordAuthenticationAdapter implements DiscordAuthenticationPort {
                 response.refreshToken(),
                 response.scope(),
                 response.tokenType(),
+                false,
                 false);
     }
 

@@ -143,6 +143,42 @@ public class AuthenticateUserHandlerTest {
         assertThat(requestCaptor.getValue().getRedirectUri()).isEqualTo(REDIRECT_URI);
     }
 
+    @Test
+    public void shouldReportActiveWhenTheAccountIsActive() {
+
+        // Given
+        var user = UserFixture.player().build();
+
+        when(discordAuthenticationPort.authenticate(any())).thenReturn(authResult());
+        when(discordAuthenticationPort.getLoggedUser(anyString())).thenReturn(discordUserData(user.getDiscordId()));
+        when(repository.findByDiscordId(anyString())).thenReturn(Optional.of(user));
+
+        // When
+        var result = handler.handle(new AuthenticateUser("12345", REDIRECT_URI));
+
+        // Then
+        assertThat(result.isActive()).isTrue();
+    }
+
+    @Test
+    public void shouldReportRegisteredButNotActiveWhenTheAccountIsDeactivated() {
+
+        // Given
+        var user = UserFixture.player().build();
+        user.updateActiveState(false, "requesting.admin");
+
+        when(discordAuthenticationPort.authenticate(any())).thenReturn(authResult());
+        when(discordAuthenticationPort.getLoggedUser(anyString())).thenReturn(discordUserData(user.getDiscordId()));
+        when(repository.findByDiscordId(anyString())).thenReturn(Optional.of(user));
+
+        // When
+        var result = handler.handle(new AuthenticateUser("12345", REDIRECT_URI));
+
+        // Then
+        assertThat(result.isRegistered()).isTrue();
+        assertThat(result.isActive()).isFalse();
+    }
+
     private DiscordUserDataResponse discordUserData(String discordId) {
 
         return new DiscordUserDataResponse(
@@ -163,6 +199,7 @@ public class AuthenticateUserHandlerTest {
                 "token",
                 "scope",
                 "type",
+                false,
                 false);
     }
 }

@@ -19,6 +19,7 @@ public class WorldPermissionReaderImpl implements WorldPermissionReader {
             SELECT u.public_id    AS user_id,
                    u.username     AS username,
                    u.display_name AS display_name,
+                   u.is_active    AS is_active,
                    wp.permission  AS permission
               FROM world_permissions wp
                    JOIN world w       ON w.id = wp.world_id
@@ -51,6 +52,7 @@ public class WorldPermissionReaderImpl implements WorldPermissionReader {
                 rs.getObject("user_id", UUID.class),
                 rs.getString("username"),
                 rs.getString("display_name"),
-                PermissionLevel.valueOf(rs.getString("permission")));
+                PermissionLevel.valueOf(rs.getString("permission")),
+                rs.getBoolean("is_active"));
     }
 }

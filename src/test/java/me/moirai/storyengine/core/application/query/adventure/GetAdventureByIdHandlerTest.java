@@ -160,6 +160,7 @@ public class GetAdventureByIdHandlerTest {
                 playerId,
                 "john.doe",
                 "Johnny the Bold",
+                false,
                 "Volin Habar",
                 CharacterClass.PALADIN,
                 "characters/image-key.png",
@@ -180,6 +181,7 @@ public class GetAdventureByIdHandlerTest {
         assertThat(result.roster().getFirst().playerCharacterId()).isEqualTo(characterId);
         assertThat(result.roster().getFirst().playerUsername()).isEqualTo("john.doe");
         assertThat(result.roster().getFirst().playerDisplayName()).isEqualTo("Johnny the Bold");
+        assertThat(result.roster().getFirst().isPlayerActive()).isFalse();
         assertThat(result.roster().getFirst().characterClass()).isEqualTo(CharacterClass.PALADIN);
         assertThat(result.roster().getFirst().imageUrl()).isEqualTo("http://image.url");
         assertThat(result.roster().getFirst().uiImagePositionX()).isEqualTo(0.25);

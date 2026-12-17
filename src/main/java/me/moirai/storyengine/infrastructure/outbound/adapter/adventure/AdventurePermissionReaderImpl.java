@@ -19,6 +19,7 @@ public class AdventurePermissionReaderImpl implements AdventurePermissionReader 
             SELECT u.public_id    AS user_id,
                    u.username     AS username,
                    u.display_name AS display_name,
+                   u.is_active    AS is_active,
                    ap.permission  AS permission
               FROM adventure_permissions ap
                    JOIN adventure a   ON a.id = ap.adventure_id
@@ -51,6 +52,7 @@ public class AdventurePermissionReaderImpl implements AdventurePermissionReader 
                 rs.getObject("user_id", UUID.class),
                 rs.getString("username"),
                 rs.getString("display_name"),
-                PermissionLevel.valueOf(rs.getString("permission")));
+                PermissionLevel.valueOf(rs.getString("permission")),
+                rs.getBoolean("is_active"));
     }
 }

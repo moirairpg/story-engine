@@ -212,6 +212,21 @@ public class UserTest {
         assertThat(user.getBio()).isNull();
     }
 
+    @Test
+    public void shouldEmitUserDeactivatedEventWhenDeactivationIsCommunicated() {
+
+        // given
+        var user = userWithId();
+
+        // when
+        user.communicateUserDeactivated();
+
+        // then
+        var event = (UserDeactivatedEvent) user.drainEvents().getFirst();
+
+        assertThat(event.getUserId()).isEqualTo(NUMERIC_ID);
+    }
+
     private User userWithId() {
 
         var user = UserFixture.player().build();

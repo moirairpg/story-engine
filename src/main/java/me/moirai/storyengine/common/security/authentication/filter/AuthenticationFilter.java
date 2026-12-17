@@ -19,6 +19,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import me.moirai.storyengine.common.exception.AccountDeactivatedException;
 import me.moirai.storyengine.common.exception.AuthenticationFailedException;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
 import me.moirai.storyengine.common.security.authentication.MoiraiSecurityContext;
@@ -29,6 +30,7 @@ import me.moirai.storyengine.core.port.inbound.userdetails.AuthenticateUserResul
 public class AuthenticationFilter extends OncePerRequestFilter {
 
     public static final String SESSION_RENEWED_HEADER = "X-Session-Renewed";
+    public static final String ACCOUNT_DEACTIVATED_HEADER = "X-Account-Deactivated";
 
     private static final int HTTP_UNAUTHORIZED = 401;
     private static final String WEBSOCKET_PATH = "/ws";
@@ -83,6 +85,10 @@ public class AuthenticationFilter extends OncePerRequestFilter {
             var authentication = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
 
             SecurityContextHolder.getContext().setAuthentication(authentication);
+        } catch (AccountDeactivatedException e) {
+            response.setHeader(ACCOUNT_DEACTIVATED_HEADER, Boolean.TRUE.toString());
+            response.setStatus(HTTP_UNAUTHORIZED);
+            return;
         } catch (AuthenticationFailedException e) {
             response.setStatus(HTTP_UNAUTHORIZED);
             return;

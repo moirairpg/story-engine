@@ -9,6 +9,7 @@ public record AdventureMembershipSummary(
         UUID playerId,
         String playerUsername,
         String playerDisplayName,
+        boolean isPlayerActive,
         String name,
         CharacterClass characterClass,
         String imageUrl,

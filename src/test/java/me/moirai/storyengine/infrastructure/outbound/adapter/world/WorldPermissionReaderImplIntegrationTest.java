@@ -66,6 +66,29 @@ public class WorldPermissionReaderImplIntegrationTest extends AbstractDatabaseIn
     }
 
     @Test
+    public void getAllByWorldPublicId_whenAMemberIsDeactivated_thenReturnThemAsInactive() {
+
+        // Given
+        var owner = insert(UserFixture.player().username("owner").discordId("world-active-owner").build(), User.class);
+        var deactivated = UserFixture.player().username("member").discordId("world-inactive-member").build();
+        deactivated.updateActiveState(false, "owner");
+        var member = insert(deactivated, User.class);
+
+        var world = WorldFixture.privateWorld()
+                .permissions(new Permission(owner.getId(), PermissionLevel.OWNER))
+                .permissions(new Permission(member.getId(), PermissionLevel.READ))
+                .build();
+
+        insert(world, World.class);
+
+        // When
+        var result = reader.getAllByWorldPublicId(world.getPublicId());
+
+        // Then
+        assertThat(result).extracting(AssetMember::isActive).containsExactly(true, false);
+    }
+
+    @Test
     public void getAllByWorldPublicId_whenWorldHasSeveralNonOwners_thenOrderThemByDisplayName() {
 
         // Given

@@ -9,6 +9,7 @@ import me.moirai.storyengine.common.annotation.Authorize;
 import me.moirai.storyengine.common.annotation.CommandHandler;
 import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
 import me.moirai.storyengine.common.domain.Permission;
+import me.moirai.storyengine.common.exception.AccessDeniedException;
 import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.domain.userdetails.User;
@@ -24,6 +25,7 @@ public class UpdateWorldPermissionsHandler
 
     private static final String WORLD_NOT_FOUND = "World to be shared was not found";
     private static final String USER_NOT_FOUND = "User to be granted access was not found: %s";
+    private static final String USER_DEACTIVATED = "This account is deactivated: %s";
 
     private final WorldRepository repository;
     private final UserRepository userRepository;
@@ -49,6 +51,10 @@ public class UpdateWorldPermissionsHandler
                 .map(member -> {
                     var user = userRepository.findByUsername(member.username())
                             .orElseThrow(() -> new NotFoundException(USER_NOT_FOUND.formatted(member.username())));
+
+                    if (!user.isActive() && !world.canRead(user.getId())) {
+                        throw new AccessDeniedException(USER_DEACTIVATED.formatted(user.getUsername()));
+                    }
 
                     return new Permission(user.getId(), member.level());
                 })
@@ -78,7 +84,8 @@ public class UpdateWorldPermissionsHandler
                             user.getPublicId(),
                             user.getUsername(),
                             user.getDisplayName(),
-                            permission.level());
+                            permission.level(),
+                            user.isActive());
                 })
                 .toList();
     }

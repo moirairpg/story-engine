@@ -11,6 +11,7 @@ import me.moirai.storyengine.common.annotation.CommandHandler;
 import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
 import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
+import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.port.inbound.adventure.InviteUserToAdventure;
 import me.moirai.storyengine.core.port.inbound.adventure.InviteUserToAdventureResult;
 import me.moirai.storyengine.core.port.outbound.adventure.AdventureRepository;
@@ -44,24 +45,31 @@ public class InviteUserToAdventureHandler
         var resolved = userRepository.findAllByUsernameIn(command.inviteeUsernames());
 
         var invited = new ArrayList<String>();
+        var deactivated = new ArrayList<String>();
 
         for (var invitee : resolved) {
+
+            if (!invitee.isActive()) {
+                deactivated.add(invitee.getUsername());
+                continue;
+            }
 
             adventure.invite(invitee.getId(), command.requesterId());
             invited.add(invitee.getUsername());
         }
 
-        var invitedUsernames = invited.stream()
+        var foundUsernames = resolved.stream()
+                .map(User::getUsername)
                 .map(username -> username.toLowerCase(Locale.ROOT))
                 .collect(Collectors.toSet());
 
         var notFound = command.inviteeUsernames().stream()
-                .filter(username -> !invitedUsernames.contains(username.toLowerCase(Locale.ROOT)))
+                .filter(username -> !foundUsernames.contains(username.toLowerCase(Locale.ROOT)))
                 .toList();
 
         adventureRepository.save(adventure);
         adventure.drainEvents().forEach(eventPublisher::publishEvent);
 
-        return new InviteUserToAdventureResult(invited, notFound);
+        return new InviteUserToAdventureResult(invited, notFound, deactivated);
     }
 }

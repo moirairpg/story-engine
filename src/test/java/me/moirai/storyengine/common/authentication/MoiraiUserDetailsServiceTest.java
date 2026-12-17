@@ -16,6 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import me.moirai.storyengine.common.cqs.query.QueryRunner;
 import me.moirai.storyengine.common.enums.Role;
+import me.moirai.storyengine.common.exception.AccountDeactivatedException;
 import me.moirai.storyengine.common.exception.AuthenticationFailedException;
 import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
@@ -67,7 +68,7 @@ public class MoiraiUserDetailsServiceTest {
 
         // Then
         assertThatThrownBy(() -> service.loadUserByUsername(token))
-                .isInstanceOf(AuthenticationFailedException.class);
+                .isInstanceOf(AccountDeactivatedException.class);
     }
 
     @Test
