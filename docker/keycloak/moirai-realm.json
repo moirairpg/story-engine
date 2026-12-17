@@ -1,0 +1,118 @@
+{
+  "realm": "moirai",
+  "enabled": true,
+  "displayName": "MoirAI (local)",
+  "sslRequired": "none",
+  "registrationAllowed": true,
+  "verifyEmail": false,
+  "accessTokenLifespan": 604800,
+  "ssoSessionIdleTimeout": 31536000,
+  "ssoSessionMaxLifespan": 31536000,
+  "clients": [
+    {
+      "clientId": "moirai",
+      "name": "MoirAI",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "moirai-local",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "consentRequired": true,
+      "fullScopeAllowed": false,
+      "redirectUris": [
+        "http://localhost:8080/auth/signin/code",
+        "http://localhost:8080/auth/signup/code"
+      ],
+      "defaultClientScopes": ["basic", "profile", "email"],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "discord-id",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "id",
+            "claim.name": "id",
+            "jsonType.label": "String",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "false",
+            "access.token.claim": "false"
+          }
+        },
+        {
+          "name": "discord-username",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "username",
+            "claim.name": "username",
+            "jsonType.label": "String",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "false",
+            "access.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "moirai-user-lookup",
+      "name": "MoirAI user lookup",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "moirai-user-lookup-local",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": true,
+      "defaultClientScopes": ["basic", "roles", "kc-admin-api"],
+      "optionalClientScopes": []
+    }
+  ],
+  "users": [
+    {
+      "id": "0b7c1c52-6a0e-4c0b-9a53-1f3f5a1d0001",
+      "username": "alice",
+      "email": "alice@dev.local",
+      "emailVerified": true,
+      "firstName": "Alice",
+      "lastName": "Archer",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "alice", "temporary": false }]
+    },
+    {
+      "id": "0b7c1c52-6a0e-4c0b-9a53-1f3f5a1d0002",
+      "username": "bob",
+      "email": "bob@dev.local",
+      "emailVerified": true,
+      "firstName": "Bob",
+      "lastName": "Baker",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "bob", "temporary": false }]
+    },
+    {
+      "id": "0b7c1c52-6a0e-4c0b-9a53-1f3f5a1d0003",
+      "username": "carol",
+      "email": "carol@dev.local",
+      "emailVerified": true,
+      "firstName": "Carol",
+      "lastName": "Carter",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "carol", "temporary": false }]
+    },
+    {
+      "username": "service-account-moirai-user-lookup",
+      "enabled": true,
+      "serviceAccountClientId": "moirai-user-lookup",
+      "clientRoles": { "realm-management": ["view-users"] }
+    }
+  ]
+}

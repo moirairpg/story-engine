@@ -27,18 +27,14 @@ Yes and no. The code is free to use. However, MoirAI relies on OpenAI's API for 
 MoirAI Story Engine currently supports OpenAI's GPT-5 model family.
 
 ## Building from source
-To run MoirAI Story Engine locally, you will need JDK 25, Maven, a PostgreSQL database, a Qdrant instance and S3-compatible storage for images. `docker-compose-infrastructure.yaml` spins up PostgreSQL, Qdrant, MinIO and a mock of Discord for local development. A Discord application is only needed outside local development.
+To run MoirAI Story Engine locally, you will need JDK 25, Maven, a PostgreSQL database, a Qdrant instance and S3-compatible storage for images. `docker-compose-infrastructure.yaml` spins up PostgreSQL, Qdrant, MinIO and Keycloak, which stands in for Discord in local development. A Discord application is only needed outside local development.
 
 ### Discord OAuth2 setup
 MoirAI uses Discord exclusively for user authentication. Users sign up and sign in from the web UI: the engine sends the browser to an authorize page, which sends it back to the engine's callbacks, `/auth/signup/code` and `/auth/signin/code`. The callbacks only accept logins that started at the engine, so they are never opened by hand.
 
-**Local development.** No Discord application is needed. The mock started by `docker-compose-infrastructure.yaml` on port 8081 stands in for both Discord's authorize page and its API:
-- `AUTHORIZE_URL`: `http://localhost:8081/oauth2/authorize`
-- `DISCORD_API_BASE_URL`: `http://localhost:8081`
-- `DISCORD_BOT_SIGNIN_REDIRECT_URL` and `DISCORD_BOT_SIGNUP_REDIRECT_URL`: `http://localhost:8080/auth/signin/code` and `http://localhost:8080/auth/signup/code`
-- The Discord client ID, client secret and bot token can be any value
+**Local development.** No Discord application is needed. `docker-compose-infrastructure.yaml` starts Keycloak behind a small proxy on port 8081, which answers at Discord's addresses, so the engine's login code is the same as in production. Run the engine with the `local` Spring profile (`SPRING_PROFILES_ACTIVE=local`), which sets everything login and the database need: leave `AUTHORIZE_URL`, the `DISCORD_*` and the `POSTGRES_*` variables unset.
 
-Then sign up or sign in from the web UI. The mock's page suggests a random account name; type an existing one to log back in as that account. Use a private window or a separate browser profile for each account you want signed in at the same time.
+Then sign in from the web UI as `alice`, `bob` or `carol`, who is an admin (the password is the username). They already have MoirAI accounts. To test signing up, register a new account on Keycloak's page. Use a private window or a separate browser profile for each account you want signed in at the same time. Never use this profile outside local development.
 
 **With Discord.** Create an application in the Discord Developer dashboard and register two OAuth2 redirect URIs, one for signing up and one for signing in, pointing at the engine's callbacks through the same host that serves the web UI. Use the same two URIs for the redirect URL variables, set `AUTHORIZE_URL` to `https://discord.com/oauth2/authorize`, leave `DISCORD_API_BASE_URL` unset, and use the application's client ID, client secret and bot token.
 
@@ -47,7 +43,7 @@ You will need your OpenAI API key and, outside local development, your Discord O
 
 ### Building
 1. Clone the repo
-2. Set up the required environment variables:
+2. Set up the required environment variables. For local development, leave `AUTHORIZE_URL`, the `DISCORD_*` and the `POSTGRES_*` variables unset, because the `local` profile sets them:
     - `DISCORD_BOT_CLIENT_ID` — your Discord OAuth2 client ID
     - `DISCORD_BOT_CLIENT_SECRET` — your Discord OAuth2 client secret
     - `DISCORD_BOT_TOKEN` — your Discord bot token
@@ -63,10 +59,12 @@ You will need your OpenAI API key and, outside local development, your Discord O
     - `S3_ENDPOINT`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `S3_BUCKET`, `S3_REGION` — your S3 storage details
 3. Start the infrastructure with `docker compose -f docker-compose-infrastructure.yaml up -d`, or bring your own
 4. Compile with `mvn clean install`
-5. Run the application:
-    - Through the IDE of your choice
-    - Through Maven with `mvn spring-boot:run`
-    - By running the JAR directly with `java -jar storyengine-X.X.X.jar`
+5. Run the application. For local development, use the `local` profile:
+    - Through the IDE of your choice, with `SPRING_PROFILES_ACTIVE=local`
+    - Through Maven with `mvn spring-boot:run -Dspring-boot.run.profiles=local`
+    - By running the JAR directly with `java -jar storyengine-X.X.X.jar --spring.profiles.active=local`
+
+    Outside local development, run it without the profile and set every variable from step 2.
 
 ### With Docker
 1. Clone the repo

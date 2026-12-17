@@ -98,7 +98,7 @@ public abstract class AbstractDatabaseIntegrationTest {
     @MockitoBean
     private ApplicationRunner initPlayerCharacterCollection;
 
-    private static final String POSTGRES_IMAGE_NAME = "postgres:18-alpine";
+    private static final String POSTGRES_IMAGE_NAME = "postgres:19-alpine";
 
     @SuppressWarnings("resource")
     static PostgreSQLContainer container = new PostgreSQLContainer(POSTGRES_IMAGE_NAME)

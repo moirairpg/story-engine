@@ -1,0 +1,19 @@
+moirai:
+  discord:
+    oauth:
+      client-id: moirai
+      client-secret: moirai-local
+      signin-redirect-url: http://localhost:8080/auth/signin/code
+      signup-redirect-url: http://localhost:8080/auth/signup/code
+      authorize-url: http://localhost:8081/oauth2/authorize
+    api:
+      base-url: http://localhost:8081
+      bot-token: moirai-user-lookup-local
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/moirai
+    username: moirai
+    password: moirai
+  liquibase:
+    change-log: classpath:db/changelog/changelog-setup.xml
