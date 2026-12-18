@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import me.moirai.storyengine.common.cqs.query.QueryRunner;
 import me.moirai.storyengine.common.exception.NotFoundException;
+import me.moirai.storyengine.common.exception.AccountDeactivatedException;
 import me.moirai.storyengine.common.exception.AuthenticationFailedException;
 import me.moirai.storyengine.core.port.inbound.userdetails.GetAuthenticatedUserDetails;
 
@@ -37,7 +38,7 @@ public class MoiraiUserDetailsService implements UserDetailsService {
             var user = queryRunner.run(new GetAuthenticatedUserDetails(authorizationToken));
 
             if (!user.isActive()) {
-                throw new AuthenticationFailedException(DEACTIVATED_USER);
+                throw new AccountDeactivatedException(DEACTIVATED_USER);
             }
 
             return new MoiraiPrincipal(

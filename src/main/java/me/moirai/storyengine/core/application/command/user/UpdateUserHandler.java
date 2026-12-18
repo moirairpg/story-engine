@@ -27,7 +27,6 @@ public class UpdateUserHandler extends AbstractCommandHandler<UpdateUser, Void> 
                 .orElseThrow(() -> new NotFoundException(USER_NOT_FOUND));
 
         user.updateRole(command.role(), command.requesterUsername());
-        user.updateActiveState(command.isActive(), command.requesterUsername());
         user.updateBio(command.bio());
         user.updateDisplayName(command.displayName());
 

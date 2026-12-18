@@ -62,7 +62,7 @@ public class UpdateAdventurePermissionsHandlerTest {
         var owner = userWith(AdventureFixture.OWNER_ID, UserFixture.PUBLIC_ID, "owner");
 
         when(repository.findByPublicId(any())).thenReturn(Optional.of(adventure));
-        when(userRepository.findByUsername("member")).thenReturn(Optional.of(member));
+        when(userRepository.findAllByUsernameIn(List.of("member"))).thenReturn(List.of(member));
         when(repository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
         when(userRepository.findAllById(any())).thenReturn(List.of(owner, member));
 
@@ -73,11 +73,13 @@ public class UpdateAdventurePermissionsHandlerTest {
         var result = handler.execute(command);
 
         // then
-        assertThat(result).hasSize(2);
-        assertThat(result).anyMatch(m -> m.username().equals("member") && m.level() == PermissionLevel.WRITE);
-        assertThat(result).anyMatch(m -> m.level() == PermissionLevel.OWNER);
-        assertThat(result).anyMatch(m -> m.username().equals("member") && m.displayName().equals("The member"));
-        assertThat(result).anyMatch(m -> m.username().equals("owner") && m.displayName().equals("The owner"));
+        assertThat(result.members()).hasSize(2);
+        assertThat(result.members()).anyMatch(m -> m.username().equals("member") && m.level() == PermissionLevel.WRITE);
+        assertThat(result.members()).anyMatch(m -> m.level() == PermissionLevel.OWNER);
+        assertThat(result.members()).anyMatch(m -> m.username().equals("member") && m.displayName().equals("The member"));
+        assertThat(result.members()).anyMatch(m -> m.username().equals("owner") && m.displayName().equals("The owner"));
+        assertThat(result.notFound()).isEmpty();
+        assertThat(result.deactivated()).isEmpty();
         assertThat(adventure.canWrite(MEMBER_ID)).isTrue();
     }
 
@@ -98,8 +100,8 @@ public class UpdateAdventurePermissionsHandlerTest {
         var result = handler.execute(command);
 
         // then
-        assertThat(result).hasSize(1);
-        assertThat(result.getFirst().level()).isEqualTo(PermissionLevel.OWNER);
+        assertThat(result.members()).hasSize(1);
+        assertThat(result.members().getFirst().level()).isEqualTo(PermissionLevel.OWNER);
     }
 
     @Test
@@ -110,7 +112,7 @@ public class UpdateAdventurePermissionsHandlerTest {
         var owner = userWith(AdventureFixture.OWNER_ID, UserFixture.PUBLIC_ID, "owner");
 
         when(repository.findByPublicId(any())).thenReturn(Optional.of(adventure));
-        when(userRepository.findByUsername("owner")).thenReturn(Optional.of(owner));
+        when(userRepository.findAllByUsernameIn(List.of("owner"))).thenReturn(List.of(owner));
 
         var command = new UpdateAdventurePermissions(
                 ADVENTURE_ID, Visibility.PRIVATE, List.of(new AssetMemberInput("owner", PermissionLevel.WRITE)));
@@ -125,24 +127,29 @@ public class UpdateAdventurePermissionsHandlerTest {
     }
 
     @Test
-    void shouldThrowExceptionWhenUsernameIsUnknown() {
+    void shouldSaveTheRestAndReportTheUsernameWhenNoAccountMatches() {
 
         // given
         var adventure = AdventureFixture.privateAdventure().build();
+        var member = userWith(MEMBER_ID, MEMBER_PUBLIC_ID, "member");
+        var owner = userWith(AdventureFixture.OWNER_ID, UserFixture.PUBLIC_ID, "owner");
 
         when(repository.findByPublicId(any())).thenReturn(Optional.of(adventure));
-        when(userRepository.findByUsername("ghost")).thenReturn(Optional.empty());
+        when(userRepository.findAllByUsernameIn(List.of("member", "Ghost"))).thenReturn(List.of(member));
+        when(repository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
+        when(userRepository.findAllById(any())).thenReturn(List.of(owner, member));
 
-        var command = new UpdateAdventurePermissions(
-                ADVENTURE_ID, Visibility.PRIVATE, List.of(new AssetMemberInput("ghost", PermissionLevel.READ)));
+        var command = new UpdateAdventurePermissions(ADVENTURE_ID, Visibility.PRIVATE, List.of(
+                new AssetMemberInput("member", PermissionLevel.WRITE),
+                new AssetMemberInput("Ghost", PermissionLevel.READ)));
 
         // when
-        var thrown = assertThatExceptionOfType(NotFoundException.class)
-                .isThrownBy(() -> handler.execute(command));
+        var result = handler.execute(command);
 
         // then
-        thrown.withMessageContaining("ghost");
-        verify(repository, never()).save(any());
+        assertThat(result.notFound()).containsExactly("Ghost");
+        assertThat(result.deactivated()).isEmpty();
+        assertThat(adventure.canWrite(MEMBER_ID)).isTrue();
     }
 
     @Test
@@ -171,7 +178,7 @@ public class UpdateAdventurePermissionsHandlerTest {
         var owner = userWith(AdventureFixture.OWNER_ID, UserFixture.PUBLIC_ID, "owner");
 
         when(repository.findByPublicId(any())).thenReturn(Optional.of(adventure));
-        when(userRepository.findByUsername("member")).thenReturn(Optional.of(member));
+        when(userRepository.findAllByUsernameIn(List.of("member"))).thenReturn(List.of(member));
         when(repository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
         when(userRepository.findAllById(any())).thenReturn(List.of(owner, member));
 
@@ -200,7 +207,7 @@ public class UpdateAdventurePermissionsHandlerTest {
         var owner = userWith(AdventureFixture.OWNER_ID, UserFixture.PUBLIC_ID, "owner");
 
         when(repository.findByPublicId(any())).thenReturn(Optional.of(adventure));
-        when(userRepository.findByUsername("member")).thenReturn(Optional.of(member));
+        when(userRepository.findAllByUsernameIn(List.of("member"))).thenReturn(List.of(member));
         when(repository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
         when(userRepository.findAllById(any())).thenReturn(List.of(owner, member));
 
@@ -252,6 +259,63 @@ public class UpdateAdventurePermissionsHandlerTest {
 
         // then
         assertThat(adventure.isPublic()).isFalse();
+    }
+
+    @Test
+    void shouldSaveTheRestAndReportTheAccountWhenANewMemberIsDeactivated() {
+
+        // given
+        var adventure = AdventureFixture.privateAdventure().build();
+        var member = userWith(MEMBER_ID, MEMBER_PUBLIC_ID, "member");
+        member.updateActiveState(false, "requesting.admin");
+        var owner = userWith(AdventureFixture.OWNER_ID, UserFixture.PUBLIC_ID, "owner");
+
+        when(repository.findByPublicId(any())).thenReturn(Optional.of(adventure));
+        when(userRepository.findAllByUsernameIn(List.of("member"))).thenReturn(List.of(member));
+        when(repository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
+        when(userRepository.findAllById(any())).thenReturn(List.of(owner));
+
+        var command = new UpdateAdventurePermissions(
+                ADVENTURE_ID, Visibility.PUBLIC, List.of(new AssetMemberInput("member", PermissionLevel.READ)));
+
+        // when
+        var result = handler.execute(command);
+
+        // then
+        assertThat(result.deactivated()).containsExactly("member");
+        assertThat(result.notFound()).isEmpty();
+        assertThat(adventure.canRead(MEMBER_ID)).isFalse();
+        assertThat(adventure.isPublic()).isTrue();
+        verify(repository).save(adventure);
+    }
+
+    @Test
+    void shouldKeepADeactivatedMemberWhenTheyAlreadyHaveAccess() {
+
+        // given
+        var adventure = AdventureFixture.privateAdventure().build();
+        adventure.grant(new Permission(MEMBER_ID, PermissionLevel.READ));
+
+        var member = userWith(MEMBER_ID, MEMBER_PUBLIC_ID, "member");
+        member.updateActiveState(false, "requesting.admin");
+        var owner = userWith(AdventureFixture.OWNER_ID, UserFixture.PUBLIC_ID, "owner");
+
+        when(repository.findByPublicId(any())).thenReturn(Optional.of(adventure));
+        when(userRepository.findAllByUsernameIn(List.of("member"))).thenReturn(List.of(member));
+        when(repository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
+        when(userRepository.findAllById(any())).thenReturn(List.of(owner, member));
+
+        var command = new UpdateAdventurePermissions(
+                ADVENTURE_ID, Visibility.PRIVATE, List.of(new AssetMemberInput("member", PermissionLevel.READ)));
+
+        // when
+        var result = handler.execute(command);
+
+        // then
+        assertThat(result.members()).anyMatch(m -> m.username().equals("member") && !m.isActive());
+        assertThat(result.members()).anyMatch(m -> m.username().equals("owner") && m.isActive());
+        assertThat(result.deactivated()).isEmpty();
+        assertThat(adventure.canRead(MEMBER_ID)).isTrue();
     }
 
     private User userWith(Long id, UUID publicId, String username) {

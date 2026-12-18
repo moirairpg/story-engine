@@ -118,7 +118,6 @@ public class UserDetailsRestController extends SecurityContextAware {
         commandRunner.run(new UpdateUser(
                 username,
                 request.role(),
-                request.isActive(),
                 request.bio(),
                 request.displayName(),
                 authenticatedUsername()));

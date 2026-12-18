@@ -6,5 +6,6 @@ public record AuthenticateUserResult(
         String refreshToken,
         String scope,
         String tokenType,
-        boolean isRegistered) {
+        boolean isRegistered,
+        boolean isActive) {
 }

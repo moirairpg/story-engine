@@ -1,6 +1,9 @@
 package me.moirai.storyengine.core.application.command.adventure;
 
-import java.util.List;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import org.springframework.context.ApplicationEventPublisher;
@@ -13,6 +16,8 @@ import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.port.inbound.AssetMember;
+import me.moirai.storyengine.core.port.inbound.AssetMemberInput;
+import me.moirai.storyengine.core.port.inbound.UpdateAssetPermissionsResult;
 import me.moirai.storyengine.core.port.inbound.adventure.UpdateAdventurePermissions;
 import me.moirai.storyengine.core.port.outbound.adventure.AdventureRepository;
 import me.moirai.storyengine.core.port.outbound.userdetails.UserRepository;
@@ -20,10 +25,9 @@ import me.moirai.storyengine.core.port.outbound.userdetails.UserRepository;
 @CommandHandler
 @Authorize(operation = AuthorizationOperation.MANAGE_ADVENTURE_PERMISSIONS, fields = "#request.adventureId")
 public class UpdateAdventurePermissionsHandler
-        extends AbstractCommandHandler<UpdateAdventurePermissions, List<AssetMember>> {
+        extends AbstractCommandHandler<UpdateAdventurePermissions, UpdateAssetPermissionsResult> {
 
     private static final String ADVENTURE_NOT_FOUND = "Adventure to be shared was not found";
-    private static final String USER_NOT_FOUND = "User to be granted access was not found: %s";
 
     private final AdventureRepository repository;
     private final UserRepository userRepository;
@@ -40,19 +44,38 @@ public class UpdateAdventurePermissionsHandler
     }
 
     @Override
-    public List<AssetMember> execute(UpdateAdventurePermissions command) {
+    public UpdateAssetPermissionsResult execute(UpdateAdventurePermissions command) {
 
         var adventure = repository.findByPublicId(command.adventureId())
                 .orElseThrow(() -> new NotFoundException(ADVENTURE_NOT_FOUND));
 
-        var newPermissions = command.members().stream()
-                .map(member -> {
-                    var user = userRepository.findByUsername(member.username())
-                            .orElseThrow(() -> new NotFoundException(USER_NOT_FOUND.formatted(member.username())));
+        var usernames = command.members().stream()
+                .map(AssetMemberInput::username)
+                .toList();
 
-                    return new Permission(user.getId(), member.level());
-                })
-                .collect(Collectors.toSet());
+        var usersByUsername = userRepository.findAllByUsernameIn(usernames).stream()
+                .collect(Collectors.toMap(user -> user.getUsername().toLowerCase(Locale.ROOT), Function.identity()));
+
+        var newPermissions = new HashSet<Permission>();
+        var notFound = new ArrayList<String>();
+        var deactivated = new ArrayList<String>();
+
+        for (var member : command.members()) {
+
+            var user = usersByUsername.get(member.username().toLowerCase(Locale.ROOT));
+
+            if (user == null) {
+                notFound.add(member.username());
+                continue;
+            }
+
+            if (!user.isActive() && !adventure.canRead(user.getId())) {
+                deactivated.add(user.getUsername());
+                continue;
+            }
+
+            newPermissions.add(new Permission(user.getId(), member.level()));
+        }
 
         adventure.updateVisibility(command.visibility());
         adventure.updatePermissions(newPermissions);
@@ -70,7 +93,7 @@ public class UpdateAdventurePermissionsHandler
         var usersById = userRepository.findAllById(userIds).stream()
                 .collect(Collectors.toMap(User::getId, user -> user));
 
-        return savedPermissions.stream()
+        var members = savedPermissions.stream()
                 .map(permission -> {
                     var user = usersById.get(permission.userId());
 
@@ -78,8 +101,11 @@ public class UpdateAdventurePermissionsHandler
                             user.getPublicId(),
                             user.getUsername(),
                             user.getDisplayName(),
-                            permission.level());
+                            permission.level(),
+                            user.isActive());
                 })
                 .toList();
+
+        return new UpdateAssetPermissionsResult(members, notFound, deactivated);
     }
 }

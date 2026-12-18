@@ -7,22 +7,32 @@ import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
 import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
 import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
+import org.springframework.web.socket.config.annotation.WebSocketTransportRegistration;
 
 import me.moirai.storyengine.infrastructure.inbound.websocket.interceptor.StompChannelInterceptor;
+import me.moirai.storyengine.infrastructure.inbound.websocket.session.UserWebSocketSessionRegistry;
 
 @Configuration
 @EnableWebSocketMessageBroker
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     private final StompChannelInterceptor stompChannelInterceptor;
+    private final UserWebSocketSessionRegistry sessionRegistry;
     private final String[] allowedOrigins;
 
     public WebSocketConfig(
             StompChannelInterceptor stompChannelInterceptor,
+            UserWebSocketSessionRegistry sessionRegistry,
             @Value("${moirai.security.allowed-origins}") String[] allowedOrigins) {
 
         this.stompChannelInterceptor = stompChannelInterceptor;
+        this.sessionRegistry = sessionRegistry;
         this.allowedOrigins = allowedOrigins;
+    }
+
+    @Override
+    public void configureWebSocketTransport(WebSocketTransportRegistration registration) {
+        registration.addDecoratorFactory(sessionRegistry);
     }
 
     @Override

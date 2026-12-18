@@ -217,6 +217,28 @@ public class AdventureRosterReaderImplIntegrationTest extends AbstractDatabaseIn
         assertThat(adventures.getFirst().uiImagePositionY()).isNull();
     }
 
+    @Test
+    public void shouldTellActiveAndDeactivatedPlayersApartWhenAdventureHasRoster() {
+
+        // given
+        var active = insert(UserFixture.player().build(), User.class);
+        var deactivatedUser = UserFixture.player().discordId("55555").username("player.two").build();
+        deactivatedUser.updateActiveState(false, active.getUsername());
+        var deactivated = insert(deactivatedUser, User.class);
+
+        var adventure = insertAdventure("Dragon Hunt",
+                insertCharacter(active, "Volin Habar"), insertCharacter(deactivated, "Mira"));
+
+        // when
+        var result = reader.getAllByAdventurePublicId(adventure.getPublicId());
+
+        // then
+        assertThat(result)
+                .filteredOn(AdventureMembershipSummaryRow::isPlayerActive)
+                .extracting(AdventureMembershipSummaryRow::name)
+                .containsExactly("Volin Habar");
+    }
+
     private User insertUser(String discordId, String username) {
 
         return insert(UserFixture.player()

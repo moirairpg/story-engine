@@ -131,6 +131,31 @@ public class InviteUserToAdventureHandlerTest {
     }
 
     @Test
+    public void shouldSkipAndReportDeactivatedUsersWhenInvitingAGroup() {
+
+        // given
+        var adventure = AdventureFixture.privateAdventureWithId();
+        var deactivated = userWith(20L, "Bob");
+        deactivated.updateActiveState(false, "requesting.admin");
+
+        var command = new InviteUserToAdventure(
+                adventure.getPublicId(), List.of("alice", "bob"), AdventureFixture.OWNER_ID);
+
+        when(adventureRepository.findByPublicId(any())).thenReturn(java.util.Optional.of(adventure));
+        when(userRepository.findAllByUsernameIn(anyList()))
+                .thenReturn(List.of(userWith(10L, "alice"), deactivated));
+
+        // when
+        var result = handler.execute(command);
+
+        // then
+        assertThat(result.invited()).containsExactly("alice");
+        assertThat(result.deactivated()).containsExactly("Bob");
+        assertThat(result.notFound()).isEmpty();
+        verify(eventPublisher, times(1)).publishEvent(any(UserInvitedToAdventureEvent.class));
+    }
+
+    @Test
     public void shouldThrowWhenAdventureIsNotFound() {
 
         // given

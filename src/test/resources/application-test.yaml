@@ -45,6 +45,7 @@ moirai:
       logout: http://localhost/logout
       signup: http://localhost/signup
       not-registered: http://localhost/?notice=not-registered
+      deactivated: http://localhost/?notice=account-deactivated
 
 spring:
   main.banner-mode: 'off'

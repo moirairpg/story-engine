@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 
 import me.moirai.storyengine.common.annotation.CommandHandler;
 import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
+import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.port.inbound.userdetails.AuthenticateUser;
 import me.moirai.storyengine.core.port.inbound.userdetails.AuthenticateUserResult;
 import me.moirai.storyengine.core.port.outbound.discord.DiscordAuthRequest;
@@ -39,7 +40,7 @@ public class AuthenticateUserHandler extends AbstractCommandHandler<Authenticate
         var request = createDiscordAuthRequest(useCase);
         var response = discordAuthenticationPort.authenticate(request);
         var discordUserDetails = discordAuthenticationPort.getLoggedUser(response.accessToken());
-        var isRegistered = repository.findByDiscordId(discordUserDetails.id()).isPresent();
+        var user = repository.findByDiscordId(discordUserDetails.id());
 
         return new AuthenticateUserResult(
                 response.accessToken(),
@@ -47,7 +48,8 @@ public class AuthenticateUserHandler extends AbstractCommandHandler<Authenticate
                 response.refreshToken(),
                 response.scope(),
                 response.tokenType(),
-                isRegistered);
+                user.isPresent(),
+                user.map(User::isActive).orElse(false));
     }
 
     private DiscordAuthRequest createDiscordAuthRequest(AuthenticateUser useCase) {

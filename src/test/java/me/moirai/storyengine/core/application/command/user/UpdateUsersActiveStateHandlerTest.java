@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -16,11 +17,14 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.context.ApplicationEventPublisher;
 
 import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.core.domain.userdetails.User;
+import me.moirai.storyengine.core.domain.userdetails.UserDeactivatedEvent;
 import me.moirai.storyengine.core.domain.userdetails.UserFixture;
+import me.moirai.storyengine.core.domain.userdetails.UserReactivatedEvent;
 import me.moirai.storyengine.core.port.inbound.userdetails.UpdateUsersActiveState;
 import me.moirai.storyengine.core.port.outbound.userdetails.UserRepository;
 
@@ -32,8 +36,71 @@ public class UpdateUsersActiveStateHandlerTest {
     @Mock
     private UserRepository repository;
 
+    @Mock
+    private ApplicationEventPublisher eventPublisher;
+
     @InjectMocks
     private UpdateUsersActiveStateHandler handler;
+
+    @Test
+    public void shouldPublishOneEventPerAccountWhenTheSelectionIsDeactivated() {
+
+        // given
+        var first = userWith("first.player");
+        var second = userWith("second.player");
+        var command = new UpdateUsersActiveState(
+                List.of(first.getUsername(), second.getUsername()), false, REQUESTER_USERNAME);
+
+        when(repository.findAllByUsernameIn(anyList())).thenReturn(List.of(first, second));
+
+        // when
+        handler.handle(command);
+
+        // then
+        verify(eventPublisher, times(2)).publishEvent(any(UserDeactivatedEvent.class));
+    }
+
+    @Test
+    public void shouldPublishOneEventPerAccountWhenTheSelectionIsReactivated() {
+
+        // given
+        var first = userWith("first.player");
+        var second = userWith("second.player");
+        first.updateActiveState(false, REQUESTER_USERNAME);
+        second.updateActiveState(false, REQUESTER_USERNAME);
+
+        var command = new UpdateUsersActiveState(
+                List.of(first.getUsername(), second.getUsername()), true, REQUESTER_USERNAME);
+
+        when(repository.findAllByUsernameIn(anyList())).thenReturn(List.of(first, second));
+
+        // when
+        handler.handle(command);
+
+        // then
+        verify(eventPublisher, times(2)).publishEvent(any(UserReactivatedEvent.class));
+        verify(eventPublisher, never()).publishEvent(any(UserDeactivatedEvent.class));
+    }
+
+    @Test
+    public void shouldPublishNothingForAccountsAlreadyInTheTargetState() {
+
+        // given
+        var active = userWith("active.player");
+        var inactive = userWith("inactive.player");
+        inactive.updateActiveState(false, REQUESTER_USERNAME);
+
+        var command = new UpdateUsersActiveState(
+                List.of(active.getUsername(), inactive.getUsername()), false, REQUESTER_USERNAME);
+
+        when(repository.findAllByUsernameIn(anyList())).thenReturn(List.of(active, inactive));
+
+        // when
+        handler.handle(command);
+
+        // then
+        verify(eventPublisher, times(1)).publishEvent(any(UserDeactivatedEvent.class));
+    }
 
     @Test
     public void shouldChangeNothingWhenTheSelectionIsEmpty() {

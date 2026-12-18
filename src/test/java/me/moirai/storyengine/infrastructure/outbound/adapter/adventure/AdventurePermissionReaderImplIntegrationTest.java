@@ -70,6 +70,31 @@ public class AdventurePermissionReaderImplIntegrationTest extends AbstractDataba
     }
 
     @Test
+    public void getAllByAdventurePublicId_whenAMemberIsDeactivated_thenReturnThemAsInactive() {
+
+        // Given
+        var owner = insert(UserFixture.player().username("owner").discordId("adv-active-owner").build(), User.class);
+        var deactivated = UserFixture.player().username("member").discordId("adv-inactive-member").build();
+        deactivated.updateActiveState(false, "owner");
+        var member = insert(deactivated, User.class);
+        var world = insert(WorldFixture.publicWorld().build(), World.class);
+
+        var adventure = AdventureFixture.privateAdventure()
+                .worldId(world.getPublicId())
+                .permissions(new Permission(owner.getId(), PermissionLevel.OWNER))
+                .permissions(new Permission(member.getId(), PermissionLevel.READ))
+                .build();
+
+        insert(adventure, Adventure.class);
+
+        // When
+        var result = reader.getAllByAdventurePublicId(adventure.getPublicId());
+
+        // Then
+        assertThat(result).extracting(AssetMember::isActive).containsExactly(true, false);
+    }
+
+    @Test
     public void getAllByAdventurePublicId_whenAdventureHasSeveralNonOwners_thenOrderThemByDisplayName() {
 
         // Given

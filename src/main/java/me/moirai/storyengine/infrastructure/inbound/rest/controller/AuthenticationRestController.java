@@ -23,6 +23,7 @@ import me.moirai.storyengine.common.cqs.command.CommandRunner;
 import me.moirai.storyengine.common.cqs.query.QueryRunner;
 import me.moirai.storyengine.common.security.authentication.AuthorizationStateCookie;
 import me.moirai.storyengine.common.security.authentication.SessionCookieWriter;
+import me.moirai.storyengine.common.security.authentication.SessionTerminationService;
 import me.moirai.storyengine.common.web.SecurityContextAware;
 import me.moirai.storyengine.core.port.inbound.userdetails.AuthenticateUser;
 import me.moirai.storyengine.core.port.inbound.userdetails.AuthenticateUserResult;
@@ -60,11 +61,13 @@ public class AuthenticationRestController extends SecurityContextAware {
     private final String logoutPath;
     private final String signupPath;
     private final String notRegisteredPath;
+    private final String deactivatedPath;
     private final DiscordAuthenticationPort discordAuthenticationPort;
     private final QueryRunner queryRunner;
     private final CommandRunner commandRunner;
     private final SessionCookieWriter sessionCookieWriter;
     private final AuthorizationStateCookie authorizationStateCookie;
+    private final SessionTerminationService sessionTerminationService;
 
     public AuthenticationRestController(
             @Value("${moirai.discord.oauth.client-id}") String clientId,
@@ -77,11 +80,13 @@ public class AuthenticationRestController extends SecurityContextAware {
             @Value("${moirai.security.redirect-path.logout}") String logoutPath,
             @Value("${moirai.security.redirect-path.signup}") String signupPath,
             @Value("${moirai.security.redirect-path.not-registered}") String notRegisteredPath,
+            @Value("${moirai.security.redirect-path.deactivated}") String deactivatedPath,
             DiscordAuthenticationPort discordAuthenticationPort,
             QueryRunner queryRunner,
             CommandRunner commandRunner,
             SessionCookieWriter sessionCookieWriter,
-            AuthorizationStateCookie authorizationStateCookie) {
+            AuthorizationStateCookie authorizationStateCookie,
+            SessionTerminationService sessionTerminationService) {
 
         this.clientId = clientId;
         this.clientSecret = clientSecret;
@@ -93,11 +98,13 @@ public class AuthenticationRestController extends SecurityContextAware {
         this.failPath = failPath;
         this.signupPath = signupPath;
         this.notRegisteredPath = notRegisteredPath;
+        this.deactivatedPath = deactivatedPath;
         this.discordAuthenticationPort = discordAuthenticationPort;
         this.queryRunner = queryRunner;
         this.commandRunner = commandRunner;
         this.sessionCookieWriter = sessionCookieWriter;
         this.authorizationStateCookie = authorizationStateCookie;
+        this.sessionTerminationService = sessionTerminationService;
     }
 
     @GetMapping("/signin/authorize")
@@ -136,6 +143,12 @@ public class AuthenticationRestController extends SecurityContextAware {
             return;
         }
 
+        if (!authenticatedUser.isActive()) {
+            sessionTerminationService.terminate(authenticatedUser.accessToken(), response);
+            response.sendRedirect(deactivatedPath);
+            return;
+        }
+
         handleSessionAuthentication(response, authenticatedUser, successPath);
     }
 
@@ -155,6 +168,13 @@ public class AuthenticationRestController extends SecurityContextAware {
         }
 
         var authenticatedUser = commandRunner.run(new AuthenticateUser(code, signUpRedirectUri));
+
+        if (authenticatedUser.isRegistered() && !authenticatedUser.isActive()) {
+            sessionTerminationService.terminate(authenticatedUser.accessToken(), response);
+            response.sendRedirect(deactivatedPath);
+            return;
+        }
+
         var redirectPath = authenticatedUser.isRegistered() ? successPath : signupPath;
 
         handleSessionAuthentication(response, authenticatedUser, redirectPath);

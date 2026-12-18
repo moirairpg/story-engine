@@ -17,12 +17,14 @@ import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.messaging.converter.JacksonJsonMessageConverter;
 import org.springframework.messaging.simp.stomp.StompSession;
 import org.springframework.messaging.simp.stomp.StompSessionHandlerAdapter;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.WebSocketHttpHeaders;
 import org.springframework.web.socket.client.standard.StandardWebSocketClient;
 import org.springframework.web.socket.messaging.WebSocketStompClient;
@@ -36,6 +38,7 @@ import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
 import me.moirai.storyengine.common.security.authentication.MoiraiSecurityContext;
 import me.moirai.storyengine.common.security.authentication.MoiraiUserDetailsService;
 import me.moirai.storyengine.core.port.inbound.message.SendMessage;
+import me.moirai.storyengine.infrastructure.inbound.websocket.session.UserWebSocketSessionRegistry;
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 class AdventureWebSocketStompIntegrationTest extends AbstractDatabaseIntegrationTest {
@@ -52,6 +55,9 @@ class AdventureWebSocketStompIntegrationTest extends AbstractDatabaseIntegration
 
     @MockitoBean
     private CommandRunner commandRunner;
+
+    @Autowired
+    private UserWebSocketSessionRegistry sessionRegistry;
 
     private WebSocketStompClient stompClient;
     private StompSession session;
@@ -181,6 +187,31 @@ class AdventureWebSocketStompIntegrationTest extends AbstractDatabaseIntegration
 
         assertThat(session.isConnected()).isFalse();
         verify(commandRunner, never()).run(any());
+    }
+
+    @Test
+    void shouldDropTheOpenConnectionWhenTheUsersSessionsAreClosed() throws Exception {
+
+        // given
+        when(userDetailsService.loadUserByUsername(any())).thenReturn(principal());
+
+        var connectionLost = new CompletableFuture<Throwable>();
+
+        session = connect(SESSION_TOKEN, new StompSessionHandlerAdapter() {
+
+            @Override
+            public void handleTransportError(StompSession stompSession, Throwable exception) {
+                connectionLost.complete(exception);
+            }
+        });
+
+        // when
+        sessionRegistry.closeAll(99999L, CloseStatus.POLICY_VIOLATION);
+
+        // then
+        connectionLost.get(TIMEOUT_SECONDS, TimeUnit.SECONDS);
+
+        assertThat(session.isConnected()).isFalse();
     }
 
     private StompSession connect(String sessionToken) throws Exception {

@@ -47,6 +47,7 @@ public class GetAdventureByIdHandler extends AbstractQueryHandler<GetAdventureBy
                         row.playerId(),
                         row.playerUsername(),
                         row.playerDisplayName(),
+                        row.isPlayerActive(),
                         row.name(),
                         row.characterClass(),
                         storagePort.resolveUrl(row.imageKey()),
