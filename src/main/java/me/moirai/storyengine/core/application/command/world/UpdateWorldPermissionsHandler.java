@@ -1,6 +1,9 @@
 package me.moirai.storyengine.core.application.command.world;
 
-import java.util.List;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import org.springframework.context.ApplicationEventPublisher;
@@ -9,11 +12,12 @@ import me.moirai.storyengine.common.annotation.Authorize;
 import me.moirai.storyengine.common.annotation.CommandHandler;
 import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
 import me.moirai.storyengine.common.domain.Permission;
-import me.moirai.storyengine.common.exception.AccessDeniedException;
 import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.port.inbound.AssetMember;
+import me.moirai.storyengine.core.port.inbound.AssetMemberInput;
+import me.moirai.storyengine.core.port.inbound.UpdateAssetPermissionsResult;
 import me.moirai.storyengine.core.port.inbound.world.UpdateWorldPermissions;
 import me.moirai.storyengine.core.port.outbound.userdetails.UserRepository;
 import me.moirai.storyengine.core.port.outbound.world.WorldRepository;
@@ -21,11 +25,9 @@ import me.moirai.storyengine.core.port.outbound.world.WorldRepository;
 @CommandHandler
 @Authorize(operation = AuthorizationOperation.MANAGE_WORLD_PERMISSIONS, fields = "#request.worldId")
 public class UpdateWorldPermissionsHandler
-        extends AbstractCommandHandler<UpdateWorldPermissions, List<AssetMember>> {
+        extends AbstractCommandHandler<UpdateWorldPermissions, UpdateAssetPermissionsResult> {
 
     private static final String WORLD_NOT_FOUND = "World to be shared was not found";
-    private static final String USER_NOT_FOUND = "User to be granted access was not found: %s";
-    private static final String USER_DEACTIVATED = "This account is deactivated: %s";
 
     private final WorldRepository repository;
     private final UserRepository userRepository;
@@ -42,23 +44,38 @@ public class UpdateWorldPermissionsHandler
     }
 
     @Override
-    public List<AssetMember> execute(UpdateWorldPermissions command) {
+    public UpdateAssetPermissionsResult execute(UpdateWorldPermissions command) {
 
         var world = repository.findByPublicId(command.worldId())
                 .orElseThrow(() -> new NotFoundException(WORLD_NOT_FOUND));
 
-        var newPermissions = command.members().stream()
-                .map(member -> {
-                    var user = userRepository.findByUsername(member.username())
-                            .orElseThrow(() -> new NotFoundException(USER_NOT_FOUND.formatted(member.username())));
+        var usernames = command.members().stream()
+                .map(AssetMemberInput::username)
+                .toList();
 
-                    if (!user.isActive() && !world.canRead(user.getId())) {
-                        throw new AccessDeniedException(USER_DEACTIVATED.formatted(user.getUsername()));
-                    }
+        var usersByUsername = userRepository.findAllByUsernameIn(usernames).stream()
+                .collect(Collectors.toMap(user -> user.getUsername().toLowerCase(Locale.ROOT), Function.identity()));
 
-                    return new Permission(user.getId(), member.level());
-                })
-                .collect(Collectors.toSet());
+        var newPermissions = new HashSet<Permission>();
+        var notFound = new ArrayList<String>();
+        var deactivated = new ArrayList<String>();
+
+        for (var member : command.members()) {
+
+            var user = usersByUsername.get(member.username().toLowerCase(Locale.ROOT));
+
+            if (user == null) {
+                notFound.add(member.username());
+                continue;
+            }
+
+            if (!user.isActive() && !world.canRead(user.getId())) {
+                deactivated.add(user.getUsername());
+                continue;
+            }
+
+            newPermissions.add(new Permission(user.getId(), member.level()));
+        }
 
         world.updateVisibility(command.visibility());
         world.updatePermissions(newPermissions);
@@ -76,7 +93,7 @@ public class UpdateWorldPermissionsHandler
         var usersById = userRepository.findAllById(userIds).stream()
                 .collect(Collectors.toMap(User::getId, user -> user));
 
-        return savedPermissions.stream()
+        var members = savedPermissions.stream()
                 .map(permission -> {
                     var user = usersById.get(permission.userId());
 
@@ -88,5 +105,7 @@ public class UpdateWorldPermissionsHandler
                             user.isActive());
                 })
                 .toList();
+
+        return new UpdateAssetPermissionsResult(members, notFound, deactivated);
     }
 }

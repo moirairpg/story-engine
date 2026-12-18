@@ -19,6 +19,7 @@ import org.springframework.web.filter.CorsFilter;
 
 import me.moirai.storyengine.common.security.authentication.MoiraiUserDetailsService;
 import me.moirai.storyengine.common.security.authentication.SessionRenewalService;
+import me.moirai.storyengine.common.security.authentication.SessionTerminationService;
 import me.moirai.storyengine.common.security.authentication.filter.AuthenticationFilter;
 import me.moirai.storyengine.common.security.authentication.filter.CrossSiteRequestFilter;
 
@@ -34,6 +35,7 @@ public class AuthenticationSecurityConfig {
     private final String logoutPath;
     private final MoiraiUserDetailsService userDetailsService;
     private final SessionRenewalService sessionRenewalService;
+    private final SessionTerminationService sessionTerminationService;
 
     public AuthenticationSecurityConfig(
             @Value("${moirai.security.unsecured-paths}") String[] unsecuredPaths,
@@ -42,7 +44,8 @@ public class AuthenticationSecurityConfig {
             @Value("${moirai.security.redirect-path.fail}") String authenticationFailedPath,
             @Value("${moirai.security.redirect-path.logout}") String logoutPath,
             MoiraiUserDetailsService userDetailsService,
-            SessionRenewalService sessionRenewalService) {
+            SessionRenewalService sessionRenewalService,
+            SessionTerminationService sessionTerminationService) {
 
         this.unsecuredPaths = unsecuredPaths;
         this.allowedOrigins = allowedOrigins;
@@ -51,6 +54,7 @@ public class AuthenticationSecurityConfig {
         this.logoutPath = logoutPath;
         this.userDetailsService = userDetailsService;
         this.sessionRenewalService = sessionRenewalService;
+        this.sessionTerminationService = sessionTerminationService;
     }
 
     @Bean
@@ -65,7 +69,7 @@ public class AuthenticationSecurityConfig {
                 .addFilterAfter(new CrossSiteRequestFilter(allowedOrigins), CorsFilter.class)
                 .addFilterBefore(new AuthenticationFilter(
                         unsecuredPaths, authenticationFailedPath, logoutPath,
-                        userDetailsService, sessionRenewalService),
+                        userDetailsService, sessionRenewalService, sessionTerminationService),
                         UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers(unsecuredPaths).permitAll()

@@ -25,6 +25,7 @@ import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
 import me.moirai.storyengine.common.security.authentication.MoiraiSecurityContext;
 import me.moirai.storyengine.common.security.authentication.MoiraiUserDetailsService;
 import me.moirai.storyengine.common.security.authentication.SessionRenewalService;
+import me.moirai.storyengine.common.security.authentication.SessionTerminationService;
 import me.moirai.storyengine.core.port.inbound.userdetails.AuthenticateUserResult;
 
 public class AuthenticationFilter extends OncePerRequestFilter {
@@ -41,19 +42,22 @@ public class AuthenticationFilter extends OncePerRequestFilter {
     private final String authenticationTerminatedPath;
     private final MoiraiUserDetailsService userDetailsService;
     private final SessionRenewalService sessionRenewalService;
+    private final SessionTerminationService sessionTerminationService;
 
     public AuthenticationFilter(
             String[] unsecuredPaths,
             String authenticationFailedPath,
             String authenticationTerminatedPath,
             MoiraiUserDetailsService userDetailsService,
-            SessionRenewalService sessionRenewalService) {
+            SessionRenewalService sessionRenewalService,
+            SessionTerminationService sessionTerminationService) {
 
         this.unsecuredPaths = asList(unsecuredPaths);
         this.authenticationFailedPath = authenticationFailedPath;
         this.authenticationTerminatedPath = authenticationTerminatedPath;
         this.userDetailsService = userDetailsService;
         this.sessionRenewalService = sessionRenewalService;
+        this.sessionTerminationService = sessionTerminationService;
     }
 
     @Override
@@ -86,6 +90,7 @@ public class AuthenticationFilter extends OncePerRequestFilter {
 
             SecurityContextHolder.getContext().setAuthentication(authentication);
         } catch (AccountDeactivatedException e) {
+            sessionTerminationService.terminate(sessionCookieValue, response);
             response.setHeader(ACCOUNT_DEACTIVATED_HEADER, Boolean.TRUE.toString());
             response.setStatus(HTTP_UNAUTHORIZED);
             return;

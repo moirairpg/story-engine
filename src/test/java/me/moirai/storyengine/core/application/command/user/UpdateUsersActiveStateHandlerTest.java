@@ -24,6 +24,7 @@ import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.domain.userdetails.UserDeactivatedEvent;
 import me.moirai.storyengine.core.domain.userdetails.UserFixture;
+import me.moirai.storyengine.core.domain.userdetails.UserReactivatedEvent;
 import me.moirai.storyengine.core.port.inbound.userdetails.UpdateUsersActiveState;
 import me.moirai.storyengine.core.port.outbound.userdetails.UserRepository;
 
@@ -60,20 +61,45 @@ public class UpdateUsersActiveStateHandlerTest {
     }
 
     @Test
-    public void shouldPublishNothingWhenTheSelectionIsReactivated() {
+    public void shouldPublishOneEventPerAccountWhenTheSelectionIsReactivated() {
 
         // given
-        var user = userWith("first.player");
-        user.updateActiveState(false, REQUESTER_USERNAME);
-        var command = new UpdateUsersActiveState(List.of(user.getUsername()), true, REQUESTER_USERNAME);
+        var first = userWith("first.player");
+        var second = userWith("second.player");
+        first.updateActiveState(false, REQUESTER_USERNAME);
+        second.updateActiveState(false, REQUESTER_USERNAME);
 
-        when(repository.findAllByUsernameIn(anyList())).thenReturn(List.of(user));
+        var command = new UpdateUsersActiveState(
+                List.of(first.getUsername(), second.getUsername()), true, REQUESTER_USERNAME);
+
+        when(repository.findAllByUsernameIn(anyList())).thenReturn(List.of(first, second));
 
         // when
         handler.handle(command);
 
         // then
-        verify(eventPublisher, never()).publishEvent(any(Object.class));
+        verify(eventPublisher, times(2)).publishEvent(any(UserReactivatedEvent.class));
+        verify(eventPublisher, never()).publishEvent(any(UserDeactivatedEvent.class));
+    }
+
+    @Test
+    public void shouldPublishNothingForAccountsAlreadyInTheTargetState() {
+
+        // given
+        var active = userWith("active.player");
+        var inactive = userWith("inactive.player");
+        inactive.updateActiveState(false, REQUESTER_USERNAME);
+
+        var command = new UpdateUsersActiveState(
+                List.of(active.getUsername(), inactive.getUsername()), false, REQUESTER_USERNAME);
+
+        when(repository.findAllByUsernameIn(anyList())).thenReturn(List.of(active, inactive));
+
+        // when
+        handler.handle(command);
+
+        // then
+        verify(eventPublisher, times(1)).publishEvent(any(UserDeactivatedEvent.class));
     }
 
     @Test

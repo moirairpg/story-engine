@@ -227,6 +227,21 @@ public class UserTest {
         assertThat(event.getUserId()).isEqualTo(NUMERIC_ID);
     }
 
+    @Test
+    public void shouldEmitUserReactivatedEventWhenReactivationIsCommunicated() {
+
+        // given
+        var user = userWithId();
+
+        // when
+        user.communicateUserReactivated();
+
+        // then
+        var event = (UserReactivatedEvent) user.drainEvents().getFirst();
+
+        assertThat(event.getUserId()).isEqualTo(NUMERIC_ID);
+    }
+
     private User userWithId() {
 
         var user = UserFixture.player().build();

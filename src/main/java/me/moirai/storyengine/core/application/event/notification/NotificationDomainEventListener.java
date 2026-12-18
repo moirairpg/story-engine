@@ -20,7 +20,9 @@ import me.moirai.storyengine.core.domain.adventure.AdventureAccessRevokedEvent;
 import me.moirai.storyengine.core.domain.adventure.AdventureDeletedEvent;
 import me.moirai.storyengine.core.domain.character.CharacterLeveledUpEvent;
 import me.moirai.storyengine.core.domain.notification.Notification;
+import me.moirai.storyengine.core.domain.userdetails.UserDeactivatedEvent;
 import me.moirai.storyengine.core.domain.userdetails.UserDeletedEvent;
+import me.moirai.storyengine.core.domain.userdetails.UserReactivatedEvent;
 import me.moirai.storyengine.core.domain.world.WorldAccessGrantedEvent;
 import me.moirai.storyengine.core.domain.world.WorldAccessLevelChangedEvent;
 import me.moirai.storyengine.core.domain.world.WorldAccessRevokedEvent;
@@ -182,6 +184,34 @@ public class NotificationDomainEventListener {
                         "kind", NotificationKind.ADVENTURE_ACCESS_REVOKED.name(),
                         "adventureId", event.getAdventurePublicId().toString(),
                         "adventureName", event.getAdventureName()))
+                .recipientUserId(event.getUserId())
+                .build());
+    }
+
+    @Transactional(propagation = Propagation.MANDATORY)
+    @EventListener
+    public void onUserDeactivated(UserDeactivatedEvent event) {
+
+        publish(Notification.builder()
+                .type(NotificationType.SYSTEM)
+                .level(NotificationLevel.INFO)
+                .message("Your account was deactivated by an administrator")
+                .isInteractable(false)
+                .metadata(Map.<String, Object>of("kind", NotificationKind.ACCOUNT_DEACTIVATED.name()))
+                .recipientUserId(event.getUserId())
+                .build());
+    }
+
+    @Transactional(propagation = Propagation.MANDATORY)
+    @EventListener
+    public void onUserReactivated(UserReactivatedEvent event) {
+
+        publish(Notification.builder()
+                .type(NotificationType.SYSTEM)
+                .level(NotificationLevel.INFO)
+                .message("Your account was reactivated by an administrator")
+                .isInteractable(false)
+                .metadata(Map.<String, Object>of("kind", NotificationKind.ACCOUNT_REACTIVATED.name()))
                 .recipientUserId(event.getUserId())
                 .build());
     }

@@ -35,6 +35,7 @@ import me.moirai.storyengine.core.port.inbound.world.CreateWorld;
 import me.moirai.storyengine.core.port.inbound.world.DeleteWorld;
 import me.moirai.storyengine.core.port.inbound.AssetMember;
 import me.moirai.storyengine.core.port.inbound.AssetMemberInput;
+import me.moirai.storyengine.core.port.inbound.UpdateAssetPermissionsResult;
 import me.moirai.storyengine.core.port.inbound.world.GetWorldById;
 import me.moirai.storyengine.core.port.inbound.world.GetWorldMembers;
 import me.moirai.storyengine.core.port.inbound.world.UpdateWorldPermissions;
@@ -168,7 +169,7 @@ public class WorldRestController extends SecurityContextAware {
 
     @PutMapping("/{worldId}/permissions")
     @ResponseStatus(code = HttpStatus.OK)
-    public List<AssetMember> updateWorldPermissions(
+    public UpdateAssetPermissionsResult updateWorldPermissions(
             @PathVariable(required = true) UUID worldId,
             @Valid @RequestBody UpdateAssetPermissionsRequest request) {
 

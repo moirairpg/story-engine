@@ -32,8 +32,10 @@ import me.moirai.storyengine.core.domain.character.CharacterLeveledUpEvent;
 import me.moirai.storyengine.core.domain.character.PlayerCharacterFixture;
 import me.moirai.storyengine.core.domain.notification.Notification;
 import me.moirai.storyengine.core.domain.notification.NotificationFixture;
+import me.moirai.storyengine.core.domain.userdetails.UserDeactivatedEvent;
 import me.moirai.storyengine.core.domain.userdetails.UserDeletedEvent;
 import me.moirai.storyengine.core.domain.userdetails.UserFixture;
+import me.moirai.storyengine.core.domain.userdetails.UserReactivatedEvent;
 import me.moirai.storyengine.core.domain.world.WorldAccessGrantedEvent;
 import me.moirai.storyengine.core.domain.world.WorldAccessLevelChangedEvent;
 import me.moirai.storyengine.core.domain.world.WorldAccessRevokedEvent;
@@ -319,6 +321,54 @@ public class NotificationDomainEventListenerTest {
         verify(eventPublisher).publishEvent(new NotificationCreatedEvent(notification.getPublicId()));
     }
 
+    @Test
+    void shouldNotifyThePlayerWhenTheirAccountIsDeactivated() {
+
+        // given
+        var event = userDeactivatedEvent();
+
+        when(notificationRepository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+        // when
+        listener.onUserDeactivated(event);
+
+        // then
+        var notification = captureSavedNotification();
+
+        assertThat(notification.getMessage()).isEqualTo("Your account was deactivated by an administrator");
+        assertThat(notification.getRecipientUserIds()).containsExactly(UserFixture.NUMERIC_ID);
+        assertThat(notification.getMetadata())
+                .containsEntry("kind", NotificationKind.ACCOUNT_DEACTIVATED.name());
+
+        assertNonInteractableSystemInfo(notification);
+
+        verify(eventPublisher).publishEvent(new NotificationCreatedEvent(notification.getPublicId()));
+    }
+
+    @Test
+    void shouldNotifyThePlayerWhenTheirAccountIsReactivated() {
+
+        // given
+        var event = userReactivatedEvent();
+
+        when(notificationRepository.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+        // when
+        listener.onUserReactivated(event);
+
+        // then
+        var notification = captureSavedNotification();
+
+        assertThat(notification.getMessage()).isEqualTo("Your account was reactivated by an administrator");
+        assertThat(notification.getRecipientUserIds()).containsExactly(UserFixture.NUMERIC_ID);
+        assertThat(notification.getMetadata())
+                .containsEntry("kind", NotificationKind.ACCOUNT_REACTIVATED.name());
+
+        assertNonInteractableSystemInfo(notification);
+
+        verify(eventPublisher).publishEvent(new NotificationCreatedEvent(notification.getPublicId()));
+    }
+
     private Notification captureSavedNotification() {
 
         var savedNotification = ArgumentCaptor.forClass(Notification.class);
@@ -411,5 +461,21 @@ public class NotificationDomainEventListenerTest {
         user.communicateUserDeleted();
 
         return (UserDeletedEvent) user.drainEvents().getFirst();
+    }
+
+    private UserDeactivatedEvent userDeactivatedEvent() {
+
+        var user = UserFixture.playerWithId();
+        user.communicateUserDeactivated();
+
+        return (UserDeactivatedEvent) user.drainEvents().getFirst();
+    }
+
+    private UserReactivatedEvent userReactivatedEvent() {
+
+        var user = UserFixture.playerWithId();
+        user.communicateUserReactivated();
+
+        return (UserReactivatedEvent) user.drainEvents().getFirst();
     }
 }

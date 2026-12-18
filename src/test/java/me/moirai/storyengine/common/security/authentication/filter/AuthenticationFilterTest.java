@@ -2,6 +2,8 @@ package me.moirai.storyengine.common.security.authentication.filter;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -19,6 +21,7 @@ import me.moirai.storyengine.common.exception.AuthenticationFailedException;
 import me.moirai.storyengine.common.security.authentication.MoiraiCookie;
 import me.moirai.storyengine.common.security.authentication.MoiraiUserDetailsService;
 import me.moirai.storyengine.common.security.authentication.SessionRenewalService;
+import me.moirai.storyengine.common.security.authentication.SessionTerminationService;
 
 @ExtendWith(MockitoExtension.class)
 class AuthenticationFilterTest {
@@ -31,6 +34,9 @@ class AuthenticationFilterTest {
     @Mock
     private SessionRenewalService sessionRenewalService;
 
+    @Mock
+    private SessionTerminationService sessionTerminationService;
+
     private AuthenticationFilter filter;
     private MockHttpServletRequest request;
     private MockHttpServletResponse response;
@@ -41,7 +47,7 @@ class AuthenticationFilterTest {
 
         filter = new AuthenticationFilter(
                 new String[] { "/auth/signin/code" }, "/fail", "/logout",
-                userDetailsService, sessionRenewalService);
+                userDetailsService, sessionRenewalService, sessionTerminationService);
 
         request = new MockHttpServletRequest("GET", "/worlds");
         request.setCookies(new Cookie(MoiraiCookie.SESSION_COOKIE.getName(), "token"));
@@ -63,6 +69,7 @@ class AuthenticationFilterTest {
         assertThat(response.getStatus()).isEqualTo(401);
         assertThat(response.getHeader(DEACTIVATED_HEADER)).isEqualTo("true");
         assertThat(filterChain.getRequest()).isNull();
+        verify(sessionTerminationService).terminate("token", response);
     }
 
     @Test
@@ -79,5 +86,6 @@ class AuthenticationFilterTest {
         assertThat(response.getStatus()).isEqualTo(401);
         assertThat(response.getHeader(DEACTIVATED_HEADER)).isNull();
         assertThat(filterChain.getRequest()).isNull();
+        verifyNoInteractions(sessionTerminationService);
     }
 }

@@ -23,6 +23,7 @@ import me.moirai.storyengine.common.cqs.command.CommandRunner;
 import me.moirai.storyengine.common.cqs.query.QueryRunner;
 import me.moirai.storyengine.common.security.authentication.AuthorizationStateCookie;
 import me.moirai.storyengine.common.security.authentication.SessionCookieWriter;
+import me.moirai.storyengine.common.security.authentication.SessionTerminationService;
 import me.moirai.storyengine.common.web.SecurityContextAware;
 import me.moirai.storyengine.core.port.inbound.userdetails.AuthenticateUser;
 import me.moirai.storyengine.core.port.inbound.userdetails.AuthenticateUserResult;
@@ -66,6 +67,7 @@ public class AuthenticationRestController extends SecurityContextAware {
     private final CommandRunner commandRunner;
     private final SessionCookieWriter sessionCookieWriter;
     private final AuthorizationStateCookie authorizationStateCookie;
+    private final SessionTerminationService sessionTerminationService;
 
     public AuthenticationRestController(
             @Value("${moirai.discord.oauth.client-id}") String clientId,
@@ -83,7 +85,8 @@ public class AuthenticationRestController extends SecurityContextAware {
             QueryRunner queryRunner,
             CommandRunner commandRunner,
             SessionCookieWriter sessionCookieWriter,
-            AuthorizationStateCookie authorizationStateCookie) {
+            AuthorizationStateCookie authorizationStateCookie,
+            SessionTerminationService sessionTerminationService) {
 
         this.clientId = clientId;
         this.clientSecret = clientSecret;
@@ -101,6 +104,7 @@ public class AuthenticationRestController extends SecurityContextAware {
         this.commandRunner = commandRunner;
         this.sessionCookieWriter = sessionCookieWriter;
         this.authorizationStateCookie = authorizationStateCookie;
+        this.sessionTerminationService = sessionTerminationService;
     }
 
     @GetMapping("/signin/authorize")
@@ -140,6 +144,7 @@ public class AuthenticationRestController extends SecurityContextAware {
         }
 
         if (!authenticatedUser.isActive()) {
+            sessionTerminationService.terminate(authenticatedUser.accessToken(), response);
             response.sendRedirect(deactivatedPath);
             return;
         }
@@ -165,6 +170,7 @@ public class AuthenticationRestController extends SecurityContextAware {
         var authenticatedUser = commandRunner.run(new AuthenticateUser(code, signUpRedirectUri));
 
         if (authenticatedUser.isRegistered() && !authenticatedUser.isActive()) {
+            sessionTerminationService.terminate(authenticatedUser.accessToken(), response);
             response.sendRedirect(deactivatedPath);
             return;
         }

@@ -10,6 +10,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import me.moirai.storyengine.common.security.authentication.MoiraiUserDetailsService;
 import me.moirai.storyengine.common.security.authentication.SessionRenewalService;
+import me.moirai.storyengine.common.security.authentication.SessionTerminationService;
 import me.moirai.storyengine.common.security.authentication.filter.AuthenticationFilter;
 import me.moirai.storyengine.common.security.authentication.filter.CrossSiteRequestFilter;
 
@@ -28,6 +29,9 @@ public class AuthenticationSecurityConfigTest {
     @Mock
     private SessionRenewalService sessionRenewalService;
 
+    @Mock
+    private SessionTerminationService sessionTerminationService;
+
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
@@ -36,7 +40,7 @@ public class AuthenticationSecurityConfigTest {
                 .addFilterBefore(new CrossSiteRequestFilter(ALLOWED_ORIGINS), UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(new AuthenticationFilter(
                         IGNORED_PATHS, FAIL_PATH, LOGOUT_PATH,
-                        userDetailsService, sessionRenewalService),
+                        userDetailsService, sessionRenewalService, sessionTerminationService),
                         CrossSiteRequestFilter.class)
                 .authorizeHttpRequests(requests -> requests
                         .requestMatchers(IGNORED_PATHS).permitAll()

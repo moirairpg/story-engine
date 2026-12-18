@@ -33,6 +33,7 @@ import me.moirai.storyengine.common.dto.PermissionDto;
 import me.moirai.storyengine.core.port.inbound.AssetMember;
 import me.moirai.storyengine.core.port.inbound.AssetMemberInput;
 import me.moirai.storyengine.core.port.inbound.ImageResult;
+import me.moirai.storyengine.core.port.inbound.UpdateAssetPermissionsResult;
 import me.moirai.storyengine.core.port.inbound.adventure.GetAdventureMembers;
 import me.moirai.storyengine.core.port.inbound.adventure.UpdateAdventurePermissions;
 import me.moirai.storyengine.infrastructure.inbound.rest.request.UpdateAssetPermissionsRequest;
@@ -274,7 +275,7 @@ public class AdventureRestController extends SecurityContextAware {
 
     @PutMapping("/{adventureId}/permissions")
     @ResponseStatus(code = HttpStatus.OK)
-    public List<AssetMember> updateAdventurePermissions(
+    public UpdateAssetPermissionsResult updateAdventurePermissions(
             @PathVariable(required = true) UUID adventureId,
             @Valid @RequestBody UpdateAssetPermissionsRequest request) {
 

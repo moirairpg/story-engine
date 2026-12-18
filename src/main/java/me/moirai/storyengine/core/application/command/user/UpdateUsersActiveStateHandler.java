@@ -47,11 +47,9 @@ public class UpdateUsersActiveStateHandler extends AbstractCommandHandler<Update
             throw new NotFoundException(USERS_NOT_FOUND);
         }
 
-        users.forEach(user -> user.updateActiveState(command.isActive(), command.requesterUsername()));
-
-        if (!command.isActive()) {
-            users.forEach(User::communicateUserDeactivated);
-        }
+        users.stream()
+                .filter(user -> user.isActive() != command.isActive())
+                .forEach(user -> changeActiveState(user, command));
 
         users.forEach(repository::save);
 
@@ -60,5 +58,17 @@ public class UpdateUsersActiveStateHandler extends AbstractCommandHandler<Update
                 .forEach(eventPublisher::publishEvent);
 
         return null;
+    }
+
+    private void changeActiveState(User user, UpdateUsersActiveState command) {
+
+        user.updateActiveState(command.isActive(), command.requesterUsername());
+
+        if (user.isActive()) {
+            user.communicateUserReactivated();
+            return;
+        }
+
+        user.communicateUserDeactivated();
     }
 }
