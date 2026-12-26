@@ -72,6 +72,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      secrets:
+        - gitlab_maven_token
     environment:
       POSTGRES_HOST: postgresql:5432
       POSTGRES_DB: moirai
@@ -103,3 +105,7 @@ services:
 volumes:
   minio_data:
   postgresql_data:
+
+secrets:
+  gitlab_maven_token:
+    environment: GITLAB_MAVEN_TOKEN

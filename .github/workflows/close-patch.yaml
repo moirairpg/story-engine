@@ -171,8 +171,11 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push release image
+        env:
+          GITLAB_MAVEN_TOKEN: ${{ secrets.GITLAB_MAVEN_TOKEN }}
         run: |
           docker build \
+            --secret id=gitlab_maven_token,env=GITLAB_MAVEN_TOKEN \
             --build-arg APP_VERSION=${{ env.VERSION }} \
             -t ${{ vars.DOCKER_REPO_ADDR }}/${{ vars.DOCKER_REPO }}/${{ vars.DOCKER_IMAGE_NAME }}:${{ env.VERSION }} .
           docker push ${{ vars.DOCKER_REPO_ADDR }}/${{ vars.DOCKER_REPO }}/${{ vars.DOCKER_IMAGE_NAME }}:${{ env.VERSION }}
