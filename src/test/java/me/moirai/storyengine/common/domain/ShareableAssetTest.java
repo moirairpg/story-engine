@@ -7,8 +7,8 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.PermissionLevel;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 import me.moirai.storyengine.core.domain.world.WorldFixture;
 
 public class ShareableAssetTest {
@@ -24,7 +24,7 @@ public class ShareableAssetTest {
         var newPermissions = Set.of(new Permission(WorldFixture.OWNER_ID, PermissionLevel.WRITE));
 
         // when
-        var thrown = assertThatExceptionOfType(BusinessRuleViolationException.class)
+        var thrown = assertThatExceptionOfType(BusinessException.class)
                 .isThrownBy(() -> world.updatePermissions(newPermissions));
 
         // then
@@ -41,7 +41,7 @@ public class ShareableAssetTest {
         var newPermissions = Set.of(new Permission(WorldFixture.OWNER_ID, PermissionLevel.READ));
 
         // when
-        var thrown = assertThatExceptionOfType(BusinessRuleViolationException.class)
+        var thrown = assertThatExceptionOfType(BusinessException.class)
                 .isThrownBy(() -> world.updatePermissions(newPermissions));
 
         // then

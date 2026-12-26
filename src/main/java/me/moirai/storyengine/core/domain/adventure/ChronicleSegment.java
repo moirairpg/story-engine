@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import com.fasterxml.uuid.Generators;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,7 +12,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import me.moirai.storyengine.common.domain.Asset;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @Entity
 @Table(name = "chronicle_segment")
@@ -81,11 +81,11 @@ public class ChronicleSegment extends Asset {
 
         public ChronicleSegment build() {
             if (adventureId == null) {
-                throw new BusinessRuleViolationException("Adventure ID is required");
+                throw new BusinessException("Adventure ID is required");
             }
 
             if (content == null || content.isBlank()) {
-                throw new BusinessRuleViolationException("Content is required");
+                throw new BusinessException("Content is required");
             }
 
             return new ChronicleSegment(this);

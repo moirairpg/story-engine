@@ -4,11 +4,11 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
+import es.thalesalv.commons.core.util.Functions;
 import me.moirai.storyengine.common.enums.CharacterAttribute;
 import me.moirai.storyengine.common.enums.CharacterClass;
 import me.moirai.storyengine.common.enums.CharacterSkill;
 import me.moirai.storyengine.common.enums.SignatureSkill;
-import me.moirai.storyengine.common.util.Functions;
 
 public record PlayerCharacterDetails(
         UUID id,

@@ -15,9 +15,9 @@ import org.springframework.mock.web.MockFilterChain;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 
+import es.thalesalv.commons.core.exception.AuthenticationFailedException;
 import jakarta.servlet.http.Cookie;
 import me.moirai.storyengine.common.exception.AccountDeactivatedException;
-import me.moirai.storyengine.common.exception.AuthenticationFailedException;
 import me.moirai.storyengine.common.security.authentication.MoiraiCookie;
 import me.moirai.storyengine.common.security.authentication.MoiraiUserDetailsService;
 import me.moirai.storyengine.common.security.authentication.SessionRenewalService;

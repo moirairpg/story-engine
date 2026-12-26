@@ -3,8 +3,8 @@ package me.moirai.storyengine.common.security.authorization;
 import java.util.Map;
 import java.util.UUID;
 
+import es.thalesalv.commons.core.util.Functions;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
-import me.moirai.storyengine.common.util.Functions;
 
 public class AuthorizationContext {
 

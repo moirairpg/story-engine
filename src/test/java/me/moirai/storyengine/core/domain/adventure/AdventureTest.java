@@ -12,14 +12,14 @@ import java.util.UUID;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
 
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.domain.Permission;
 import me.moirai.storyengine.common.enums.ArtificialIntelligenceModel;
 import me.moirai.storyengine.common.enums.Moderation;
 import me.moirai.storyengine.common.enums.PermissionLevel;
 import me.moirai.storyengine.common.enums.Visibility;
 import me.moirai.storyengine.common.enums.InvitationStatus;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
 
 public class AdventureTest {
 
@@ -55,7 +55,7 @@ public class AdventureTest {
         var adventureBuilder = AdventureFixture.privateAdventureWithoutNarrator().name(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, adventureBuilder::build);
+        assertThrows(BusinessException.class, adventureBuilder::build);
     }
 
     @Test
@@ -65,7 +65,7 @@ public class AdventureTest {
         var adventureBuilder = AdventureFixture.privateAdventureWithoutNarrator().name(StringUtils.EMPTY);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, adventureBuilder::build);
+        assertThrows(BusinessException.class, adventureBuilder::build);
     }
 
     @Test
@@ -75,7 +75,7 @@ public class AdventureTest {
         var adventureBuilder = AdventureFixture.privateAdventureWithoutNarrator().modelConfiguration(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, adventureBuilder::build);
+        assertThrows(BusinessException.class, adventureBuilder::build);
     }
 
     @Test
@@ -85,7 +85,7 @@ public class AdventureTest {
         var adventureBuilder = AdventureFixture.privateAdventureWithoutNarrator().moderation(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, adventureBuilder::build);
+        assertThrows(BusinessException.class, adventureBuilder::build);
     }
 
     @Test
@@ -95,7 +95,7 @@ public class AdventureTest {
         var adventureBuilder = AdventureFixture.privateAdventureWithoutNarrator().visibility(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, adventureBuilder::build);
+        assertThrows(BusinessException.class, adventureBuilder::build);
     }
 
     @Test
@@ -296,7 +296,7 @@ public class AdventureTest {
                 .build();
 
         // then
-        assertThrows(BusinessRuleViolationException.class,
+        assertThrows(BusinessException.class,
                 () -> adventure.updateModelConfiguration(ArtificialIntelligenceModel.GPT54_MINI, 500000, 1.0));
     }
 
@@ -309,7 +309,7 @@ public class AdventureTest {
                 .build();
 
         // then
-        assertThrows(BusinessRuleViolationException.class,
+        assertThrows(BusinessException.class,
                 () -> adventure.updateModelConfiguration(ArtificialIntelligenceModel.GPT54_MINI, 10, 1.0));
     }
 
@@ -322,10 +322,10 @@ public class AdventureTest {
                 .build();
 
         // then
-        assertThrows(BusinessRuleViolationException.class,
+        assertThrows(BusinessException.class,
                 () -> adventure.updateModelConfiguration(ArtificialIntelligenceModel.GPT54_MINI, 1000, 3.0));
 
-        assertThrows(BusinessRuleViolationException.class,
+        assertThrows(BusinessException.class,
                 () -> adventure.updateModelConfiguration(ArtificialIntelligenceModel.GPT54_MINI, 1000, 0.0));
     }
 
@@ -461,7 +461,7 @@ public class AdventureTest {
         }
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> adventure.enrollPlayerCharacter(99L, 999L));
+        assertThrows(BusinessException.class, () -> adventure.enrollPlayerCharacter(99L, 999L));
     }
 
     @Test
@@ -472,7 +472,7 @@ public class AdventureTest {
         adventure.enrollPlayerCharacter(1L, 10L);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> adventure.enrollPlayerCharacter(1L, 20L));
+        assertThrows(BusinessException.class, () -> adventure.enrollPlayerCharacter(1L, 20L));
     }
 
     @Test
@@ -483,7 +483,7 @@ public class AdventureTest {
         adventure.enrollPlayerCharacter(1L, 10L);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> adventure.enrollPlayerCharacter(2L, 10L));
+        assertThrows(BusinessException.class, () -> adventure.enrollPlayerCharacter(2L, 10L));
     }
 
     @Test
@@ -493,7 +493,7 @@ public class AdventureTest {
         var adventure = AdventureFixture.privateAdventure().build();
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> adventure.enrollPlayerCharacter(1L, 10L));
+        assertThrows(BusinessException.class, () -> adventure.enrollPlayerCharacter(1L, 10L));
     }
 
     @Test
@@ -722,7 +722,7 @@ public class AdventureTest {
         adventure.invite(10L, AdventureFixture.OWNER_ID);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> adventure.invite(10L, AdventureFixture.OWNER_ID));
+        assertThrows(BusinessException.class, () -> adventure.invite(10L, AdventureFixture.OWNER_ID));
     }
 
     @Test
@@ -816,7 +816,7 @@ public class AdventureTest {
         adventure.drainEvents();
 
         // then
-        assertThrows(BusinessRuleViolationException.class,
+        assertThrows(BusinessException.class,
                 () -> adventure.acceptInvitation(invitation.getPublicId(), 99L, 10L));
         assertThat(invitation.isPending()).isTrue();
         assertThat(adventure.drainEvents()).isEmpty();
@@ -1070,7 +1070,7 @@ public class AdventureTest {
         var newPermissions = Set.of(new Permission(AdventureFixture.OWNER_ID, PermissionLevel.WRITE));
 
         // when
-        assertThrows(BusinessRuleViolationException.class, () -> adventure.updatePermissions(newPermissions));
+        assertThrows(BusinessException.class, () -> adventure.updatePermissions(newPermissions));
 
         // then
         assertThat(adventure.drainEvents()).isEmpty();

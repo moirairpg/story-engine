@@ -13,11 +13,11 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import es.thalesalv.commons.core.util.Functions;
 import me.moirai.storyengine.common.enums.CharacterAttribute;
 import me.moirai.storyengine.common.enums.CharacterClass;
 import me.moirai.storyengine.common.enums.CharacterSkill;
 import me.moirai.storyengine.common.enums.Visibility;
-import me.moirai.storyengine.common.util.Functions;
 import me.moirai.storyengine.core.port.inbound.AssetPermissionsData;
 import me.moirai.storyengine.core.port.outbound.character.PlayerCharacterDetailsRow;
 import me.moirai.storyengine.core.port.outbound.character.PlayerCharacterReader;

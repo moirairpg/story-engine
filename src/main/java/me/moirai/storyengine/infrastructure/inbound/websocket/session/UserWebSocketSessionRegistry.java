@@ -17,8 +17,8 @@ import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.WebSocketHandlerDecorator;
 import org.springframework.web.socket.handler.WebSocketHandlerDecoratorFactory;
 
+import es.thalesalv.commons.core.util.Functions;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
-import me.moirai.storyengine.common.util.Functions;
 
 @Component
 public class UserWebSocketSessionRegistry implements WebSocketHandlerDecoratorFactory {

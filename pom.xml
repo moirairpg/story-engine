@@ -8,7 +8,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.2.1</version>
         <relativePath />
     </parent>
 
@@ -37,6 +37,7 @@
         <grpc.version>1.83.0</grpc.version>
         <awssdk.version>2.49.3</awssdk.version>
         <tika.version>3.3.2</tika.version>
+        <java-commons.version>1.0.0-MOIRAI-44-SNAPSHOT</java-commons.version>
     </properties>
 
     <repositories>
@@ -164,6 +165,11 @@
             <groupId>com.fasterxml.uuid</groupId>
             <artifactId>java-uuid-generator</artifactId>
             <version>${uuid-generator.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>es.thalesalv.commons</groupId>
+            <artifactId>core</artifactId>
+            <version>${java-commons.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>

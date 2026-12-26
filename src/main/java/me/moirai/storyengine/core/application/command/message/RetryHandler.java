@@ -2,12 +2,12 @@ package me.moirai.storyengine.core.application.command.message;
 
 import org.springframework.context.ApplicationEventPublisher;
 
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.annotation.Authorize;
 import me.moirai.storyengine.common.annotation.CommandHandler;
 import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
 import me.moirai.storyengine.common.enums.MessageAuthorRole;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.application.event.message.MessageTranscriptChangedEvent;
 import me.moirai.storyengine.core.application.event.message.NarrationRetriedEvent;
@@ -49,10 +49,10 @@ public class RetryHandler extends AbstractCommandHandler<Retry, Void> {
                 .orElseThrow(() -> new NotFoundException("Adventure not found"));
 
         var lastMessage = messageRepository.getLastActive(adventure.getId())
-                .orElseThrow(() -> new BusinessRuleViolationException("Cannot retry: adventure has no messages"));
+                .orElseThrow(() -> new BusinessException("Cannot retry: adventure has no messages"));
 
         if (lastMessage.getRole() != MessageAuthorRole.ASSISTANT) {
-            throw new BusinessRuleViolationException("Cannot retry: last message is not an AI response");
+            throw new BusinessException("Cannot retry: last message is not an AI response");
         }
 
         messageRepository.deleteLastAssistantMessage(adventure.getId());

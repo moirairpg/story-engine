@@ -21,7 +21,7 @@ import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 
-import me.moirai.storyengine.common.exception.AuthenticationFailedException;
+import es.thalesalv.commons.core.exception.AuthenticationFailedException;
 import me.moirai.storyengine.common.exception.RestException;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
 import me.moirai.storyengine.common.security.authentication.MoiraiSecurityContext;

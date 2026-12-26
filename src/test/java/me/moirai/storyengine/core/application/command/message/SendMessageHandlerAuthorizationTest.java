@@ -27,9 +27,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
+import es.thalesalv.commons.core.exception.AccessDeniedException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.enums.Role;
-import me.moirai.storyengine.common.exception.AccessDeniedException;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
 import me.moirai.storyengine.common.security.authentication.MoiraiSecurityContext;
 import me.moirai.storyengine.common.security.authorization.AuthorizationAspect;

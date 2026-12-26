@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.ArtificialIntelligenceModel;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 public class ModelConfigurationTest {
 
@@ -77,7 +77,7 @@ public class ModelConfigurationTest {
         var temperature = 3.0;
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> ModelConfiguration.builder()
+        assertThrows(BusinessException.class, () -> ModelConfiguration.builder()
                 .aiModel(ArtificialIntelligenceModel.GPT54_MINI)
                 .maxTokenLimit(100)
                 .temperature(temperature)
@@ -91,7 +91,7 @@ public class ModelConfigurationTest {
         var temperature = -3.0;
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> ModelConfiguration.builder()
+        assertThrows(BusinessException.class, () -> ModelConfiguration.builder()
                 .aiModel(ArtificialIntelligenceModel.GPT54_MINI)
                 .maxTokenLimit(100)
                 .temperature(temperature)
@@ -105,7 +105,7 @@ public class ModelConfigurationTest {
         var maxTokenLimit = 5;
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> ModelConfiguration.builder()
+        assertThrows(BusinessException.class, () -> ModelConfiguration.builder()
                 .aiModel(ArtificialIntelligenceModel.GPT54_MINI)
                 .maxTokenLimit(maxTokenLimit)
                 .temperature(1.0)
@@ -120,12 +120,12 @@ public class ModelConfigurationTest {
         var gpt4OmniMaxTokenLimit = 1100000;
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> ModelConfiguration.builder()
+        assertThrows(BusinessException.class, () -> ModelConfiguration.builder()
                 .aiModel(ArtificialIntelligenceModel.GPT54_MINI)
                 .maxTokenLimit(gpt4MiniMaxTokenLimit)
                 .temperature(1.0)
                 .build());
-        assertThrows(BusinessRuleViolationException.class, () -> ModelConfiguration.builder()
+        assertThrows(BusinessException.class, () -> ModelConfiguration.builder()
                 .aiModel(ArtificialIntelligenceModel.GPT54)
                 .maxTokenLimit(gpt4OmniMaxTokenLimit)
                 .temperature(1.0)

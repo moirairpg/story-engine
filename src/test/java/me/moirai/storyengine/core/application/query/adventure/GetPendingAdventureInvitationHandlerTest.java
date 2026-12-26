@@ -16,7 +16,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import me.moirai.storyengine.common.exception.NotFoundException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.core.port.inbound.adventure.GetPendingAdventureInvitation;
 import me.moirai.storyengine.core.port.outbound.adventure.InvitationReader;
 import me.moirai.storyengine.core.port.outbound.adventure.PendingInvitationRow;

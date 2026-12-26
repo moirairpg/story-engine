@@ -19,12 +19,12 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.enums.CharacterAttribute;
 import me.moirai.storyengine.common.enums.CharacterClass;
 import me.moirai.storyengine.common.enums.CharacterSkill;
 import me.moirai.storyengine.common.enums.SignatureSkill;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.core.domain.character.PlayerCharacter;
 import me.moirai.storyengine.core.domain.character.PlayerCharacterFixture;
 import me.moirai.storyengine.core.domain.userdetails.UserFixture;
@@ -155,10 +155,10 @@ public class UpdatePlayerCharacterHandlerTest {
         when(character.getPlayerId()).thenReturn(PlayerCharacterFixture.PLAYER_ID);
         when(userRepository.findById(PlayerCharacterFixture.PLAYER_ID))
                 .thenReturn(Optional.of(UserFixture.playerWithId()));
-        doThrow(new BusinessRuleViolationException("Character needs a class")).when(character).validateHasClass();
+        doThrow(new BusinessException("Character needs a class")).when(character).validateHasClass();
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> handler.execute(command));
+        assertThrows(BusinessException.class, () -> handler.execute(command));
 
         verify(repository, never()).save(any());
     }

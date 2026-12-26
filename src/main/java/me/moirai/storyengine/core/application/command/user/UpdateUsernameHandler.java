@@ -1,10 +1,10 @@
 package me.moirai.storyengine.core.application.command.user;
 
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.annotation.Authorize;
 import me.moirai.storyengine.common.annotation.CommandHandler;
 import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.port.inbound.userdetails.UpdateUserUsername;
 import me.moirai.storyengine.core.port.outbound.userdetails.UserRepository;
@@ -30,7 +30,7 @@ public class UpdateUsernameHandler extends AbstractCommandHandler<UpdateUserUser
 
         repository.findByUsername(command.newUsername())
                 .ifPresent(existing -> {
-                    throw new BusinessRuleViolationException(USERNAME_TAKEN);
+                    throw new BusinessException(USERNAME_TAKEN);
                 });
 
         user.updateUsername(command.newUsername());

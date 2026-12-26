@@ -16,8 +16,8 @@ import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+import es.thalesalv.commons.core.exception.AuthenticationFailedException;
 import me.moirai.storyengine.common.annotation.Authorize;
-import me.moirai.storyengine.common.exception.AuthenticationFailedException;
 import me.moirai.storyengine.common.security.authentication.MoiraiSecurityContext;
 
 @Aspect

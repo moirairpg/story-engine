@@ -17,14 +17,14 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import es.thalesalv.commons.core.exception.AccessDeniedException;
+import es.thalesalv.commons.core.exception.AuthenticationFailedException;
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
+import es.thalesalv.commons.core.exception.TechnicalException;
 import io.micrometer.common.util.StringUtils;
-import me.moirai.storyengine.common.exception.AccessDeniedException;
-import me.moirai.storyengine.common.exception.AuthenticationFailedException;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 import me.moirai.storyengine.common.exception.ModerationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.exception.RestException;
-import me.moirai.storyengine.common.exception.TechnicalException;
 import me.moirai.storyengine.infrastructure.inbound.rest.response.ErrorResponse;
 
 @RestControllerAdvice
@@ -64,8 +64,8 @@ public class WebApiExceptionHandler {
     }
 
     @ResponseStatus(code = HttpStatus.UNPROCESSABLE_CONTENT)
-    @ExceptionHandler(BusinessRuleViolationException.class)
-    public ResponseEntity<ErrorResponse> assetNotFound(BusinessRuleViolationException exception) {
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<ErrorResponse> assetNotFound(BusinessException exception) {
 
         ErrorResponse errorResponse = ErrorResponse.builder()
                 .code(HttpStatus.UNPROCESSABLE_CONTENT)

@@ -5,9 +5,9 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 import java.util.Locale;
 import java.util.Set;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @Embeddable
 public final class DisplayName {
@@ -32,15 +32,15 @@ public final class DisplayName {
     private DisplayName(String name) {
 
         if (isBlank(name)) {
-            throw new BusinessRuleViolationException(REQUIRED);
+            throw new BusinessException(REQUIRED);
         }
 
         if (name.length() < MIN_LENGTH || name.length() > MAX_LENGTH) {
-            throw new BusinessRuleViolationException(LENGTH_INVALID);
+            throw new BusinessException(LENGTH_INVALID);
         }
 
         if (RESERVED_NAMES.contains(name.trim().toLowerCase(Locale.ROOT))) {
-            throw new BusinessRuleViolationException(RESERVED);
+            throw new BusinessException(RESERVED);
         }
 
         this.name = name;

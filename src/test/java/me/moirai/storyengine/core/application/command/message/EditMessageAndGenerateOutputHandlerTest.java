@@ -21,9 +21,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.enums.TranscriptChange;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.core.application.event.message.MessageEditedEvent;
 import me.moirai.storyengine.core.application.event.message.MessageTranscriptChangedEvent;
 import me.moirai.storyengine.core.domain.message.Message;
@@ -80,7 +80,7 @@ public class EditMessageAndGenerateOutputHandlerTest {
                 .thenReturn(Optional.of(MessageFixture.assistantMessage().build()));
 
         // when / then
-        assertThrows(BusinessRuleViolationException.class, () -> handler.handle(command));
+        assertThrows(BusinessException.class, () -> handler.handle(command));
     }
 
     @Test

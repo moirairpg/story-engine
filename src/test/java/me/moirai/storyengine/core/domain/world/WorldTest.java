@@ -10,9 +10,9 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.domain.Permission;
 import me.moirai.storyengine.common.enums.PermissionLevel;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 public class WorldTest {
 
@@ -88,7 +88,7 @@ public class WorldTest {
         var worldBuilder = WorldFixture.publicWorld().name(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, worldBuilder::build);
+        assertThrows(BusinessException.class, worldBuilder::build);
     }
 
     @Test
@@ -98,7 +98,7 @@ public class WorldTest {
         var worldBuilder = WorldFixture.publicWorld().name(EMPTY);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, worldBuilder::build);
+        assertThrows(BusinessException.class, worldBuilder::build);
     }
 
     @Test
@@ -108,7 +108,7 @@ public class WorldTest {
         var worldBuilder = WorldFixture.publicWorld().visibility(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, worldBuilder::build);
+        assertThrows(BusinessException.class, worldBuilder::build);
     }
 
     @Test
@@ -417,7 +417,7 @@ public class WorldTest {
         var newPermissions = Set.of(new Permission(WorldFixture.OWNER_ID, PermissionLevel.WRITE));
 
         // when
-        assertThrows(BusinessRuleViolationException.class, () -> world.updatePermissions(newPermissions));
+        assertThrows(BusinessException.class, () -> world.updatePermissions(newPermissions));
 
         // then
         assertThat(world.drainEvents()).isEmpty();

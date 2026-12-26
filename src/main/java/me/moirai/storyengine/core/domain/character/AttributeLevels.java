@@ -4,8 +4,8 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.CharacterAttribute;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 import me.moirai.storyengine.common.rules.CharacterSheetRules;
 
 public record AttributeLevels(
@@ -55,7 +55,7 @@ public record AttributeLevels(
     private static void validateRange(int level) {
 
         if (level < MIN_LEVEL || level > CharacterSheetRules.ATTRIBUTE_MAX_LEVEL) {
-            throw new BusinessRuleViolationException("Attribute levels must be between 0 and 5");
+            throw new BusinessException("Attribute levels must be between 0 and 5");
         }
     }
 }

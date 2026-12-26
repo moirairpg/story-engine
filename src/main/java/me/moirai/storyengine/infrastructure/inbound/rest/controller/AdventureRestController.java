@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import es.thalesalv.commons.core.util.Functions;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import me.moirai.storyengine.common.cqs.command.CommandRunner;
@@ -51,7 +52,6 @@ import me.moirai.storyengine.infrastructure.inbound.rest.request.JoinAdventureWi
 import me.moirai.storyengine.infrastructure.inbound.rest.request.UploadImageRequest;
 import me.moirai.storyengine.common.enums.SearchView;
 import me.moirai.storyengine.common.enums.SortDirection;
-import me.moirai.storyengine.common.util.Functions;
 import me.moirai.storyengine.common.web.SecurityContextAware;
 import me.moirai.storyengine.core.port.inbound.adventure.AdventureCatchUp;
 import me.moirai.storyengine.core.port.inbound.adventure.AdventureDetails;

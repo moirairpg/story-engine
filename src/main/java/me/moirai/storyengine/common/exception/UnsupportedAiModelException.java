@@ -1,6 +1,8 @@
 package me.moirai.storyengine.common.exception;
 
-public class UnsupportedAiModelException extends BusinessRuleViolationException {
+import es.thalesalv.commons.core.exception.BusinessException;
+
+public class UnsupportedAiModelException extends BusinessException {
 
     public UnsupportedAiModelException(String message) {
 

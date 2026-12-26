@@ -20,9 +20,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.enums.TranscriptChange;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.core.application.event.message.MessageTranscriptChangedEvent;
 import me.moirai.storyengine.core.application.event.message.NarrationRetriedEvent;
 import me.moirai.storyengine.core.domain.adventure.AdventureFixture;
@@ -69,7 +69,7 @@ public class RetryHandlerTest {
         when(messageRepository.getLastActive(anyLong())).thenReturn(Optional.empty());
 
         // when / then
-        assertThrows(BusinessRuleViolationException.class, () -> handler.handle(command));
+        assertThrows(BusinessException.class, () -> handler.handle(command));
     }
 
     @Test
@@ -84,7 +84,7 @@ public class RetryHandlerTest {
         when(messageRepository.getLastActive(anyLong())).thenReturn(Optional.of(lastMessage));
 
         // when / then
-        assertThrows(BusinessRuleViolationException.class, () -> handler.handle(command));
+        assertThrows(BusinessException.class, () -> handler.handle(command));
     }
 
     @Test

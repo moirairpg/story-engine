@@ -4,8 +4,8 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.Map;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.CharacterSkill;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 import me.moirai.storyengine.common.rules.CharacterSheetRules;
 
 public record SkillLevels(
@@ -118,7 +118,7 @@ public record SkillLevels(
     private static void validateRange(int level) {
 
         if (level < MIN_LEVEL || level > CharacterSheetRules.SKILL_MAX_LEVEL) {
-            throw new BusinessRuleViolationException("Skill levels must be between 0 and 4");
+            throw new BusinessException("Skill levels must be between 0 and 4");
         }
     }
 }

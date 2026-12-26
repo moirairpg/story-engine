@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
+import es.thalesalv.commons.core.exception.BusinessException;
 
 public class UsernameTest {
 
@@ -44,7 +44,7 @@ public class UsernameTest {
 
         // then
         assertThatThrownBy(() -> Username.of("a..b"))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("Username cannot contain two consecutive periods");
     }
 
@@ -53,7 +53,7 @@ public class UsernameTest {
 
         // then
         assertThatThrownBy(() -> Username.of("a"))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("Username must be between 2 and 32 characters");
     }
 
@@ -62,7 +62,7 @@ public class UsernameTest {
 
         // then
         assertThatThrownBy(() -> Username.of("a".repeat(33)))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("Username must be between 2 and 32 characters");
     }
 
@@ -71,7 +71,7 @@ public class UsernameTest {
 
         // then
         assertThatThrownBy(() -> Username.of("john doe"))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("Username may only contain letters, digits, underscores and periods");
     }
 
@@ -80,7 +80,7 @@ public class UsernameTest {
 
         // then
         assertThatThrownBy(() -> Username.of("john-doe"))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("Username may only contain letters, digits, underscores and periods");
     }
 
@@ -89,7 +89,7 @@ public class UsernameTest {
 
         // then
         assertThatThrownBy(() -> Username.of("Admin"))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("This name is reserved and cannot be used");
     }
 
@@ -98,7 +98,7 @@ public class UsernameTest {
 
         // then
         assertThatThrownBy(() -> Username.of("   "))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("Username is required");
     }
 

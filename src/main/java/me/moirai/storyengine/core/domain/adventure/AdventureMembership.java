@@ -1,12 +1,12 @@
 package me.moirai.storyengine.core.domain.adventure;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @Entity
 @Table(name = "adventure_membership")
@@ -31,15 +31,15 @@ public class AdventureMembership {
     private AdventureMembership(Long adventureId, Long playerCharacterId, Long playerId) {
 
         if (adventureId == null) {
-            throw new BusinessRuleViolationException("Adventure ID cannot be null");
+            throw new BusinessException("Adventure ID cannot be null");
         }
 
         if (playerCharacterId == null) {
-            throw new BusinessRuleViolationException("Player character ID cannot be null");
+            throw new BusinessException("Player character ID cannot be null");
         }
 
         if (playerId == null) {
-            throw new BusinessRuleViolationException("Player ID cannot be null");
+            throw new BusinessException("Player ID cannot be null");
         }
 
         this.adventureId = adventureId;

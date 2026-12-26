@@ -8,12 +8,12 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import es.thalesalv.commons.core.util.Functions;
 import me.moirai.storyengine.common.dbutil.Filters;
 import me.moirai.storyengine.common.dbutil.PaginatedQuery;
 import me.moirai.storyengine.common.dto.PaginatedResult;
 import me.moirai.storyengine.common.enums.CharacterClass;
 import me.moirai.storyengine.common.enums.PlayerCharacterSortField;
-import me.moirai.storyengine.common.util.Functions;
 import me.moirai.storyengine.core.port.inbound.character.SearchPlayerCharacters;
 import me.moirai.storyengine.core.port.outbound.character.PlayerCharacterSearchReader;
 import me.moirai.storyengine.core.port.outbound.character.PlayerCharacterSummaryRow;

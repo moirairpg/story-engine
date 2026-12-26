@@ -2,10 +2,10 @@ package me.moirai.storyengine.core.application.command.user;
 
 import org.springframework.context.ApplicationEventPublisher;
 
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.annotation.Authorize;
 import me.moirai.storyengine.common.annotation.CommandHandler;
 import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.port.inbound.userdetails.DeleteUserByUsername;
 import me.moirai.storyengine.core.port.outbound.userdetails.UserRepository;

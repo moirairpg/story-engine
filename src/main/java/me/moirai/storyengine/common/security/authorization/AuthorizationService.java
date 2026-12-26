@@ -4,7 +4,7 @@ import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
-import me.moirai.storyengine.common.exception.AccessDeniedException;
+import es.thalesalv.commons.core.exception.AccessDeniedException;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
 
 @Service

@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.Moderation;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 public class ModerationTest {
 
@@ -32,7 +32,7 @@ public class ModerationTest {
         String moderationString = "ahahahaha";
 
         // Then
-        assertThrows(BusinessRuleViolationException.class, () -> Moderation.fromString(moderationString));
+        assertThrows(BusinessException.class, () -> Moderation.fromString(moderationString));
     }
 
     @Test
@@ -42,6 +42,6 @@ public class ModerationTest {
         String moderationString = null;
 
         // Then
-        assertThrows(BusinessRuleViolationException.class, () -> Moderation.fromString(moderationString));
+        assertThrows(BusinessException.class, () -> Moderation.fromString(moderationString));
     }
 }

@@ -18,7 +18,7 @@ import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.util.MimeTypeUtils;
 import org.springframework.web.client.RestClient;
 
-import me.moirai.storyengine.common.exception.AuthenticationFailedException;
+import es.thalesalv.commons.core.exception.AuthenticationFailedException;
 import me.moirai.storyengine.common.exception.RestException;
 import me.moirai.storyengine.infrastructure.outbound.adapter.discord.DiscordAuthenticationAdapter;
 

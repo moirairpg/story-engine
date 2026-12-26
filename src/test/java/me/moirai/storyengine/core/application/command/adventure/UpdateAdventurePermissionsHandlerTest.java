@@ -20,11 +20,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.domain.Permission;
 import me.moirai.storyengine.common.enums.PermissionLevel;
 import me.moirai.storyengine.common.enums.Visibility;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.core.domain.adventure.AdventureAccessGrantedEvent;
 import me.moirai.storyengine.core.domain.adventure.AdventureFixture;
 import me.moirai.storyengine.core.domain.userdetails.User;
@@ -118,7 +118,7 @@ public class UpdateAdventurePermissionsHandlerTest {
                 ADVENTURE_ID, Visibility.PRIVATE, List.of(new AssetMemberInput("owner", PermissionLevel.WRITE)));
 
         // when
-        var thrown = assertThatExceptionOfType(BusinessRuleViolationException.class)
+        var thrown = assertThatExceptionOfType(BusinessException.class)
                 .isThrownBy(() -> handler.execute(command));
 
         // then

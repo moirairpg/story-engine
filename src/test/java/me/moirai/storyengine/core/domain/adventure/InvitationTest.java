@@ -5,8 +5,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.InvitationStatus;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 public class InvitationTest {
 
@@ -28,7 +28,7 @@ public class InvitationTest {
 
         // then
         assertThatThrownBy(() -> Invitation.builder().adventureId(1L).inviterId(2L).build())
-                .isInstanceOf(BusinessRuleViolationException.class);
+                .isInstanceOf(BusinessException.class);
     }
 
     @Test
@@ -36,7 +36,7 @@ public class InvitationTest {
 
         // then
         assertThatThrownBy(() -> Invitation.builder().userId(1L).inviterId(2L).build())
-                .isInstanceOf(BusinessRuleViolationException.class);
+                .isInstanceOf(BusinessException.class);
     }
 
     @Test
@@ -44,7 +44,7 @@ public class InvitationTest {
 
         // then
         assertThatThrownBy(() -> Invitation.builder().adventureId(1L).userId(1L).build())
-                .isInstanceOf(BusinessRuleViolationException.class);
+                .isInstanceOf(BusinessException.class);
     }
 
     @Test
@@ -81,7 +81,7 @@ public class InvitationTest {
         invitation.accept();
 
         // then
-        assertThatThrownBy(invitation::accept).isInstanceOf(BusinessRuleViolationException.class);
+        assertThatThrownBy(invitation::accept).isInstanceOf(BusinessException.class);
     }
 
     @Test
@@ -92,6 +92,6 @@ public class InvitationTest {
         invitation.decline();
 
         // then
-        assertThatThrownBy(invitation::decline).isInstanceOf(BusinessRuleViolationException.class);
+        assertThatThrownBy(invitation::decline).isInstanceOf(BusinessException.class);
     }
 }

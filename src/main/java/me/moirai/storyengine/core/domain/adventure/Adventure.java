@@ -14,6 +14,9 @@ import java.util.stream.Collectors;
 
 import com.fasterxml.uuid.Generators;
 
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
+import es.thalesalv.commons.core.util.Functions;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
@@ -39,9 +42,6 @@ import me.moirai.storyengine.common.enums.InvitationStatus;
 import me.moirai.storyengine.common.enums.Moderation;
 import me.moirai.storyengine.common.enums.PermissionLevel;
 import me.moirai.storyengine.common.enums.Visibility;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
-import me.moirai.storyengine.common.util.Functions;
 
 @Entity
 @Table(name = "adventure")
@@ -310,15 +310,15 @@ public class Adventure extends ShareableAsset {
     public void enrollPlayerCharacter(Long playerCharacterId, Long playerId) {
 
         if (roster.size() >= MAX_ROSTER_SIZE) {
-            throw new BusinessRuleViolationException("Adventure roster is full");
+            throw new BusinessException("Adventure roster is full");
         }
 
         if (hasCharacter(playerCharacterId)) {
-            throw new BusinessRuleViolationException("Character is already enrolled in this adventure");
+            throw new BusinessException("Character is already enrolled in this adventure");
         }
 
         if (hasPlayer(playerId)) {
-            throw new BusinessRuleViolationException("Player already enrolled in this adventure");
+            throw new BusinessException("Player already enrolled in this adventure");
         }
 
         roster.add(AdventureMembership.of(this.id, playerCharacterId, playerId));
@@ -394,7 +394,7 @@ public class Adventure extends ShareableAsset {
                 .anyMatch(invitation -> invitation.getUserId().equals(userId) && invitation.isPending());
 
         if (alreadyInvited) {
-            throw new BusinessRuleViolationException("User already has a pending invitation for this adventure");
+            throw new BusinessException("User already has a pending invitation for this adventure");
         }
 
         var invitation = Invitation.builder()
@@ -654,19 +654,19 @@ public class Adventure extends ShareableAsset {
         public Adventure build() {
 
             if (isBlank(name)) {
-                throw new BusinessRuleViolationException("Adventure name cannot be null or empty");
+                throw new BusinessException("Adventure name cannot be null or empty");
             }
 
             if (modelConfiguration == null) {
-                throw new BusinessRuleViolationException("Model configuration cannot be null");
+                throw new BusinessException("Model configuration cannot be null");
             }
 
             if (moderation == null) {
-                throw new BusinessRuleViolationException("Moderation cannot be null");
+                throw new BusinessException("Moderation cannot be null");
             }
 
             if (visibility == null) {
-                throw new BusinessRuleViolationException("Visibility cannot be null");
+                throw new BusinessException("Visibility cannot be null");
             }
 
             return new Adventure(this);

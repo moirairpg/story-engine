@@ -1,8 +1,8 @@
 package me.moirai.storyengine.core.application.query.adventure;
 
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.annotation.QueryHandler;
 import me.moirai.storyengine.common.cqs.query.AbstractQueryHandler;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.core.port.inbound.adventure.GetPendingAdventureInvitation;
 import me.moirai.storyengine.core.port.inbound.adventure.PendingAdventureInvitationDetails;
 import me.moirai.storyengine.core.port.outbound.adventure.InvitationReader;

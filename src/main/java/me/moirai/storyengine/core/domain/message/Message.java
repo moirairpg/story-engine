@@ -8,6 +8,7 @@ import java.util.UUID;
 
 import com.fasterxml.uuid.Generators;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -22,7 +23,6 @@ import me.moirai.storyengine.common.domain.DomainEvent;
 import me.moirai.storyengine.common.enums.ActionOutcome;
 import me.moirai.storyengine.common.enums.MessageAuthorRole;
 import me.moirai.storyengine.common.enums.MessageStatus;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @Entity
 @Table(name = "message")
@@ -172,7 +172,7 @@ public class Message extends Asset {
     public void updateContent(String content) {
 
         if (isBlank(content)) {
-            throw new BusinessRuleViolationException("Message content cannot be null or empty");
+            throw new BusinessException("Message content cannot be null or empty");
         }
 
         this.content = content;
@@ -228,19 +228,19 @@ public class Message extends Asset {
 
         public Message build() {
             if (adventureId == null) {
-                throw new BusinessRuleViolationException("Adventure ID is required");
+                throw new BusinessException("Adventure ID is required");
             }
 
             if (role == null) {
-                throw new BusinessRuleViolationException("Role is required");
+                throw new BusinessException("Role is required");
             }
 
             if (content == null || content.isBlank()) {
-                throw new BusinessRuleViolationException("Content is required");
+                throw new BusinessException("Content is required");
             }
 
             if (isBlank(authorCharacterName)) {
-                throw new BusinessRuleViolationException("Author character name is required");
+                throw new BusinessException("Author character name is required");
             }
 
             return new Message(this);

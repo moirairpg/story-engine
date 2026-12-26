@@ -2,9 +2,9 @@ package me.moirai.storyengine.core.application.command.user;
 
 import static me.moirai.storyengine.common.enums.Role.PLAYER;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.annotation.CommandHandler;
 import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.port.inbound.userdetails.CreateUser;
 import me.moirai.storyengine.core.port.outbound.discord.DiscordAuthenticationPort;
@@ -37,7 +37,7 @@ public class CreateUserHandler extends AbstractCommandHandler<CreateUser, Void> 
 
         repository.findByUsername(command.username())
                 .ifPresent(existing -> {
-                    throw new BusinessRuleViolationException(USERNAME_TAKEN);
+                    throw new BusinessException(USERNAME_TAKEN);
                 });
 
         repository.save(User.builder()

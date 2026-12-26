@@ -2,10 +2,10 @@ package me.moirai.storyengine.core.application.command.character;
 
 import java.util.Map;
 
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.annotation.Authorize;
 import me.moirai.storyengine.common.annotation.CommandHandler;
 import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.rules.CharacterSheetRules;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.domain.character.PlayerCharacter;

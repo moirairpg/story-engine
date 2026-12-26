@@ -8,8 +8,8 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.Role;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 public class UserTest {
 
@@ -117,7 +117,7 @@ public class UserTest {
 
         // then
         assertThatThrownBy(() -> user.updateActiveState(false, user.getUsername()))
-                .isInstanceOf(BusinessRuleViolationException.class);
+                .isInstanceOf(BusinessException.class);
     }
 
     @Test
@@ -128,7 +128,7 @@ public class UserTest {
 
         // then
         assertThatThrownBy(() -> user.updateRole(Role.ADMIN, user.getUsername()))
-                .isInstanceOf(BusinessRuleViolationException.class);
+                .isInstanceOf(BusinessException.class);
     }
 
     @Test
@@ -195,7 +195,7 @@ public class UserTest {
 
         // then
         assertThatThrownBy(() -> user.updateBio(bio))
-                .isInstanceOf(BusinessRuleViolationException.class);
+                .isInstanceOf(BusinessException.class);
     }
 
     @Test

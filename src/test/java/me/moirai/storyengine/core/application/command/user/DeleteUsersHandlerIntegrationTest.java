@@ -12,12 +12,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.AbstractDatabaseIntegrationTest;
 import me.moirai.storyengine.common.domain.Permission;
 import me.moirai.storyengine.common.enums.PermissionLevel;
 import me.moirai.storyengine.common.enums.Role;
 import me.moirai.storyengine.common.enums.Visibility;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
 import me.moirai.storyengine.common.security.authentication.MoiraiSecurityContext;
 import me.moirai.storyengine.core.domain.userdetails.User;
@@ -104,7 +104,7 @@ public class DeleteUsersHandlerIntegrationTest extends AbstractDatabaseIntegrati
 
         // then
         assertThatThrownBy(() -> handler.handle(command))
-                .isInstanceOf(BusinessRuleViolationException.class);
+                .isInstanceOf(BusinessException.class);
 
         assertThat(countWhere("moirai_user", "id", firstUser.getId())).isOne();
         assertThat(countWhere("moirai_user", "id", secondUser.getId())).isOne();

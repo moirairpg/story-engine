@@ -25,10 +25,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
+import es.thalesalv.commons.core.exception.NotFoundException;
+import es.thalesalv.commons.core.util.StringProcessor;
 import me.moirai.storyengine.common.dto.MessageSummary;
 import me.moirai.storyengine.common.enums.MessageAuthorRole;
-import me.moirai.storyengine.common.exception.NotFoundException;
-import me.moirai.storyengine.common.util.StringProcessor;
 import me.moirai.storyengine.core.application.service.ActionEvaluationService;
 import me.moirai.storyengine.core.application.service.StoryContext;
 import me.moirai.storyengine.core.application.service.StoryContextService;

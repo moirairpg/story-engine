@@ -6,15 +6,15 @@ import java.util.UUID;
 
 import org.springframework.context.ApplicationEventPublisher;
 
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
+import es.thalesalv.commons.core.util.Functions;
 import me.moirai.storyengine.common.annotation.Authorize;
 import me.moirai.storyengine.common.annotation.CommandHandler;
 import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
 import me.moirai.storyengine.common.dto.MessageSummary;
 import me.moirai.storyengine.common.enums.MessageAuthorRole;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
-import me.moirai.storyengine.common.util.Functions;
 import me.moirai.storyengine.core.application.event.message.MessageEditedEvent;
 import me.moirai.storyengine.core.application.event.message.MessageTranscriptChangedEvent;
 import me.moirai.storyengine.core.domain.userdetails.User;
@@ -65,7 +65,7 @@ public class EditMessageAndGenerateOutputHandler extends AbstractCommandHandler<
                 .orElseThrow(() -> new NotFoundException("Message not found"));
 
         if (message.getRole() != MessageAuthorRole.USER) {
-            throw new BusinessRuleViolationException(
+            throw new BusinessException(
                     "Cannot edit and generate output: the message is not a player message");
         }
 
