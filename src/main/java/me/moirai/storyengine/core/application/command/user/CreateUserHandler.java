@@ -3,8 +3,8 @@ package me.moirai.storyengine.core.application.command.user;
 import static me.moirai.storyengine.common.enums.Role.PLAYER;
 
 import es.thalesalv.commons.core.exception.BusinessException;
-import me.moirai.storyengine.common.annotation.CommandHandler;
-import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
+import es.thalesalv.commons.cqs.annotation.CommandHandler;
+import es.thalesalv.commons.cqs.command.AbstractCommandHandler;
 import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.port.inbound.userdetails.CreateUser;
 import me.moirai.storyengine.core.port.outbound.discord.DiscordAuthenticationPort;

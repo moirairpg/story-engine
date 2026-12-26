@@ -30,8 +30,8 @@ import org.springframework.web.socket.client.standard.StandardWebSocketClient;
 import org.springframework.web.socket.messaging.WebSocketStompClient;
 
 import es.thalesalv.commons.core.exception.AuthenticationFailedException;
+import es.thalesalv.commons.cqs.command.CommandRunner;
 import me.moirai.storyengine.AbstractDatabaseIntegrationTest;
-import me.moirai.storyengine.common.cqs.command.CommandRunner;
 import me.moirai.storyengine.common.enums.Role;
 import me.moirai.storyengine.common.security.authentication.MoiraiCookie;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import es.thalesalv.commons.core.exception.AuthenticationFailedException;
 import es.thalesalv.commons.core.exception.NotFoundException;
-import me.moirai.storyengine.common.cqs.query.QueryRunner;
+import es.thalesalv.commons.cqs.query.QueryRunner;
 import me.moirai.storyengine.common.exception.AccountDeactivatedException;
 import me.moirai.storyengine.core.port.inbound.userdetails.GetAuthenticatedUserDetails;
 

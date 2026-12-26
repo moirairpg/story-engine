@@ -16,11 +16,11 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
 
+import es.thalesalv.commons.cqs.command.CommandRunner;
+import es.thalesalv.commons.cqs.query.QueryRunner;
 import io.swagger.v3.oas.annotations.Hidden;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
-import me.moirai.storyengine.common.cqs.command.CommandRunner;
-import me.moirai.storyengine.common.cqs.query.QueryRunner;
 import me.moirai.storyengine.common.security.authentication.AuthorizationStateCookie;
 import me.moirai.storyengine.common.security.authentication.SessionCookieWriter;
 import me.moirai.storyengine.common.security.authentication.SessionTerminationService;

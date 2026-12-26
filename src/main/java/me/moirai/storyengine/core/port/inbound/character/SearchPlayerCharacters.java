@@ -1,6 +1,6 @@
 package me.moirai.storyengine.core.port.inbound.character;
 
-import me.moirai.storyengine.common.cqs.query.Query;
+import es.thalesalv.commons.cqs.query.Query;
 import me.moirai.storyengine.common.dto.PaginatedResult;
 import me.moirai.storyengine.common.enums.CharacterClass;
 import me.moirai.storyengine.common.enums.PlayerCharacterSortField;

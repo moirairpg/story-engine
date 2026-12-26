@@ -4,7 +4,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import es.thalesalv.commons.core.util.Functions;
-import me.moirai.storyengine.common.cqs.command.Command;
+import es.thalesalv.commons.cqs.command.Command;
 import me.moirai.storyengine.common.dto.PermissionDto;
 import me.moirai.storyengine.common.enums.Moderation;
 import me.moirai.storyengine.common.enums.Visibility;

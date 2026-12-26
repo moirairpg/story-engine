@@ -5,8 +5,8 @@ import static org.apache.commons.lang3.StringUtils.isEmpty;
 import java.util.Arrays;
 import java.util.List;
 
-import me.moirai.storyengine.common.annotation.QueryHandler;
-import me.moirai.storyengine.common.cqs.query.AbstractQueryHandler;
+import es.thalesalv.commons.cqs.annotation.QueryHandler;
+import es.thalesalv.commons.cqs.query.AbstractQueryHandler;
 import me.moirai.storyengine.common.enums.ArtificialIntelligenceModel;
 import me.moirai.storyengine.core.port.inbound.model.AiModelResult;
 import me.moirai.storyengine.core.port.inbound.model.SearchModels;

@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import me.moirai.storyengine.common.cqs.command.CommandRunner;
+import es.thalesalv.commons.cqs.command.CommandRunner;
 import me.moirai.storyengine.core.port.inbound.GenerateImage;
 import me.moirai.storyengine.infrastructure.inbound.rest.request.ImageGenerationRequest;
 

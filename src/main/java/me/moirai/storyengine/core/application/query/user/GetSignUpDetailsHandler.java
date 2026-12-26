@@ -1,7 +1,7 @@
 package me.moirai.storyengine.core.application.query.user;
 
-import me.moirai.storyengine.common.annotation.QueryHandler;
-import me.moirai.storyengine.common.cqs.query.AbstractQueryHandler;
+import es.thalesalv.commons.cqs.annotation.QueryHandler;
+import es.thalesalv.commons.cqs.query.AbstractQueryHandler;
 import me.moirai.storyengine.core.port.inbound.userdetails.GetSignUpDetails;
 import me.moirai.storyengine.core.port.inbound.userdetails.SignUpDetailsResult;
 import me.moirai.storyengine.core.port.outbound.discord.DiscordAuthenticationPort;

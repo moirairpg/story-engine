@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.messaging.simp.annotation.SubscribeMapping;
 import org.springframework.stereotype.Controller;
 
-import me.moirai.storyengine.common.cqs.query.QueryRunner;
+import es.thalesalv.commons.cqs.query.QueryRunner;
 import me.moirai.storyengine.common.web.SecurityContextAware;
 import me.moirai.storyengine.core.port.inbound.notification.GetActiveBroadcastNotifications;
 import me.moirai.storyengine.core.port.inbound.notification.GetActiveSystemNotifications;

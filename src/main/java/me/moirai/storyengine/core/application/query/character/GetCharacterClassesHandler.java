@@ -3,8 +3,8 @@ package me.moirai.storyengine.core.application.query.character;
 import java.util.Arrays;
 import java.util.List;
 
-import me.moirai.storyengine.common.annotation.QueryHandler;
-import me.moirai.storyengine.common.cqs.query.AbstractQueryHandler;
+import es.thalesalv.commons.cqs.annotation.QueryHandler;
+import es.thalesalv.commons.cqs.query.AbstractQueryHandler;
 import me.moirai.storyengine.common.enums.CharacterClass;
 import me.moirai.storyengine.core.port.inbound.character.CharacterClassResult;
 import me.moirai.storyengine.core.port.inbound.character.CharacterSkillResult;

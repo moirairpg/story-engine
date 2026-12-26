@@ -9,7 +9,7 @@ import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.annotation.SendToUser;
 import org.springframework.stereotype.Controller;
 
-import me.moirai.storyengine.common.cqs.command.CommandRunner;
+import es.thalesalv.commons.cqs.command.CommandRunner;
 import me.moirai.storyengine.common.web.SecurityContextAware;
 import me.moirai.storyengine.core.port.inbound.message.DeleteMessage;
 import me.moirai.storyengine.core.port.inbound.message.EditMessage;

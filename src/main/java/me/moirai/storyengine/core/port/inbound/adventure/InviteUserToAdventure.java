@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import es.thalesalv.commons.core.util.Functions;
-import me.moirai.storyengine.common.cqs.command.Command;
+import es.thalesalv.commons.cqs.command.Command;
 
 public record InviteUserToAdventure(
         UUID adventureId,

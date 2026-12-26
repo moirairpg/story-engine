@@ -3,8 +3,8 @@ package me.moirai.storyengine.core.application.command.character;
 import java.util.Map;
 
 import es.thalesalv.commons.core.exception.NotFoundException;
-import me.moirai.storyengine.common.annotation.CommandHandler;
-import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
+import es.thalesalv.commons.cqs.annotation.CommandHandler;
+import es.thalesalv.commons.cqs.command.AbstractCommandHandler;
 import me.moirai.storyengine.common.rules.CharacterSheetRules;
 import me.moirai.storyengine.core.domain.character.PlayerCharacter;
 import me.moirai.storyengine.core.port.inbound.character.CreatePlayerCharacter;

@@ -2,7 +2,7 @@ package me.moirai.storyengine.core.port.inbound.world;
 
 import java.util.UUID;
 
-import me.moirai.storyengine.common.cqs.command.Command;
+import es.thalesalv.commons.cqs.command.Command;
 import me.moirai.storyengine.core.port.inbound.ImageResult;
 
 public record UploadWorldImage(

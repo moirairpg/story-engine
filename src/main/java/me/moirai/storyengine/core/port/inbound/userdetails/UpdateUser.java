@@ -1,6 +1,6 @@
 package me.moirai.storyengine.core.port.inbound.userdetails;
 
-import me.moirai.storyengine.common.cqs.command.Command;
+import es.thalesalv.commons.cqs.command.Command;
 import me.moirai.storyengine.common.enums.Role;
 
 public record UpdateUser(
