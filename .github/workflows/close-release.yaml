@@ -41,6 +41,18 @@ jobs:
           java-version: "25"
           distribution: "temurin"
 
+      - name: Check dependency versions
+        env:
+          GITLAB_MAVEN_TOKEN: ${{ secrets.GITLAB_MAVEN_TOKEN }}
+        run: |
+          mvn dependency:list -q -s .github/maven-settings.xml -DoutputFile="$RUNNER_TEMP/dependencies.txt"
+          UNRELEASED=$(grep -E -- ':[^: ]*-(SNAPSHOT|RC)[^: ]*:(compile|provided|runtime|test|system)' "$RUNNER_TEMP/dependencies.txt" || true)
+          if [ -n "$UNRELEASED" ]; then
+            echo "::error::A release cannot be closed while a dependency is on a SNAPSHOT or RC version:"
+            echo "$UNRELEASED"
+            exit 1
+          fi
+
       - name: Configure git
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
