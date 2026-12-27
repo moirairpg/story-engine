@@ -2,7 +2,7 @@ package me.moirai.storyengine.core.application.query.character;
 
 import es.thalesalv.commons.cqs.annotation.QueryHandler;
 import es.thalesalv.commons.cqs.query.AbstractQueryHandler;
-import me.moirai.storyengine.common.dto.PaginatedResult;
+import es.thalesalv.commons.psqlutils.PaginatedResult;
 import me.moirai.storyengine.core.port.inbound.character.PlayerCharacterSummary;
 import me.moirai.storyengine.core.port.inbound.character.SearchPlayerCharacters;
 import me.moirai.storyengine.core.port.outbound.character.PlayerCharacterSearchReader;

@@ -3,9 +3,9 @@ package me.moirai.storyengine.core.port.inbound.userdetails;
 import java.time.Instant;
 
 import es.thalesalv.commons.cqs.query.Query;
-import me.moirai.storyengine.common.dto.PaginatedResult;
+import es.thalesalv.commons.psqlutils.PaginatedResult;
+import es.thalesalv.commons.psqlutils.SortDirection;
 import me.moirai.storyengine.common.enums.Role;
-import me.moirai.storyengine.common.enums.SortDirection;
 
 public record SearchUsers(
         String username,

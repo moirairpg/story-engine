@@ -8,11 +8,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import me.moirai.storyengine.common.dbutil.PaginationRepository;
 import me.moirai.storyengine.core.domain.userdetails.User;
 
 public interface UserJpaRepository
-                extends JpaRepository<User, Long>, PaginationRepository<User, Long> {
+                extends JpaRepository<User, Long> {
 
         Optional<User> findByDiscordId(String discordId);
 

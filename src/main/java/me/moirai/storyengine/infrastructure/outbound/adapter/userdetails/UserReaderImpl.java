@@ -7,8 +7,8 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-import me.moirai.storyengine.common.dbutil.Filter;
-import me.moirai.storyengine.common.dbutil.QueryBuilder;
+import es.thalesalv.commons.psqlutils.Filter;
+import es.thalesalv.commons.psqlutils.QueryBuilder;
 import me.moirai.storyengine.common.enums.Role;
 import me.moirai.storyengine.core.port.outbound.userdetails.UserData;
 import me.moirai.storyengine.core.port.outbound.userdetails.UserReader;

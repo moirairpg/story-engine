@@ -2,7 +2,7 @@ package me.moirai.storyengine.core.application.query.adventure;
 
 import es.thalesalv.commons.cqs.annotation.QueryHandler;
 import es.thalesalv.commons.cqs.query.AbstractQueryHandler;
-import me.moirai.storyengine.common.dto.PaginatedResult;
+import es.thalesalv.commons.psqlutils.PaginatedResult;
 import me.moirai.storyengine.common.enums.PermissionLevel;
 import me.moirai.storyengine.core.port.inbound.adventure.AdventureSummary;
 import me.moirai.storyengine.core.port.inbound.adventure.SearchAdventures;

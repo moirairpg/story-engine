@@ -13,7 +13,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import me.moirai.storyengine.common.dto.PaginatedResult;
+import es.thalesalv.commons.psqlutils.PaginatedResult;
 import me.moirai.storyengine.common.enums.CharacterClass;
 import me.moirai.storyengine.core.port.inbound.character.SearchPlayerCharacters;
 import me.moirai.storyengine.core.port.outbound.character.PlayerCharacterSearchReader;

@@ -12,7 +12,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import me.moirai.storyengine.common.dto.CursorResult;
+import es.thalesalv.commons.psqlutils.CursorResult;
 import me.moirai.storyengine.common.dto.MessageSummary;
 import me.moirai.storyengine.core.port.inbound.adventure.SearchAdventureMessages;
 import me.moirai.storyengine.core.port.outbound.message.MessageSearchReader;

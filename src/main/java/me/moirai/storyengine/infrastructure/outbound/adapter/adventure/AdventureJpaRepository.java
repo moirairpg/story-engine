@@ -8,11 +8,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
-import me.moirai.storyengine.common.dbutil.PaginationRepository;
 import me.moirai.storyengine.core.domain.adventure.Adventure;
 
 public interface AdventureJpaRepository
-        extends JpaRepository<Adventure, Long>, PaginationRepository<Adventure, Long> {
+        extends JpaRepository<Adventure, Long> {
 
     Optional<Adventure> findByPublicId(UUID publicId);
 

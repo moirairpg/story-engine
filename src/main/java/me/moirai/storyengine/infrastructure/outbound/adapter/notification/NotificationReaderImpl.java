@@ -9,10 +9,10 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 import es.thalesalv.commons.core.util.Functions;
-import me.moirai.storyengine.common.dbutil.Filter;
-import me.moirai.storyengine.common.dbutil.Filters;
-import me.moirai.storyengine.common.dbutil.QueryBuilder;
-import me.moirai.storyengine.common.dbutil.SqlArrays;
+import es.thalesalv.commons.psqlutils.Filter;
+import es.thalesalv.commons.psqlutils.Filters;
+import es.thalesalv.commons.psqlutils.QueryBuilder;
+import es.thalesalv.commons.psqlutils.SqlArrays;
 import me.moirai.storyengine.common.enums.Role;
 import me.moirai.storyengine.common.enums.NotificationLevel;
 import me.moirai.storyengine.common.enums.NotificationType;

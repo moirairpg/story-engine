@@ -3,7 +3,7 @@ package me.moirai.storyengine.core.application.query.notification;
 import es.thalesalv.commons.authorization.annotation.Authorize;
 import es.thalesalv.commons.cqs.annotation.QueryHandler;
 import es.thalesalv.commons.cqs.query.AbstractQueryHandler;
-import me.moirai.storyengine.common.dto.PaginatedResult;
+import es.thalesalv.commons.psqlutils.PaginatedResult;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.port.inbound.notification.NotificationSummary;
 import me.moirai.storyengine.core.port.inbound.notification.SearchNotifications;

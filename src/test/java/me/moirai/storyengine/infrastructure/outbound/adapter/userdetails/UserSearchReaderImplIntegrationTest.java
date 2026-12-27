@@ -9,9 +9,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import es.thalesalv.commons.psqlutils.SortDirection;
 import me.moirai.storyengine.AbstractDatabaseIntegrationTest;
 import me.moirai.storyengine.common.enums.Role;
-import me.moirai.storyengine.common.enums.SortDirection;
 import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.port.inbound.userdetails.SearchUsers;
 import me.moirai.storyengine.core.port.inbound.userdetails.UserSortField;

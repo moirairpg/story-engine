@@ -8,13 +8,13 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-import me.moirai.storyengine.common.dbutil.Filter;
-import me.moirai.storyengine.common.dbutil.Filters;
-import me.moirai.storyengine.common.dbutil.QueryBuilder;
-import me.moirai.storyengine.common.dto.CursorResult;
+import es.thalesalv.commons.psqlutils.CursorResult;
+import es.thalesalv.commons.psqlutils.Filter;
+import es.thalesalv.commons.psqlutils.Filters;
+import es.thalesalv.commons.psqlutils.QueryBuilder;
+import es.thalesalv.commons.psqlutils.SortDirection;
 import me.moirai.storyengine.common.dto.MessageSummary;
 import me.moirai.storyengine.common.enums.MessageAuthorRole;
-import me.moirai.storyengine.common.enums.SortDirection;
 import me.moirai.storyengine.common.enums.MessageStatus;
 import me.moirai.storyengine.core.port.inbound.adventure.SearchAdventureMessages;
 import me.moirai.storyengine.core.port.outbound.message.MessageSearchReader;
