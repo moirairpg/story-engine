@@ -9,11 +9,11 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.TransactionTemplate;
 
+import es.thalesalv.commons.authorization.annotation.Authorize;
 import es.thalesalv.commons.core.exception.BusinessException;
 import es.thalesalv.commons.core.exception.NotFoundException;
 import es.thalesalv.commons.cqs.annotation.CommandHandler;
 import es.thalesalv.commons.cqs.command.AbstractCommandHandler;
-import me.moirai.storyengine.common.annotation.Authorize;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.port.inbound.userdetails.DeleteUsers;

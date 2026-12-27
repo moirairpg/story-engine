@@ -8,10 +8,10 @@ import java.util.stream.Collectors;
 
 import org.springframework.context.ApplicationEventPublisher;
 
+import es.thalesalv.commons.authorization.annotation.Authorize;
 import es.thalesalv.commons.core.exception.NotFoundException;
 import es.thalesalv.commons.cqs.annotation.CommandHandler;
 import es.thalesalv.commons.cqs.command.AbstractCommandHandler;
-import me.moirai.storyengine.common.annotation.Authorize;
 import me.moirai.storyengine.common.domain.Permission;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.domain.userdetails.User;

@@ -2,23 +2,29 @@ package me.moirai.storyengine.infrastructure.security.authorization.adventure;
 
 import org.springframework.stereotype.Component;
 
+import es.thalesalv.commons.authorization.AuthorizationContext;
 import me.moirai.storyengine.common.enums.InvitationStatus;
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
-import me.moirai.storyengine.common.security.authorization.OperationAuthorizer;
+import me.moirai.storyengine.common.security.authorization.MoiraiOperationAuthorizer;
 import me.moirai.storyengine.core.port.outbound.adventure.InvitationReader;
 
 @Component
-public class DeclineAdventureInvitationAuthorizer implements OperationAuthorizer {
+public class DeclineAdventureInvitationAuthorizer implements MoiraiOperationAuthorizer {
 
     private final InvitationReader invitationReader;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
 
-    public DeclineAdventureInvitationAuthorizer(InvitationReader invitationReader) {
+    public DeclineAdventureInvitationAuthorizer(
+            InvitationReader invitationReader,
+            AuthenticatedUserProvider authenticatedUserProvider) {
+
         this.invitationReader = invitationReader;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     @Override
-    public AuthorizationOperation getOperation() {
+    public String getOperation() {
         return AuthorizationOperation.DECLINE_ADVENTURE_INVITATION;
     }
 
@@ -26,7 +32,7 @@ public class DeclineAdventureInvitationAuthorizer implements OperationAuthorizer
     public boolean authorize(AuthorizationContext context) {
 
         var invitationId = context.getFieldAsUuid("invitationId");
-        var principal = context.getPrincipal();
+        var principal = authenticatedUserProvider.getAuthenticatedUser();
 
         return invitationReader.getByPublicId(invitationId)
                 .map(invitation -> invitation.recipientUsername().equals(principal.username())

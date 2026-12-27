@@ -14,10 +14,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import es.thalesalv.commons.authorization.AuthorizationContext;
 import me.moirai.storyengine.common.enums.InvitationStatus;
 import me.moirai.storyengine.common.enums.Role;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
 import me.moirai.storyengine.core.port.outbound.adventure.InvitationRecipientRow;
 import me.moirai.storyengine.core.port.outbound.adventure.InvitationReader;
 
@@ -28,6 +29,9 @@ public class DeclineAdventureInvitationAuthorizerTest {
 
     @Mock
     private InvitationReader invitationReader;
+
+    @Mock
+    private AuthenticatedUserProvider authenticatedUserProvider;
 
     @InjectMocks
     private DeclineAdventureInvitationAuthorizer authorizer;
@@ -107,6 +111,7 @@ public class DeclineAdventureInvitationAuthorizerTest {
     }
 
     private AuthorizationContext contextWith(MoiraiPrincipal principal) {
-        return new AuthorizationContext(principal, Map.of("invitationId", INVITATION_ID));
+        when(authenticatedUserProvider.getAuthenticatedUser()).thenReturn(principal);
+        return new AuthorizationContext(Map.of("invitationId", INVITATION_ID));
     }
 }

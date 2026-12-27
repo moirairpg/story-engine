@@ -16,10 +16,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import es.thalesalv.commons.authorization.AuthorizationContext;
 import me.moirai.storyengine.common.enums.Role;
 import me.moirai.storyengine.common.enums.Visibility;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.port.inbound.AssetPermissionsData;
 import me.moirai.storyengine.core.port.inbound.message.MessageAuthorship;
@@ -40,6 +41,9 @@ public class EditMessageAuthorizerTest {
 
     @Mock
     private MessageAuthorizationReader messageAuthorizationReader;
+
+    @Mock
+    private AuthenticatedUserProvider authenticatedUserProvider;
 
     @InjectMocks
     private EditMessageAuthorizer authorizer;
@@ -180,6 +184,7 @@ public class EditMessageAuthorizerTest {
     }
 
     private AuthorizationContext contextWith(MoiraiPrincipal principal) {
-        return new AuthorizationContext(principal, Map.of("adventureId", ADVENTURE_ID, "messageId", MESSAGE_ID));
+        when(authenticatedUserProvider.getAuthenticatedUser()).thenReturn(principal);
+        return new AuthorizationContext(Map.of("adventureId", ADVENTURE_ID, "messageId", MESSAGE_ID));
     }
 }

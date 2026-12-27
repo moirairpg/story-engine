@@ -177,6 +177,11 @@
             <version>${java-commons.version}</version>
         </dependency>
         <dependency>
+            <groupId>es.thalesalv.commons</groupId>
+            <artifactId>authorization</artifactId>
+            <version>${java-commons.version}</version>
+        </dependency>
+        <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
         </dependency>

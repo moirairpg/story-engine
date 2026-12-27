@@ -2,31 +2,37 @@ package me.moirai.storyengine.infrastructure.security.authorization.adventure;
 
 import org.springframework.stereotype.Component;
 
+import es.thalesalv.commons.authorization.AuthorizationContext;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
-import me.moirai.storyengine.common.security.authorization.OperationAuthorizer;
+import me.moirai.storyengine.common.security.authorization.MoiraiOperationAuthorizer;
 import me.moirai.storyengine.core.port.inbound.AssetPermissionsData;
 import me.moirai.storyengine.core.port.outbound.adventure.AdventureAuthorizationReader;
 
 @Component
-public class InviteToAdventureAuthorizer implements OperationAuthorizer {
+public class InviteToAdventureAuthorizer implements MoiraiOperationAuthorizer {
 
     private final AdventureAuthorizationReader reader;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
 
-    public InviteToAdventureAuthorizer(AdventureAuthorizationReader reader) {
+    public InviteToAdventureAuthorizer(
+            AdventureAuthorizationReader reader,
+            AuthenticatedUserProvider authenticatedUserProvider) {
+
         this.reader = reader;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     @Override
-    public AuthorizationOperation getOperation() {
+    public String getOperation() {
         return AuthorizationOperation.INVITE_TO_ADVENTURE;
     }
 
     @Override
     public boolean authorize(AuthorizationContext context) {
 
-        var principal = context.getPrincipal();
+        var principal = authenticatedUserProvider.getAuthenticatedUser();
 
         if (principal.isAdmin()) {
             return true;

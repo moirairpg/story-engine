@@ -3,10 +3,10 @@ package me.moirai.storyengine.core.application.query.world;
 import static me.moirai.storyengine.common.enums.PermissionLevel.OWNER;
 import static me.moirai.storyengine.common.enums.PermissionLevel.WRITE;
 
+import es.thalesalv.commons.authorization.annotation.Authorize;
 import es.thalesalv.commons.core.exception.NotFoundException;
 import es.thalesalv.commons.cqs.annotation.QueryHandler;
 import es.thalesalv.commons.cqs.query.AbstractQueryHandler;
-import me.moirai.storyengine.common.annotation.Authorize;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.port.inbound.world.GetWorldById;
 import me.moirai.storyengine.core.port.inbound.world.WorldDetails;

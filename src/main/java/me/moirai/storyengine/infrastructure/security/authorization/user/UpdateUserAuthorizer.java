@@ -2,21 +2,28 @@ package me.moirai.storyengine.infrastructure.security.authorization.user;
 
 import org.springframework.stereotype.Component;
 
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
+import es.thalesalv.commons.authorization.AuthorizationContext;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
-import me.moirai.storyengine.common.security.authorization.OperationAuthorizer;
+import me.moirai.storyengine.common.security.authorization.MoiraiOperationAuthorizer;
 
 @Component
-public class UpdateUserAuthorizer implements OperationAuthorizer {
+public class UpdateUserAuthorizer implements MoiraiOperationAuthorizer {
+
+    private final AuthenticatedUserProvider authenticatedUserProvider;
+
+    public UpdateUserAuthorizer(AuthenticatedUserProvider authenticatedUserProvider) {
+        this.authenticatedUserProvider = authenticatedUserProvider;
+    }
 
     @Override
-    public AuthorizationOperation getOperation() {
+    public String getOperation() {
         return AuthorizationOperation.UPDATE_USER;
     }
 
     @Override
     public boolean authorize(AuthorizationContext context) {
 
-        return context.getPrincipal().isAdmin();
+        return authenticatedUserProvider.getAuthenticatedUser().isAdmin();
     }
 }

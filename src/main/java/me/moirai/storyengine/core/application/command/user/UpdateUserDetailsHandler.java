@@ -1,9 +1,9 @@
 package me.moirai.storyengine.core.application.command.user;
 
+import es.thalesalv.commons.authorization.annotation.Authorize;
 import es.thalesalv.commons.core.exception.NotFoundException;
 import es.thalesalv.commons.cqs.annotation.CommandHandler;
 import es.thalesalv.commons.cqs.command.AbstractCommandHandler;
-import me.moirai.storyengine.common.annotation.Authorize;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.port.inbound.userdetails.UpdateUserDetails;
 import me.moirai.storyengine.core.port.outbound.userdetails.UserRepository;

@@ -2,22 +2,28 @@ package me.moirai.storyengine.infrastructure.security.authorization.character;
 
 import org.springframework.stereotype.Component;
 
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
+import es.thalesalv.commons.authorization.AuthorizationContext;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
-import me.moirai.storyengine.common.security.authorization.OperationAuthorizer;
+import me.moirai.storyengine.common.security.authorization.MoiraiOperationAuthorizer;
 import me.moirai.storyengine.core.port.outbound.character.PlayerCharacterReader;
 
 @Component
-public class ViewPlayerCharacterAdventuresAuthorizer implements OperationAuthorizer {
+public class ViewPlayerCharacterAdventuresAuthorizer implements MoiraiOperationAuthorizer {
 
     private final PlayerCharacterReader reader;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
 
-    public ViewPlayerCharacterAdventuresAuthorizer(PlayerCharacterReader reader) {
+    public ViewPlayerCharacterAdventuresAuthorizer(
+            PlayerCharacterReader reader,
+            AuthenticatedUserProvider authenticatedUserProvider) {
+
         this.reader = reader;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     @Override
-    public AuthorizationOperation getOperation() {
+    public String getOperation() {
         return AuthorizationOperation.VIEW_PLAYER_CHARACTER_ADVENTURES;
     }
 
@@ -25,7 +31,7 @@ public class ViewPlayerCharacterAdventuresAuthorizer implements OperationAuthori
     public boolean authorize(AuthorizationContext context) {
 
         var characterId = context.getFieldAsUuid("characterId");
-        var principal = context.getPrincipal();
+        var principal = authenticatedUserProvider.getAuthenticatedUser();
 
         if (principal.isAdmin()) {
             return true;

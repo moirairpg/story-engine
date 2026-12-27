@@ -2,29 +2,35 @@ package me.moirai.storyengine.infrastructure.security.authorization.adventure;
 
 import org.springframework.stereotype.Component;
 
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
+import es.thalesalv.commons.authorization.AuthorizationContext;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
-import me.moirai.storyengine.common.security.authorization.OperationAuthorizer;
+import me.moirai.storyengine.common.security.authorization.MoiraiOperationAuthorizer;
 import me.moirai.storyengine.core.port.outbound.adventure.AdventureReader;
 
 @Component
-public class PlayAdventureAuthorizer implements OperationAuthorizer {
+public class PlayAdventureAuthorizer implements MoiraiOperationAuthorizer {
 
     private final AdventureReader reader;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
 
-    public PlayAdventureAuthorizer(AdventureReader reader) {
+    public PlayAdventureAuthorizer(
+            AdventureReader reader,
+            AuthenticatedUserProvider authenticatedUserProvider) {
+
         this.reader = reader;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     @Override
-    public AuthorizationOperation getOperation() {
+    public String getOperation() {
         return AuthorizationOperation.PLAY_ADVENTURE;
     }
 
     @Override
     public boolean authorize(AuthorizationContext context) {
 
-        var principal = context.getPrincipal();
+        var principal = authenticatedUserProvider.getAuthenticatedUser();
         var adventureId = context.getFieldAsUuid("adventureId");
 
         return reader.getEnrolledPlayerIds(adventureId).contains(principal.publicId());
