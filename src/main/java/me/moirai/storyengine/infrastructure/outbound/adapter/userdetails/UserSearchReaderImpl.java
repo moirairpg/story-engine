@@ -8,11 +8,11 @@ import java.util.UUID;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-import me.moirai.storyengine.common.dbutil.Filters;
-import me.moirai.storyengine.common.dbutil.PaginatedQuery;
-import me.moirai.storyengine.common.dto.PaginatedResult;
+import es.thalesalv.commons.core.util.Functions;
+import es.thalesalv.commons.psqlutils.Filters;
+import es.thalesalv.commons.psqlutils.PaginatedQuery;
+import es.thalesalv.commons.psqlutils.PaginatedResult;
 import me.moirai.storyengine.common.enums.Role;
-import me.moirai.storyengine.common.util.Functions;
 import me.moirai.storyengine.core.port.inbound.userdetails.SearchUsers;
 import me.moirai.storyengine.core.port.inbound.userdetails.UserSortField;
 import me.moirai.storyengine.core.port.inbound.userdetails.UserSummary;

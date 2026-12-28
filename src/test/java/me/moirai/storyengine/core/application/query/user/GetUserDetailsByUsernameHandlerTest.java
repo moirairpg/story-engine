@@ -15,8 +15,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.enums.Role;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.exception.RestException;
 import me.moirai.storyengine.core.port.inbound.userdetails.GetUserDetailsByUsername;
 import me.moirai.storyengine.core.port.outbound.discord.DiscordUserDataResponse;

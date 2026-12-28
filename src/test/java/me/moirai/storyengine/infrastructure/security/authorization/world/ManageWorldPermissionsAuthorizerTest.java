@@ -15,10 +15,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import es.thalesalv.commons.authorization.AuthorizationContext;
 import me.moirai.storyengine.common.enums.Role;
 import me.moirai.storyengine.common.enums.Visibility;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
 import me.moirai.storyengine.core.port.inbound.AssetPermissionsData;
 import me.moirai.storyengine.core.port.outbound.world.WorldAuthorizationReader;
 
@@ -31,6 +32,9 @@ public class ManageWorldPermissionsAuthorizerTest {
 
     @Mock
     private WorldAuthorizationReader reader;
+
+    @Mock
+    private AuthenticatedUserProvider authenticatedUserProvider;
 
     @InjectMocks
     private ManageWorldPermissionsAuthorizer authorizer;
@@ -124,6 +128,7 @@ public class ManageWorldPermissionsAuthorizerTest {
     }
 
     private AuthorizationContext contextWith(MoiraiPrincipal principal) {
-        return new AuthorizationContext(principal, Map.of("worldId", WORLD_ID));
+        when(authenticatedUserProvider.getAuthenticatedUser()).thenReturn(principal);
+        return new AuthorizationContext(Map.of("worldId", WORLD_ID));
     }
 }

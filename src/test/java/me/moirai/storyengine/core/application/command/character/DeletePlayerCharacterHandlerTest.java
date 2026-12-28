@@ -17,7 +17,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 
-import me.moirai.storyengine.common.exception.NotFoundException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.core.domain.character.PlayerCharacterDeletedEvent;
 import me.moirai.storyengine.core.domain.character.PlayerCharacterFixture;
 import me.moirai.storyengine.core.port.inbound.character.DeletePlayerCharacter;

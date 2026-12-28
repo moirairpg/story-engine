@@ -10,10 +10,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.enums.NotificationKind;
 import me.moirai.storyengine.common.enums.NotificationLevel;
 import me.moirai.storyengine.common.enums.NotificationType;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.core.application.event.notification.NotificationCreatedEvent;
 import me.moirai.storyengine.core.domain.adventure.EnrolledCharacterDeletedEvent;
 import me.moirai.storyengine.core.domain.adventure.PlayerExpelledFromAdventureEvent;

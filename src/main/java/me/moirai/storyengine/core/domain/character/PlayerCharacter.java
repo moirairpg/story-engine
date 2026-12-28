@@ -14,6 +14,7 @@ import org.hibernate.type.SqlTypes;
 
 import com.fasterxml.uuid.Generators;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -29,7 +30,6 @@ import me.moirai.storyengine.common.enums.CharacterAttribute;
 import me.moirai.storyengine.common.enums.CharacterClass;
 import me.moirai.storyengine.common.enums.CharacterSkill;
 import me.moirai.storyengine.common.enums.SignatureSkill;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 import me.moirai.storyengine.common.rules.CharacterSheetRules;
 
 @Entity
@@ -230,7 +230,7 @@ public class PlayerCharacter extends Asset {
     public void updateName(String name) {
 
         if (isBlank(name)) {
-            throw new BusinessRuleViolationException("Character name cannot be null or empty");
+            throw new BusinessException("Character name cannot be null or empty");
         }
 
         this.name = name;
@@ -239,7 +239,7 @@ public class PlayerCharacter extends Asset {
     public void updatePersonality(String personality) {
 
         if (isBlank(personality)) {
-            throw new BusinessRuleViolationException("Character personality cannot be null or empty");
+            throw new BusinessException("Character personality cannot be null or empty");
         }
 
         this.personality = personality;
@@ -248,7 +248,7 @@ public class PlayerCharacter extends Asset {
     public void updatePhysicalDescription(String physicalDescription) {
 
         if (isBlank(physicalDescription)) {
-            throw new BusinessRuleViolationException("Character physical description cannot be null or empty");
+            throw new BusinessException("Character physical description cannot be null or empty");
         }
 
         this.physicalDescription = physicalDescription;
@@ -257,7 +257,7 @@ public class PlayerCharacter extends Asset {
     public void updateBackground(String background) {
 
         if (isBlank(background)) {
-            throw new BusinessRuleViolationException("Character background cannot be null or empty");
+            throw new BusinessException("Character background cannot be null or empty");
         }
 
         this.background = background;
@@ -291,11 +291,11 @@ public class PlayerCharacter extends Asset {
                 - calculateSpentSkillPoints(this.characterClass, skillLevels.asMap(), skillLevels.signature());
 
         if (attributeConsumed < 0 || skillConsumed < 0) {
-            throw new BusinessRuleViolationException("The sheet cannot lose points");
+            throw new BusinessException("The sheet cannot lose points");
         }
 
         if (attributeConsumed > unspentAttributePoints || skillConsumed > unspentSkillPoints) {
-            throw new BusinessRuleViolationException("Not enough unspent points");
+            throw new BusinessException("Not enough unspent points");
         }
 
         this.unspentAttributePoints -= attributeConsumed;
@@ -308,7 +308,7 @@ public class PlayerCharacter extends Asset {
     public void validateHasClass() {
 
         if (characterClass == null) {
-            throw new BusinessRuleViolationException("Character needs a class");
+            throw new BusinessException("Character needs a class");
         }
     }
 
@@ -336,33 +336,33 @@ public class PlayerCharacter extends Asset {
             Map<SignatureSkill, Integer> signatureSkill) {
 
         if (characterClass == null) {
-            throw new BusinessRuleViolationException("Character class cannot be null");
+            throw new BusinessException("Character class cannot be null");
         }
 
         if (attributes == null) {
-            throw new BusinessRuleViolationException("Character must have attribute levels");
+            throw new BusinessException("Character must have attribute levels");
         }
 
         var hasMissingAttribute = Arrays.stream(CharacterAttribute.values())
                 .anyMatch(attribute -> attributes.get(attribute) == null);
 
         if (hasMissingAttribute) {
-            throw new BusinessRuleViolationException("All six attributes must receive a level");
+            throw new BusinessException("All six attributes must receive a level");
         }
 
         if (skills == null) {
-            throw new BusinessRuleViolationException("Character must have skill levels");
+            throw new BusinessException("Character must have skill levels");
         }
 
         var hasMissingSkill = Arrays.stream(CharacterSkill.values())
                 .anyMatch(skill -> skills.get(skill) == null);
 
         if (hasMissingSkill) {
-            throw new BusinessRuleViolationException("All skills must receive a level");
+            throw new BusinessException("All skills must receive a level");
         }
 
         if (signatureSkill == null || signatureSkill.isEmpty()) {
-            throw new BusinessRuleViolationException("Character must have their class's signature skill");
+            throw new BusinessException("Character must have their class's signature skill");
         }
 
         var classSignature = characterClass.getSignature();
@@ -370,13 +370,13 @@ public class PlayerCharacter extends Asset {
                 .anyMatch(signature -> signature != classSignature);
 
         if (hasForeignSignature) {
-            throw new BusinessRuleViolationException("Another class's signature cannot be trained");
+            throw new BusinessException("Another class's signature cannot be trained");
         }
 
         var signatureLevel = signatureSkill.get(classSignature);
 
         if (signatureLevel == null || signatureLevel < CharacterSheetRules.SIGNATURE_STARTING_LEVEL) {
-            throw new BusinessRuleViolationException("The signature skill starts at level 1");
+            throw new BusinessException("The signature skill starts at level 1");
         }
     }
 
@@ -392,13 +392,13 @@ public class PlayerCharacter extends Asset {
                 .anyMatch(level -> level > CharacterSheetRules.ATTRIBUTE_CREATION_LEVEL_CAP);
 
         if (hasLevelAboveCreationCap) {
-            throw new BusinessRuleViolationException("No attribute can be higher than 3 at creation");
+            throw new BusinessException("No attribute can be higher than 3 at creation");
         }
 
         var totalPoints = attributes.values().stream().mapToInt(Integer::intValue).sum();
 
         if (totalPoints != CharacterSheetRules.ATTRIBUTE_CREATION_POINTS) {
-            throw new BusinessRuleViolationException("All 6 attribute points must be distributed");
+            throw new BusinessException("All 6 attribute points must be distributed");
         }
 
         var signatureLevel = signatureSkill.get(characterClass.getSignature());
@@ -408,13 +408,13 @@ public class PlayerCharacter extends Asset {
                 .anyMatch(level -> level > CharacterSheetRules.SKILL_CREATION_LEVEL_CAP);
 
         if (hasSkillAboveCreationCap) {
-            throw new BusinessRuleViolationException("No skill can be higher than 2 at creation");
+            throw new BusinessException("No skill can be higher than 2 at creation");
         }
 
         var spentPoints = calculateSpentSkillPoints(characterClass, skills, signatureLevel);
 
         if (spentPoints != CharacterSheetRules.SKILL_CREATION_POINTS) {
-            throw new BusinessRuleViolationException("All 4 skill points must be distributed");
+            throw new BusinessException("All 4 skill points must be distributed");
         }
     }
 
@@ -518,23 +518,23 @@ public class PlayerCharacter extends Asset {
         public PlayerCharacter build() {
 
             if (isBlank(name)) {
-                throw new BusinessRuleViolationException("Character name cannot be null or empty");
+                throw new BusinessException("Character name cannot be null or empty");
             }
 
             if (playerId == null) {
-                throw new BusinessRuleViolationException("Character must have an owner");
+                throw new BusinessException("Character must have an owner");
             }
 
             if (isBlank(personality)) {
-                throw new BusinessRuleViolationException("Character personality cannot be null or empty");
+                throw new BusinessException("Character personality cannot be null or empty");
             }
 
             if (isBlank(physicalDescription)) {
-                throw new BusinessRuleViolationException("Character physical description cannot be null or empty");
+                throw new BusinessException("Character physical description cannot be null or empty");
             }
 
             if (isBlank(background)) {
-                throw new BusinessRuleViolationException("Character background cannot be null or empty");
+                throw new BusinessException("Character background cannot be null or empty");
             }
 
             validateSheet(characterClass, attributes, skills, signatureSkill);

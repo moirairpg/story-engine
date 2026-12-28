@@ -21,8 +21,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.core.domain.adventure.Adventure;
 import me.moirai.storyengine.core.domain.adventure.AdventureFixture;
 import me.moirai.storyengine.core.domain.adventure.AdventureInvitationAnsweredEvent;
@@ -91,10 +91,10 @@ public class JoinAdventureWithCharacterHandlerTest {
 
         when(adventureRepository.findByInvitationPublicId(any())).thenReturn(Optional.of(adventure));
         when(playerCharacterRepository.findByPublicId(any())).thenReturn(Optional.of(character));
-        doThrow(new BusinessRuleViolationException("Character needs a class")).when(character).validateHasClass();
+        doThrow(new BusinessException("Character needs a class")).when(character).validateHasClass();
 
         // then
-        assertThatThrownBy(() -> handler.execute(command)).isInstanceOf(BusinessRuleViolationException.class);
+        assertThatThrownBy(() -> handler.execute(command)).isInstanceOf(BusinessException.class);
         verify(adventureRepository, never()).save(any(Adventure.class));
     }
 

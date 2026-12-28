@@ -6,7 +6,7 @@ import java.util.Map;
 
 import org.apache.commons.lang3.StringUtils;
 
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
+import es.thalesalv.commons.core.exception.BusinessException;
 
 public enum Moderation {
 
@@ -69,12 +69,12 @@ public enum Moderation {
     public static Moderation fromString(String value) {
 
         if (StringUtils.isBlank(value)) {
-            throw new BusinessRuleViolationException("Moderation cannot be null");
+            throw new BusinessException("Moderation cannot be null");
         }
 
         return Arrays.stream(values())
                 .filter(moderation -> moderation.name().equals(value.toUpperCase()))
                 .findFirst()
-                .orElseThrow(() -> new BusinessRuleViolationException("Invalid moderation"));
+                .orElseThrow(() -> new BusinessException("Invalid moderation"));
     }
 }

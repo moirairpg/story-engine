@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.CharacterSkill;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 public class SkillLevelsTest {
 
@@ -14,7 +14,7 @@ public class SkillLevelsTest {
     public void shouldThrowExceptionWhenLevelIsBelowZero() {
 
         // then
-        assertThrows(BusinessRuleViolationException.class,
+        assertThrows(BusinessException.class,
                 () -> new SkillLevels(-1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1));
     }
 
@@ -25,7 +25,7 @@ public class SkillLevelsTest {
         var levelAboveRange = 5;
 
         // then
-        assertThrows(BusinessRuleViolationException.class,
+        assertThrows(BusinessException.class,
                 () -> new SkillLevels(levelAboveRange, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1));
     }
 

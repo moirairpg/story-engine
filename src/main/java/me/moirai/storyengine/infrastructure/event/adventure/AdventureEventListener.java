@@ -5,7 +5,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
-import me.moirai.storyengine.common.cqs.command.CommandRunner;
+import es.thalesalv.commons.cqs.command.CommandRunner;
 import me.moirai.storyengine.core.domain.message.ChatMessageWindowOverflowedEvent;
 import me.moirai.storyengine.core.port.inbound.chronicle.UpdateChronicle;
 

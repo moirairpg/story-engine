@@ -17,8 +17,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.domain.userdetails.UserFixture;
 import me.moirai.storyengine.core.port.inbound.userdetails.UpdateUserUsername;
@@ -66,7 +66,7 @@ public class UpdateUsernameHandlerTest {
 
         // then
         assertThatThrownBy(() -> handler.handle(command))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("This username is already taken");
 
         verify(repository, never()).save(any(User.class));

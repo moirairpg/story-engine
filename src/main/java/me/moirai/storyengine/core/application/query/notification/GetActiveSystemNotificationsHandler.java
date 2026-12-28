@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-import me.moirai.storyengine.common.annotation.QueryHandler;
-import me.moirai.storyengine.common.cqs.query.AbstractQueryHandler;
+import es.thalesalv.commons.cqs.annotation.QueryHandler;
+import es.thalesalv.commons.cqs.query.AbstractQueryHandler;
 import me.moirai.storyengine.common.enums.NotificationKind;
 import me.moirai.storyengine.common.enums.NotificationLevel;
 import me.moirai.storyengine.common.enums.NotificationType;

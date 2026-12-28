@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import me.moirai.storyengine.common.annotation.CommandHandler;
-import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
+import es.thalesalv.commons.core.exception.NotFoundException;
+import es.thalesalv.commons.cqs.annotation.CommandHandler;
+import es.thalesalv.commons.cqs.command.AbstractCommandHandler;
 import me.moirai.storyengine.common.domain.Permission;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.core.domain.adventure.Adventure;
 import me.moirai.storyengine.core.domain.adventure.ContextAttributes;
 import me.moirai.storyengine.core.domain.adventure.ModelConfiguration;

@@ -2,7 +2,7 @@ package me.moirai.storyengine.core.port.inbound;
 
 import java.util.List;
 
-import me.moirai.storyengine.common.util.Functions;
+import es.thalesalv.commons.core.util.Functions;
 
 public record UpdateAssetPermissionsResult(
         List<AssetMember> members,

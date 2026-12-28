@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.enums.InvitationStatus;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.core.application.event.notification.NotificationCreatedEvent;
 import me.moirai.storyengine.core.domain.adventure.AdventureInvitationAnsweredEvent;
 import me.moirai.storyengine.core.domain.notification.Notification;

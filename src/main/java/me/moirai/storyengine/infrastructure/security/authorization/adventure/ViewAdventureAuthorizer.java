@@ -5,24 +5,30 @@ import static me.moirai.storyengine.common.enums.Visibility.PUBLIC;
 
 import org.springframework.stereotype.Component;
 
+import es.thalesalv.commons.authorization.AuthorizationContext;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
-import me.moirai.storyengine.common.security.authorization.OperationAuthorizer;
+import me.moirai.storyengine.common.security.authorization.MoiraiOperationAuthorizer;
 import me.moirai.storyengine.core.port.inbound.AssetPermissionsData;
 import me.moirai.storyengine.core.port.outbound.adventure.AdventureAuthorizationReader;
 
 @Component
-public class ViewAdventureAuthorizer implements OperationAuthorizer {
+public class ViewAdventureAuthorizer implements MoiraiOperationAuthorizer {
 
     private final AdventureAuthorizationReader reader;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
 
-    public ViewAdventureAuthorizer(AdventureAuthorizationReader reader) {
+    public ViewAdventureAuthorizer(
+            AdventureAuthorizationReader reader,
+            AuthenticatedUserProvider authenticatedUserProvider) {
+
         this.reader = reader;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     @Override
-    public AuthorizationOperation getOperation() {
+    public String getOperation() {
         return AuthorizationOperation.VIEW_ADVENTURE;
     }
 
@@ -30,7 +36,7 @@ public class ViewAdventureAuthorizer implements OperationAuthorizer {
     public boolean authorize(AuthorizationContext context) {
 
         var adventureId = context.getFieldAsUuid("adventureId");
-        var principal = context.getPrincipal();
+        var principal = authenticatedUserProvider.getAuthenticatedUser();
 
         return reader.getAuthorizationData(adventureId)
                 .map(authData -> canRead(authData, principal))

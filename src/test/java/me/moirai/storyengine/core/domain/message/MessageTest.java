@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.MessageAuthorRole;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 public class MessageTest {
 
@@ -49,7 +49,7 @@ public class MessageTest {
                 .content("A door opens.");
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -74,6 +74,6 @@ public class MessageTest {
         var message = MessageFixture.userMessage().build();
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> message.updateContent(EMPTY));
+        assertThrows(BusinessException.class, () -> message.updateContent(EMPTY));
     }
 }

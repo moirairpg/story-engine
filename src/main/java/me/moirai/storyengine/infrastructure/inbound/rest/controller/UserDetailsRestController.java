@@ -16,13 +16,13 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import es.thalesalv.commons.cqs.command.CommandRunner;
+import es.thalesalv.commons.cqs.query.QueryRunner;
+import es.thalesalv.commons.psqlutils.PaginatedResult;
+import es.thalesalv.commons.psqlutils.SortDirection;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import me.moirai.storyengine.common.cqs.command.CommandRunner;
-import me.moirai.storyengine.common.cqs.query.QueryRunner;
-import me.moirai.storyengine.common.dto.PaginatedResult;
 import me.moirai.storyengine.common.enums.Role;
-import me.moirai.storyengine.common.enums.SortDirection;
 import me.moirai.storyengine.common.web.SecurityContextAware;
 import me.moirai.storyengine.core.port.inbound.userdetails.DeleteUserByUsername;
 import me.moirai.storyengine.core.port.inbound.userdetails.DeleteUsers;

@@ -5,24 +5,30 @@ import static me.moirai.storyengine.common.enums.Role.ADMIN;
 
 import org.springframework.stereotype.Component;
 
+import es.thalesalv.commons.authorization.AuthorizationContext;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
-import me.moirai.storyengine.common.security.authorization.OperationAuthorizer;
+import me.moirai.storyengine.common.security.authorization.MoiraiOperationAuthorizer;
 import me.moirai.storyengine.core.port.inbound.notification.NotificationBasicData;
 import me.moirai.storyengine.core.port.outbound.notification.NotificationBasicDataReader;
 
 @Component
-public class ViewNotificationAuthorizer implements OperationAuthorizer {
+public class ViewNotificationAuthorizer implements MoiraiOperationAuthorizer {
 
     private final NotificationBasicDataReader reader;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
 
-    public ViewNotificationAuthorizer(NotificationBasicDataReader reader) {
+    public ViewNotificationAuthorizer(
+            NotificationBasicDataReader reader,
+            AuthenticatedUserProvider authenticatedUserProvider) {
+
         this.reader = reader;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     @Override
-    public AuthorizationOperation getOperation() {
+    public String getOperation() {
         return AuthorizationOperation.VIEW_NOTIFICATION;
     }
 
@@ -30,7 +36,7 @@ public class ViewNotificationAuthorizer implements OperationAuthorizer {
     public boolean authorize(AuthorizationContext context) {
 
         var notificationId = context.getFieldAsUuid("notificationId");
-        var principal = context.getPrincipal();
+        var principal = authenticatedUserProvider.getAuthenticatedUser();
 
         return reader.getByPublicId(notificationId)
                 .map(basicData -> canView(basicData, principal))

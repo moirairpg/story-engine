@@ -1,11 +1,11 @@
 package me.moirai.storyengine.core.domain.adventure;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import me.moirai.storyengine.common.enums.ArtificialIntelligenceModel;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @Embeddable
 public final class ModelConfiguration {
@@ -78,14 +78,14 @@ public final class ModelConfiguration {
     private static void validateTemperature(double temperature) {
 
         if (temperature < 0.1 || temperature > 2) {
-            throw new BusinessRuleViolationException("Temperature value has to be between 0 and 2");
+            throw new BusinessException("Temperature value has to be between 0 and 2");
         }
     }
 
     private static void validateMaxTokenLimit(int maxTokenLimit, ArtificialIntelligenceModel aiModel) {
 
         if (maxTokenLimit < 100 || maxTokenLimit > aiModel.getResponseTokenLimit()) {
-            throw new BusinessRuleViolationException(
+            throw new BusinessException(
                     String.format("Max token limit has to be between 100 and %s", aiModel.getResponseTokenLimit()));
         }
     }

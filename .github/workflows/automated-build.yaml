@@ -22,18 +22,26 @@ jobs:
           java-version: "25"
           distribution: "temurin"
       - name: Build
+        env:
+          GITLAB_MAVEN_TOKEN: ${{ secrets.GITLAB_MAVEN_TOKEN }}
         run: |
             git pull
-            mvn package -DskipTests -e
+            mvn package -DskipTests -e -s .github/maven-settings.xml
             echo "CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)" >> $GITHUB_ENV
-            echo "APP_VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)" >> $GITHUB_ENV
+            echo "APP_VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout -s .github/maven-settings.xml)" >> $GITHUB_ENV
       - name: Unit tests
-        run: mvn test -e -DskipIntegrationTests
+        env:
+          GITLAB_MAVEN_TOKEN: ${{ secrets.GITLAB_MAVEN_TOKEN }}
+        run: mvn test -e -DskipIntegrationTests -s .github/maven-settings.xml
       - name: Integration tests
-        run: mvn test -e -DskipUnitTests
+        env:
+          GITLAB_MAVEN_TOKEN: ${{ secrets.GITLAB_MAVEN_TOKEN }}
+        run: mvn test -e -DskipUnitTests -s .github/maven-settings.xml
       - name: Test container build image
         if: github.ref != 'refs/heads/develop'
-        run: docker build --build-arg APP_VERSION=${{ env.APP_VERSION }} -t ${{ vars.DOCKER_REPO_ADDR }}/${{ vars.DOCKER_REPO }}/${{ vars.DOCKER_IMAGE_NAME }}:bleeding-edge .
+        env:
+          GITLAB_MAVEN_TOKEN: ${{ secrets.GITLAB_MAVEN_TOKEN }}
+        run: docker build --secret id=gitlab_maven_token,env=GITLAB_MAVEN_TOKEN --build-arg APP_VERSION=${{ env.APP_VERSION }} -t ${{ vars.DOCKER_REPO_ADDR }}/${{ vars.DOCKER_REPO }}/${{ vars.DOCKER_IMAGE_NAME }}:bleeding-edge .
       - name: Login to GitHub Container Registry
         if: github.ref == 'refs/heads/develop'
         uses: docker/login-action@v4.8.0
@@ -43,6 +51,8 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and push image to GitHub Container Registry
         if: github.ref == 'refs/heads/develop'
+        env:
+          GITLAB_MAVEN_TOKEN: ${{ secrets.GITLAB_MAVEN_TOKEN }}
         run: |
-          docker build --build-arg APP_VERSION=${{ env.APP_VERSION }} -t ${{ vars.DOCKER_REPO_ADDR }}/${{ vars.DOCKER_REPO }}/${{ vars.DOCKER_IMAGE_NAME }}:bleeding-edge .
+          docker build --secret id=gitlab_maven_token,env=GITLAB_MAVEN_TOKEN --build-arg APP_VERSION=${{ env.APP_VERSION }} -t ${{ vars.DOCKER_REPO_ADDR }}/${{ vars.DOCKER_REPO }}/${{ vars.DOCKER_IMAGE_NAME }}:bleeding-edge .
           docker push ${{ vars.DOCKER_REPO_ADDR }}/${{ vars.DOCKER_REPO }}/${{ vars.DOCKER_IMAGE_NAME }}:bleeding-edge

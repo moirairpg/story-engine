@@ -14,8 +14,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.enums.Role;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.core.port.inbound.notification.GetNotification;
 import me.moirai.storyengine.core.port.inbound.notification.NotificationDetailsFixture;
 import me.moirai.storyengine.core.port.outbound.notification.NotificationReader;

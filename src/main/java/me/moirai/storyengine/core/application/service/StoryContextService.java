@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.core.domain.adventure.Adventure;
 import me.moirai.storyengine.core.domain.adventure.AdventureLorebookEntry;
 import me.moirai.storyengine.core.domain.adventure.ChronicleSegment;
@@ -221,14 +221,14 @@ public class StoryContextService {
             case USER -> ChatMessage.asUser(prefixedContent);
             case ASSISTANT -> ChatMessage.asAssistant(prefixedContent);
             default ->
-                throw new BusinessRuleViolationException("Unexpected role in message history: " + message.getRole());
+                throw new BusinessException("Unexpected role in message history: " + message.getRole());
         };
     }
 
     private String buildRagQuery(List<Message> history) {
 
         if (history.isEmpty()) {
-            throw new BusinessRuleViolationException("Cannot narrate: adventure has no messages");
+            throw new BusinessException("Cannot narrate: adventure has no messages");
         }
 
         var recentHistory = history.stream()

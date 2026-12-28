@@ -12,6 +12,7 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import es.thalesalv.commons.core.exception.TechnicalException;
 import io.grpc.StatusRuntimeException;
 import io.qdrant.client.QdrantGrpcClient;
 import io.qdrant.client.grpc.Common.Filter;
@@ -24,7 +25,6 @@ import io.qdrant.client.grpc.Points.UpsertPoints;
 import io.qdrant.client.grpc.Points.WithPayloadSelector;
 import io.qdrant.client.grpc.PointsGrpc;
 import io.qdrant.client.grpc.PointsGrpc.PointsBlockingStub;
-import me.moirai.storyengine.common.exception.TechnicalException;
 import me.moirai.storyengine.core.port.outbound.character.PlayerCharacterVectorSearchPort;
 
 @Component

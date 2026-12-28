@@ -7,13 +7,13 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.MappedSuperclass;
 import me.moirai.storyengine.common.enums.PermissionLevel;
 import me.moirai.storyengine.common.enums.Visibility;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @MappedSuperclass
 public abstract class ShareableAsset extends Asset {
@@ -43,7 +43,7 @@ public abstract class ShareableAsset extends Asset {
     public void grant(Permission permission) {
         if (permissions().stream()
                 .anyMatch(p -> p.userId().equals(permission.userId()) && p.level() == PermissionLevel.OWNER)) {
-            throw new BusinessRuleViolationException(OWNER_CANNOT_BE_OVERWRITTEN);
+            throw new BusinessException(OWNER_CANNOT_BE_OVERWRITTEN);
         }
 
         permissions().removeIf(p -> p.userId().equals(permission.userId()));
@@ -52,7 +52,7 @@ public abstract class ShareableAsset extends Asset {
 
     public void revoke(Long userId) {
         if (permissions().stream().anyMatch(p -> p.userId().equals(userId) && p.level() == PermissionLevel.OWNER)) {
-            throw new BusinessRuleViolationException("Owner permission cannot be revoked");
+            throw new BusinessException("Owner permission cannot be revoked");
         }
 
         permissions().removeIf(p -> p.userId().equals(userId));
@@ -65,7 +65,7 @@ public abstract class ShareableAsset extends Asset {
                 .orElseThrow();
 
         if (newPermissions.stream().anyMatch(p -> p.userId().equals(owner.userId()))) {
-            throw new BusinessRuleViolationException(OWNER_CANNOT_BE_OVERWRITTEN);
+            throw new BusinessException(OWNER_CANNOT_BE_OVERWRITTEN);
         }
 
         permissions().clear();

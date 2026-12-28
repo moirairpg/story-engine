@@ -3,16 +3,12 @@ package me.moirai.storyengine.core.application.command.message;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyMap;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
-import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -24,17 +20,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
+import es.thalesalv.commons.authorization.AuthorizationContext;
+import es.thalesalv.commons.authorization.annotation.EnableAuthorization;
+import es.thalesalv.commons.core.exception.AccessDeniedException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.common.enums.Role;
-import me.moirai.storyengine.common.exception.AccessDeniedException;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
 import me.moirai.storyengine.common.security.authentication.MoiraiSecurityContext;
-import me.moirai.storyengine.common.security.authorization.AuthorizationAspect;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
-import me.moirai.storyengine.common.security.authorization.AuthorizationService;
+import me.moirai.storyengine.common.security.authorization.MoiraiOperationAuthorizer;
 import me.moirai.storyengine.core.port.inbound.message.SendMessage;
 import me.moirai.storyengine.core.port.outbound.adventure.AdventureRepository;
 import me.moirai.storyengine.core.port.outbound.message.MessageRepository;
@@ -46,17 +42,14 @@ class SendMessageHandlerAuthorizationTest {
     private static final UUID ADVENTURE_ID = UUID.fromString("00000000-0000-0000-0000-0000000000aa");
 
     @Configuration
-    @EnableAspectJAutoProxy
+    @EnableAuthorization
     static class TestConfig {
 
         @Bean
-        AuthorizationService authorizationService() {
-            return mock(AuthorizationService.class);
-        }
-
-        @Bean
-        AuthorizationAspect authorizationAspect(AuthorizationService authorizationService) {
-            return new AuthorizationAspect(authorizationService);
+        MoiraiOperationAuthorizer playAdventureAuthorizer() {
+            var authorizer = mock(MoiraiOperationAuthorizer.class);
+            when(authorizer.getOperation()).thenReturn(AuthorizationOperation.PLAY_ADVENTURE);
+            return authorizer;
         }
 
         @Bean
@@ -75,7 +68,7 @@ class SendMessageHandlerAuthorizationTest {
     }
 
     @Autowired
-    private AuthorizationService authorizationService;
+    private MoiraiOperationAuthorizer playAdventureAuthorizer;
 
     @Autowired
     private AdventureRepository adventureRepository;
@@ -85,7 +78,7 @@ class SendMessageHandlerAuthorizationTest {
 
     @BeforeEach
     void setUp() {
-        reset(authorizationService, adventureRepository);
+        reset(playAdventureAuthorizer, adventureRepository);
         MoiraiSecurityContext.set(principal());
     }
 
@@ -98,6 +91,7 @@ class SendMessageHandlerAuthorizationTest {
     void shouldAuthorizePlayAdventureUsingTheAdventureIdFromTheCommand() {
 
         // given
+        when(playAdventureAuthorizer.authorize(any())).thenReturn(true);
         when(adventureRepository.findByPublicId(ADVENTURE_ID)).thenReturn(Optional.empty());
 
         // when
@@ -105,20 +99,17 @@ class SendMessageHandlerAuthorizationTest {
                 .isThrownBy(() -> sendMessageHandler.handle(command()));
 
         // then
-        @SuppressWarnings("unchecked")
-        ArgumentCaptor<Map<String, Object>> captor = ArgumentCaptor.forClass(Map.class);
-        verify(authorizationService)
-                .authorize(eq(AuthorizationOperation.PLAY_ADVENTURE), captor.capture(), any());
+        var captor = ArgumentCaptor.forClass(AuthorizationContext.class);
+        verify(playAdventureAuthorizer).authorize(captor.capture());
 
-        assertThat(captor.getValue()).containsEntry("adventureId", ADVENTURE_ID);
+        assertThat(captor.getValue().getFieldAsUuid("adventureId")).isEqualTo(ADVENTURE_ID);
     }
 
     @Test
     void shouldNotRunTheHandlerBodyWhenAuthorizationIsDenied() {
 
         // given
-        doThrow(new AccessDeniedException("denied"))
-                .when(authorizationService).authorize(any(), anyMap(), any());
+        when(playAdventureAuthorizer.authorize(any())).thenReturn(false);
 
         // when
         assertThatExceptionOfType(AccessDeniedException.class)
@@ -126,23 +117,6 @@ class SendMessageHandlerAuthorizationTest {
 
         // then
         verifyNoInteractions(adventureRepository);
-    }
-
-    @Test
-    void shouldResolveThePrincipalFromMoiraiSecurityContext() {
-
-        // given
-        when(adventureRepository.findByPublicId(ADVENTURE_ID)).thenReturn(Optional.empty());
-
-        // when
-        assertThatExceptionOfType(NotFoundException.class)
-                .isThrownBy(() -> sendMessageHandler.handle(command()));
-
-        // then
-        var principalCaptor = ArgumentCaptor.forClass(MoiraiPrincipal.class);
-        verify(authorizationService).authorize(any(), anyMap(), principalCaptor.capture());
-
-        assertThat(principalCaptor.getValue().username()).isEqualTo("caller");
     }
 
     private SendMessage command() {

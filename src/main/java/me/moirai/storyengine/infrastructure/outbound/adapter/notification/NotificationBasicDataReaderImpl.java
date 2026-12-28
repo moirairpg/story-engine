@@ -7,8 +7,8 @@ import java.util.UUID;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-import me.moirai.storyengine.common.dbutil.SqlArrays;
-import me.moirai.storyengine.common.util.Functions;
+import es.thalesalv.commons.core.util.Functions;
+import es.thalesalv.commons.psqlutils.SqlArrays;
 import me.moirai.storyengine.common.enums.NotificationType;
 import me.moirai.storyengine.core.port.inbound.notification.NotificationBasicData;
 import me.moirai.storyengine.core.port.outbound.notification.NotificationBasicDataReader;

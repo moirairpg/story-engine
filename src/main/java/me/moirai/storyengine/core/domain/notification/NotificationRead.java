@@ -2,6 +2,8 @@ package me.moirai.storyengine.core.domain.notification;
 
 import java.time.Instant;
 
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.util.Functions;
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
@@ -10,8 +12,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.util.Functions;
 
 @Entity
 @Table(name = "notification_read")
@@ -86,15 +86,15 @@ public class NotificationRead {
         public NotificationRead build() {
 
             if (notification == null) {
-                throw new BusinessRuleViolationException("Notification is required");
+                throw new BusinessException("Notification is required");
             }
 
             if (userId == null) {
-                throw new BusinessRuleViolationException("User ID is required");
+                throw new BusinessException("User ID is required");
             }
 
             if (readDate == null) {
-                throw new BusinessRuleViolationException("Read timestamp is required");
+                throw new BusinessException("Read timestamp is required");
             }
 
             return new NotificationRead(this);

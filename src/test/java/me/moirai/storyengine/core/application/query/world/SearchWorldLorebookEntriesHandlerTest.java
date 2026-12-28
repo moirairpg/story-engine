@@ -13,7 +13,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import me.moirai.storyengine.common.dto.PaginatedResult;
+import es.thalesalv.commons.psqlutils.PaginatedResult;
 import me.moirai.storyengine.core.port.inbound.LorebookEntrySummary;
 import me.moirai.storyengine.core.port.inbound.world.SearchWorldLorebookEntries;
 import me.moirai.storyengine.core.port.outbound.world.WorldLorebookSearchReader;

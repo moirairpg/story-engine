@@ -7,7 +7,7 @@ import java.util.Map;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import me.moirai.storyengine.common.util.Functions;
+import es.thalesalv.commons.core.util.Functions;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ModerationResult {

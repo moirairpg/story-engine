@@ -2,7 +2,7 @@ package me.moirai.storyengine.core.port.outbound.generation;
 
 import java.util.Map;
 
-import me.moirai.storyengine.common.util.Functions;
+import es.thalesalv.commons.core.util.Functions;
 
 public record ModerationConfigurationRequest(
 

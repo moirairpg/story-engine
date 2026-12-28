@@ -8,12 +8,12 @@ import java.util.UUID;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-import me.moirai.storyengine.common.dbutil.Filter;
-import me.moirai.storyengine.common.dbutil.Filters;
-import me.moirai.storyengine.common.dbutil.QueryBuilder;
-import me.moirai.storyengine.common.dbutil.SqlArrays;
+import es.thalesalv.commons.core.util.Functions;
+import es.thalesalv.commons.psqlutils.Filter;
+import es.thalesalv.commons.psqlutils.Filters;
+import es.thalesalv.commons.psqlutils.QueryBuilder;
+import es.thalesalv.commons.psqlutils.SqlArrays;
 import me.moirai.storyengine.common.enums.Role;
-import me.moirai.storyengine.common.util.Functions;
 import me.moirai.storyengine.common.enums.NotificationLevel;
 import me.moirai.storyengine.common.enums.NotificationType;
 import me.moirai.storyengine.core.port.inbound.notification.NotificationDetails;

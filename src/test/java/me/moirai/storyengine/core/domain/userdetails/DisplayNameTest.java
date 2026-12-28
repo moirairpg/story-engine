@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.junit.jupiter.api.Test;
 
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
+import es.thalesalv.commons.core.exception.BusinessException;
 
 public class DisplayNameTest {
 
@@ -34,7 +34,7 @@ public class DisplayNameTest {
 
         // then
         assertThatThrownBy(() -> DisplayName.of("J"))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("Display name must be between 2 and 32 characters");
     }
 
@@ -43,7 +43,7 @@ public class DisplayNameTest {
 
         // then
         assertThatThrownBy(() -> DisplayName.of("a".repeat(33)))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("Display name must be between 2 and 32 characters");
     }
 
@@ -52,7 +52,7 @@ public class DisplayNameTest {
 
         // then
         assertThatThrownBy(() -> DisplayName.of("MoirAI"))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("This name is reserved and cannot be used");
     }
 
@@ -61,7 +61,7 @@ public class DisplayNameTest {
 
         // then
         assertThatThrownBy(() -> DisplayName.of("   "))
-                .isInstanceOf(BusinessRuleViolationException.class)
+                .isInstanceOf(BusinessException.class)
                 .hasMessage("Display name is required");
     }
 

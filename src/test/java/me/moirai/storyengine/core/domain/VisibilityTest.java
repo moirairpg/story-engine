@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.Visibility;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 public class VisibilityTest {
 
@@ -31,7 +31,7 @@ public class VisibilityTest {
         String visibilityString = "ahahahaha";
 
         // Then
-        assertThrows(BusinessRuleViolationException.class, () -> Visibility.fromString(visibilityString));
+        assertThrows(BusinessException.class, () -> Visibility.fromString(visibilityString));
     }
 
     @Test
@@ -41,6 +41,6 @@ public class VisibilityTest {
         String visibilityString = null;
 
         // Then
-        assertThrows(BusinessRuleViolationException.class, () -> Visibility.fromString(visibilityString));
+        assertThrows(BusinessException.class, () -> Visibility.fromString(visibilityString));
     }
 }

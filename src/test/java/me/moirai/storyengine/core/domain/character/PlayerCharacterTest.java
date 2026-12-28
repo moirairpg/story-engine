@@ -9,11 +9,11 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.CharacterAttribute;
 import me.moirai.storyengine.common.enums.CharacterClass;
 import me.moirai.storyengine.common.enums.CharacterSkill;
 import me.moirai.storyengine.common.enums.SignatureSkill;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 public class PlayerCharacterTest {
 
@@ -72,7 +72,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().attributes(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -85,7 +85,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().attributes(allocation);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -99,7 +99,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().attributes(allocation);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -112,7 +112,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().attributes(allocation);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -125,7 +125,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().attributes(allocation);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -188,7 +188,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().skills(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -201,7 +201,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().skills(allocation);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -215,7 +215,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().skills(allocation);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -228,7 +228,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().skills(allocation);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -241,7 +241,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().skills(allocation);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -252,7 +252,7 @@ public class PlayerCharacterTest {
                 .signatureSkill(Map.of(SignatureSkill.HEX, 1));
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -262,7 +262,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().signatureSkill(Map.of());
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -273,7 +273,7 @@ public class PlayerCharacterTest {
                 .signatureSkill(Map.of(SignatureSkill.ZEAL, 0));
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -335,7 +335,7 @@ public class PlayerCharacterTest {
         var character = PlayerCharacterFixture.samplePlayerCharacter().build();
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> character.updateName(EMPTY));
+        assertThrows(BusinessException.class, () -> character.updateName(EMPTY));
     }
 
     @Test
@@ -345,7 +345,7 @@ public class PlayerCharacterTest {
         var character = PlayerCharacterFixture.samplePlayerCharacter().build();
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> character.updatePersonality(EMPTY));
+        assertThrows(BusinessException.class, () -> character.updatePersonality(EMPTY));
     }
 
     @Test
@@ -355,7 +355,7 @@ public class PlayerCharacterTest {
         var character = PlayerCharacterFixture.samplePlayerCharacter().build();
 
         // then
-        assertThrows(BusinessRuleViolationException.class,
+        assertThrows(BusinessException.class,
                 () -> character.updatePhysicalDescription(EMPTY));
     }
 
@@ -366,7 +366,7 @@ public class PlayerCharacterTest {
         var character = PlayerCharacterFixture.samplePlayerCharacter().build();
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> character.updateBackground(EMPTY));
+        assertThrows(BusinessException.class, () -> character.updateBackground(EMPTY));
     }
 
     @Test
@@ -389,7 +389,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().name(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -399,7 +399,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().name(EMPTY);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -409,7 +409,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().playerId(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -419,7 +419,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().personality(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -429,7 +429,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().personality(EMPTY);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -439,7 +439,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().physicalDescription(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -449,7 +449,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().physicalDescription(EMPTY);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -459,7 +459,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().background(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -469,7 +469,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().background(EMPTY);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -479,7 +479,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacterFixture.samplePlayerCharacter().characterClass(null);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -489,7 +489,7 @@ public class PlayerCharacterTest {
         var builder = PlayerCharacter.builder();
 
         // then
-        assertThrows(BusinessRuleViolationException.class, builder::build);
+        assertThrows(BusinessException.class, builder::build);
     }
 
     @Test
@@ -577,7 +577,7 @@ public class PlayerCharacterTest {
         var character = PlayerCharacterFixture.samplePlayerCharacterWithId();
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> character.updateName(EMPTY));
+        assertThrows(BusinessException.class, () -> character.updateName(EMPTY));
     }
 
     @Test
@@ -633,7 +633,7 @@ public class PlayerCharacterTest {
         var character = PlayerCharacterFixture.samplePlayerCharacter().build();
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> character.updateSheet(
+        assertThrows(BusinessException.class, () -> character.updateSheet(
                 null,
                 PlayerCharacterFixture.sampleAttributeAllocation(),
                 PlayerCharacterFixture.sampleSkillAllocation(),
@@ -649,7 +649,7 @@ public class PlayerCharacterTest {
         skills.put(CharacterSkill.LORE, 1);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> character.updateSheet(
+        assertThrows(BusinessException.class, () -> character.updateSheet(
                 CharacterClass.MAGE,
                 PlayerCharacterFixture.sampleAttributeAllocation(),
                 skills,
@@ -663,7 +663,7 @@ public class PlayerCharacterTest {
         var character = PlayerCharacterFixture.samplePlayerCharacter().build();
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> character.updateSheet(
+        assertThrows(BusinessException.class, () -> character.updateSheet(
                 CharacterClass.MAGE,
                 PlayerCharacterFixture.sampleAttributeAllocation(),
                 PlayerCharacterFixture.skillAllocationFor(CharacterClass.MAGE),
@@ -677,7 +677,7 @@ public class PlayerCharacterTest {
         var character = new PlayerCharacter();
 
         // then
-        assertThrows(BusinessRuleViolationException.class, character::validateHasClass);
+        assertThrows(BusinessException.class, character::validateHasClass);
     }
 
     @Test
@@ -776,7 +776,7 @@ public class PlayerCharacterTest {
         attributes.put(CharacterAttribute.STRENGTH, 2);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> character.updateSheet(
+        assertThrows(BusinessException.class, () -> character.updateSheet(
                 CharacterClass.PALADIN,
                 attributes,
                 PlayerCharacterFixture.sampleSkillAllocation(),
@@ -793,7 +793,7 @@ public class PlayerCharacterTest {
         attributes.put(CharacterAttribute.STRENGTH, 4);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> character.updateSheet(
+        assertThrows(BusinessException.class, () -> character.updateSheet(
                 CharacterClass.PALADIN,
                 attributes,
                 PlayerCharacterFixture.sampleSkillAllocation(),
@@ -831,7 +831,7 @@ public class PlayerCharacterTest {
         attributes.put(CharacterAttribute.STRENGTH, 6);
 
         // then
-        assertThrows(BusinessRuleViolationException.class, () -> character.updateSheet(
+        assertThrows(BusinessException.class, () -> character.updateSheet(
                 CharacterClass.PALADIN,
                 attributes,
                 PlayerCharacterFixture.sampleSkillAllocation(),

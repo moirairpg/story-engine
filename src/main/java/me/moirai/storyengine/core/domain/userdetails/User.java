@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import com.fasterxml.uuid.Generators;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
@@ -19,7 +20,6 @@ import jakarta.persistence.Transient;
 import me.moirai.storyengine.common.domain.Asset;
 import me.moirai.storyengine.common.domain.DomainEvent;
 import me.moirai.storyengine.common.enums.Role;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @Entity
 @Table(name = "moirai_user")
@@ -143,7 +143,7 @@ public class User extends Asset {
     public void updateRole(Role role, String requesterUsername) {
 
         if (role != this.role && username.getName().equals(requesterUsername)) {
-            throw new BusinessRuleViolationException(CANNOT_CHANGE_OWN_ROLE);
+            throw new BusinessException(CANNOT_CHANGE_OWN_ROLE);
         }
 
         this.role = role;
@@ -152,7 +152,7 @@ public class User extends Asset {
     public void updateActiveState(boolean isActive, String requesterUsername) {
 
         if (isActive != this.isActive && username.getName().equals(requesterUsername)) {
-            throw new BusinessRuleViolationException(CANNOT_CHANGE_OWN_ACTIVE_STATE);
+            throw new BusinessException(CANNOT_CHANGE_OWN_ACTIVE_STATE);
         }
 
         this.isActive = isActive;
@@ -161,7 +161,7 @@ public class User extends Asset {
     public void updateBio(String bio) {
 
         if (bio != null && bio.length() > MAX_BIO_LENGTH) {
-            throw new BusinessRuleViolationException(BIO_TOO_LONG);
+            throw new BusinessException(BIO_TOO_LONG);
         }
 
         this.bio = bio;

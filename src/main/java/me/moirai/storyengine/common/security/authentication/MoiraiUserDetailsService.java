@@ -5,10 +5,10 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import me.moirai.storyengine.common.cqs.query.QueryRunner;
-import me.moirai.storyengine.common.exception.NotFoundException;
+import es.thalesalv.commons.core.exception.AuthenticationFailedException;
+import es.thalesalv.commons.core.exception.NotFoundException;
+import es.thalesalv.commons.cqs.query.QueryRunner;
 import me.moirai.storyengine.common.exception.AccountDeactivatedException;
-import me.moirai.storyengine.common.exception.AuthenticationFailedException;
 import me.moirai.storyengine.core.port.inbound.userdetails.GetAuthenticatedUserDetails;
 
 @Service

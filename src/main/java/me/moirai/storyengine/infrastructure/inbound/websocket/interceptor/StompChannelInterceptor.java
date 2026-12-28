@@ -15,7 +15,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
-import me.moirai.storyengine.common.exception.AuthenticationFailedException;
+import es.thalesalv.commons.core.exception.AuthenticationFailedException;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
 import me.moirai.storyengine.common.security.authentication.MoiraiSecurityContext;
 import me.moirai.storyengine.common.security.authentication.MoiraiUserDetailsService;

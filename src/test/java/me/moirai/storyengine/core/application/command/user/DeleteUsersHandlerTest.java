@@ -24,7 +24,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.SimpleTransactionStatus;
 
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.domain.userdetails.UserDeletedEvent;
 import me.moirai.storyengine.core.domain.userdetails.UserFixture;
@@ -117,7 +117,7 @@ public class DeleteUsersHandlerTest {
 
         // then
         assertThatThrownBy(() -> handler.handle(command))
-                .isInstanceOf(BusinessRuleViolationException.class);
+                .isInstanceOf(BusinessException.class);
 
         verify(repository, never()).delete(any(User.class));
         verify(transactionManager, never()).getTransaction(any(TransactionDefinition.class));
@@ -131,7 +131,7 @@ public class DeleteUsersHandlerTest {
 
         // then
         assertThatThrownBy(() -> handler.handle(command))
-                .isInstanceOf(BusinessRuleViolationException.class);
+                .isInstanceOf(BusinessException.class);
 
         verify(repository, never()).delete(any(User.class));
         verify(transactionManager, never()).getTransaction(any(TransactionDefinition.class));

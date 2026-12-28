@@ -3,8 +3,8 @@ package me.moirai.storyengine.core.port.inbound.world;
 import java.util.List;
 import java.util.UUID;
 
-import me.moirai.storyengine.common.cqs.command.Command;
-import me.moirai.storyengine.common.util.Functions;
+import es.thalesalv.commons.core.util.Functions;
+import es.thalesalv.commons.cqs.command.Command;
 
 public record UpdateWorld(
         UUID worldId,

@@ -2,7 +2,7 @@ package me.moirai.storyengine.core.port.inbound.userdetails;
 
 import java.util.List;
 
-import me.moirai.storyengine.common.util.Functions;
+import es.thalesalv.commons.core.util.Functions;
 
 public record DeleteUsersResult(List<String> failedUsernames) {
 

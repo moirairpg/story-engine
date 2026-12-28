@@ -6,16 +6,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.scheduling.annotation.EnableAsync;
 
-import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
-import me.moirai.storyengine.common.cqs.command.CommandRunner;
-import me.moirai.storyengine.common.cqs.command.CommandRunnerImpl;
-import me.moirai.storyengine.common.cqs.query.AbstractQueryHandler;
-import me.moirai.storyengine.common.cqs.query.QueryRunner;
-import me.moirai.storyengine.common.cqs.query.QueryRunnerImpl;
+import es.thalesalv.commons.cqs.command.AbstractCommandHandler;
+import es.thalesalv.commons.cqs.command.CommandRunner;
+import es.thalesalv.commons.cqs.command.CommandRunnerImpl;
+import es.thalesalv.commons.cqs.query.AbstractQueryHandler;
+import es.thalesalv.commons.cqs.query.QueryRunner;
+import es.thalesalv.commons.cqs.query.QueryRunnerImpl;
 
-@EnableAsync
 @Configuration
 public class CqsConfig {
 

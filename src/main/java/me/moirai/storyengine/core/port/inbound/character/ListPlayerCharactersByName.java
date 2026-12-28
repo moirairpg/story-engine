@@ -2,7 +2,7 @@ package me.moirai.storyengine.core.port.inbound.character;
 
 import java.util.List;
 
-import me.moirai.storyengine.common.cqs.query.Query;
+import es.thalesalv.commons.cqs.query.Query;
 
 public record ListPlayerCharactersByName(
         String name,

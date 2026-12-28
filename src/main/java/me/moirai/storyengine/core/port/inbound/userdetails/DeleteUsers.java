@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
-import me.moirai.storyengine.common.cqs.command.Command;
-import me.moirai.storyengine.common.util.Functions;
+import es.thalesalv.commons.core.util.Functions;
+import es.thalesalv.commons.cqs.command.Command;
 
 public record DeleteUsers(
         List<String> usernames,

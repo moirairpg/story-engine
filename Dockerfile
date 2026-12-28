@@ -1,15 +1,17 @@
+# syntax=docker/dockerfile:1
 FROM eclipse-temurin:25-jdk-ubi10-minimal AS builder
 
 WORKDIR /opt/moirai
 
 COPY ./ ./
 
-RUN microdnf install -y yum && \
+RUN --mount=type=secret,id=gitlab_maven_token,env=GITLAB_MAVEN_TOKEN \
+    microdnf install -y yum && \
     microdnf clean all && \
     yum update -y && \
     yum upgrade -y && \
     yum install -y maven && \
-    mvn clean install -DskipTests
+    mvn clean install -DskipTests -s .github/maven-settings.xml
 
 FROM eclipse-temurin:25-jre-ubi10-minimal AS runner
 

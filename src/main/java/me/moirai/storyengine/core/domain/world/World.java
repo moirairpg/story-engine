@@ -12,6 +12,9 @@ import org.apache.commons.lang3.StringUtils;
 
 import com.fasterxml.uuid.Generators;
 
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
+import es.thalesalv.commons.core.util.Functions;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
@@ -32,9 +35,6 @@ import me.moirai.storyengine.common.domain.Permission;
 import me.moirai.storyengine.common.domain.ShareableAsset;
 import me.moirai.storyengine.common.enums.PermissionLevel;
 import me.moirai.storyengine.common.enums.Visibility;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
-import me.moirai.storyengine.common.util.Functions;
 
 @Entity
 @Table(name = "world")
@@ -318,11 +318,11 @@ public class World extends ShareableAsset {
         public World build() {
 
             if (StringUtils.isBlank(name)) {
-                throw new BusinessRuleViolationException("Persona name cannot be null or empty");
+                throw new BusinessException("Persona name cannot be null or empty");
             }
 
             if (visibility == null) {
-                throw new BusinessRuleViolationException("Visibility cannot be null");
+                throw new BusinessException("Visibility cannot be null");
             }
 
             return new World(this);

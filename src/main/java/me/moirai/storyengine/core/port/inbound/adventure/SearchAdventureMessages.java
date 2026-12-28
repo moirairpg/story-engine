@@ -2,8 +2,8 @@ package me.moirai.storyengine.core.port.inbound.adventure;
 
 import java.util.UUID;
 
-import me.moirai.storyengine.common.cqs.query.Query;
-import me.moirai.storyengine.common.dto.CursorResult;
+import es.thalesalv.commons.cqs.query.Query;
+import es.thalesalv.commons.psqlutils.CursorResult;
 import me.moirai.storyengine.common.dto.MessageSummary;
 
 public record SearchAdventureMessages(

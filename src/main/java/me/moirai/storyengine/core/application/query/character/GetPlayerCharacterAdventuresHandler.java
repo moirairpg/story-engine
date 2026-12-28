@@ -2,9 +2,9 @@ package me.moirai.storyengine.core.application.query.character;
 
 import java.util.List;
 
-import me.moirai.storyengine.common.annotation.Authorize;
-import me.moirai.storyengine.common.annotation.QueryHandler;
-import me.moirai.storyengine.common.cqs.query.AbstractQueryHandler;
+import es.thalesalv.commons.authorization.annotation.Authorize;
+import es.thalesalv.commons.cqs.annotation.QueryHandler;
+import es.thalesalv.commons.cqs.query.AbstractQueryHandler;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.port.inbound.adventure.CharacterAdventureSummary;
 import me.moirai.storyengine.core.port.inbound.character.GetPlayerCharacterAdventures;

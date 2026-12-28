@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import me.moirai.storyengine.common.enums.CharacterAttribute;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 public class AttributeLevelsTest {
 
@@ -14,7 +14,7 @@ public class AttributeLevelsTest {
     public void shouldThrowExceptionWhenLevelIsBelowZero() {
 
         // then
-        assertThrows(BusinessRuleViolationException.class,
+        assertThrows(BusinessException.class,
                 () -> new AttributeLevels(-1, 0, 2, 0, 0, 1));
     }
 
@@ -25,7 +25,7 @@ public class AttributeLevelsTest {
         var levelAboveRange = 6;
 
         // then
-        assertThrows(BusinessRuleViolationException.class,
+        assertThrows(BusinessException.class,
                 () -> new AttributeLevels(levelAboveRange, 0, 2, 0, 0, 1));
     }
 

@@ -19,8 +19,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
-import me.moirai.storyengine.common.exception.NotFoundException;
+import es.thalesalv.commons.core.exception.BusinessException;
+import es.thalesalv.commons.core.exception.NotFoundException;
 import me.moirai.storyengine.core.domain.userdetails.User;
 import me.moirai.storyengine.core.domain.userdetails.UserDeactivatedEvent;
 import me.moirai.storyengine.core.domain.userdetails.UserFixture;
@@ -243,7 +243,7 @@ public class UpdateUsersActiveStateHandlerTest {
 
         // then
         assertThatThrownBy(() -> handler.handle(command))
-                .isInstanceOf(BusinessRuleViolationException.class);
+                .isInstanceOf(BusinessException.class);
 
         verify(repository, never()).save(any(User.class));
     }

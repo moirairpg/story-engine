@@ -2,7 +2,7 @@ package me.moirai.storyengine.core.port.inbound.adventure;
 
 import java.util.List;
 
-import me.moirai.storyengine.common.util.Functions;
+import es.thalesalv.commons.core.util.Functions;
 
 public record InviteUserToAdventureResult(
         List<String> invited,

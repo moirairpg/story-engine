@@ -1,7 +1,7 @@
 package me.moirai.storyengine.core.application.command;
 
-import me.moirai.storyengine.common.annotation.CommandHandler;
-import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
+import es.thalesalv.commons.cqs.annotation.CommandHandler;
+import es.thalesalv.commons.cqs.command.AbstractCommandHandler;
 import me.moirai.storyengine.core.port.inbound.GenerateImage;
 import me.moirai.storyengine.core.port.outbound.ai.ImageGenerationPort;
 

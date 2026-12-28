@@ -8,8 +8,8 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import es.thalesalv.commons.core.util.Functions;
 import me.moirai.storyengine.common.enums.CharacterClass;
-import me.moirai.storyengine.common.util.Functions;
 import me.moirai.storyengine.core.port.outbound.adventure.AdventureRosterReader;
 import me.moirai.storyengine.core.port.outbound.adventure.AdventureMembershipSummaryRow;
 import me.moirai.storyengine.core.port.outbound.adventure.CharacterAdventureSummaryRow;

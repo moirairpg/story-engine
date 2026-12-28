@@ -5,9 +5,9 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 import java.util.Locale;
 import java.util.Set;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @Embeddable
 public final class Username {
@@ -36,23 +36,23 @@ public final class Username {
     private Username(String name) {
 
         if (isBlank(name)) {
-            throw new BusinessRuleViolationException(REQUIRED);
+            throw new BusinessException(REQUIRED);
         }
 
         if (name.length() < MIN_LENGTH || name.length() > MAX_LENGTH) {
-            throw new BusinessRuleViolationException(LENGTH_INVALID);
+            throw new BusinessException(LENGTH_INVALID);
         }
 
         if (!name.matches(ALLOWED_CHARACTERS)) {
-            throw new BusinessRuleViolationException(CHARSET_INVALID);
+            throw new BusinessException(CHARSET_INVALID);
         }
 
         if (name.contains(CONSECUTIVE_PERIODS)) {
-            throw new BusinessRuleViolationException(PERIODS_INVALID);
+            throw new BusinessException(PERIODS_INVALID);
         }
 
         if (RESERVED_NAMES.contains(name.toLowerCase(Locale.ROOT))) {
-            throw new BusinessRuleViolationException(RESERVED);
+            throw new BusinessException(RESERVED);
         }
 
         this.name = name;

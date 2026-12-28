@@ -15,9 +15,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import es.thalesalv.commons.authorization.AuthorizationContext;
 import me.moirai.storyengine.common.enums.Role;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
 import me.moirai.storyengine.common.enums.NotificationType;
 import me.moirai.storyengine.core.port.inbound.notification.NotificationBasicData;
 import me.moirai.storyengine.core.port.outbound.notification.NotificationBasicDataReader;
@@ -27,6 +28,9 @@ class ViewNotificationAuthorizerTest {
 
     @Mock
     private NotificationBasicDataReader reader;
+
+    @Mock
+    private AuthenticatedUserProvider authenticatedUserProvider;
 
     @InjectMocks
     private ViewNotificationAuthorizer authorizer;
@@ -168,6 +172,7 @@ class ViewNotificationAuthorizerTest {
     }
 
     private AuthorizationContext contextWith(UUID notificationId, MoiraiPrincipal principal) {
-        return new AuthorizationContext(principal, Map.of("notificationId", notificationId));
+        when(authenticatedUserProvider.getAuthenticatedUser()).thenReturn(principal);
+        return new AuthorizationContext(Map.of("notificationId", notificationId));
     }
 }

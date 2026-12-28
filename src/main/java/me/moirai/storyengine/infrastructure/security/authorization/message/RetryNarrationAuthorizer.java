@@ -2,32 +2,36 @@ package me.moirai.storyengine.infrastructure.security.authorization.message;
 
 import org.springframework.stereotype.Component;
 
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
+import es.thalesalv.commons.authorization.AuthorizationContext;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
-import me.moirai.storyengine.common.security.authorization.OperationAuthorizer;
+import me.moirai.storyengine.common.security.authorization.MoiraiOperationAuthorizer;
 import me.moirai.storyengine.core.port.outbound.adventure.AdventureAuthorizationReader;
 import me.moirai.storyengine.core.port.outbound.adventure.AdventureReader;
 import me.moirai.storyengine.core.port.outbound.message.MessageAuthorizationReader;
 
 @Component
-public class RetryNarrationAuthorizer implements OperationAuthorizer {
+public class RetryNarrationAuthorizer implements MoiraiOperationAuthorizer {
 
     private final AdventureAuthorizationReader adventureAuthorizationReader;
     private final AdventureReader adventureReader;
     private final MessageAuthorizationReader messageAuthorizationReader;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
 
     public RetryNarrationAuthorizer(
             AdventureAuthorizationReader adventureAuthorizationReader,
             AdventureReader adventureReader,
-            MessageAuthorizationReader messageAuthorizationReader) {
+            MessageAuthorizationReader messageAuthorizationReader,
+            AuthenticatedUserProvider authenticatedUserProvider) {
 
         this.adventureAuthorizationReader = adventureAuthorizationReader;
         this.adventureReader = adventureReader;
         this.messageAuthorizationReader = messageAuthorizationReader;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     @Override
-    public AuthorizationOperation getOperation() {
+    public String getOperation() {
         return AuthorizationOperation.RETRY_NARRATION;
     }
 
@@ -35,7 +39,7 @@ public class RetryNarrationAuthorizer implements OperationAuthorizer {
     public boolean authorize(AuthorizationContext context) {
 
         var adventureId = context.getFieldAsUuid("adventureId");
-        var principal = context.getPrincipal();
+        var principal = authenticatedUserProvider.getAuthenticatedUser();
 
         if (!adventureReader.getEnrolledPlayerIds(adventureId).contains(principal.publicId())) {
             return false;

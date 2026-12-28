@@ -2,24 +2,30 @@ package me.moirai.storyengine.infrastructure.security.authorization.world;
 
 import org.springframework.stereotype.Component;
 
+import es.thalesalv.commons.authorization.AuthorizationContext;
+import me.moirai.storyengine.common.security.authentication.AuthenticatedUserProvider;
 import me.moirai.storyengine.common.security.authentication.MoiraiPrincipal;
-import me.moirai.storyengine.common.security.authorization.AuthorizationContext;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
-import me.moirai.storyengine.common.security.authorization.OperationAuthorizer;
+import me.moirai.storyengine.common.security.authorization.MoiraiOperationAuthorizer;
 import me.moirai.storyengine.core.port.inbound.AssetPermissionsData;
 import me.moirai.storyengine.core.port.outbound.world.WorldAuthorizationReader;
 
 @Component
-public class DeleteWorldAuthorizer implements OperationAuthorizer {
+public class DeleteWorldAuthorizer implements MoiraiOperationAuthorizer {
 
     private final WorldAuthorizationReader reader;
+    private final AuthenticatedUserProvider authenticatedUserProvider;
 
-    public DeleteWorldAuthorizer(WorldAuthorizationReader reader) {
+    public DeleteWorldAuthorizer(
+            WorldAuthorizationReader reader,
+            AuthenticatedUserProvider authenticatedUserProvider) {
+
         this.reader = reader;
+        this.authenticatedUserProvider = authenticatedUserProvider;
     }
 
     @Override
-    public AuthorizationOperation getOperation() {
+    public String getOperation() {
         return AuthorizationOperation.DELETE_WORLD;
     }
 
@@ -27,7 +33,7 @@ public class DeleteWorldAuthorizer implements OperationAuthorizer {
     public boolean authorize(AuthorizationContext context) {
 
         var worldId = context.getFieldAsUuid("worldId");
-        var principal = context.getPrincipal();
+        var principal = authenticatedUserProvider.getAuthenticatedUser();
 
         return reader.getAuthorizationData(worldId)
                 .map(authData -> isOwner(authData, principal))

@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import es.thalesalv.commons.cqs.query.QueryRunner;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import me.moirai.storyengine.common.cqs.query.QueryRunner;
 import me.moirai.storyengine.common.web.SecurityContextAware;
 import me.moirai.storyengine.core.port.inbound.tokenize.TokenizeInput;
 import me.moirai.storyengine.core.port.inbound.tokenize.TokenizeResult;

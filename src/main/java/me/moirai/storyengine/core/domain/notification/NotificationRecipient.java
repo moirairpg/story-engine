@@ -1,5 +1,6 @@
 package me.moirai.storyengine.core.domain.notification;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -7,7 +8,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @Entity
 @Table(name = "notification_recipient")
@@ -64,11 +64,11 @@ public class NotificationRecipient {
         public NotificationRecipient build() {
 
             if (notification == null) {
-                throw new BusinessRuleViolationException("Notification is required");
+                throw new BusinessException("Notification is required");
             }
 
             if (userId == null) {
-                throw new BusinessRuleViolationException("User ID is required");
+                throw new BusinessException("User ID is required");
             }
 
             return new NotificationRecipient(this);

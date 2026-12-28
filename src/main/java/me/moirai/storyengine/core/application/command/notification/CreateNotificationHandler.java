@@ -6,11 +6,11 @@ import java.util.stream.Collectors;
 
 import org.springframework.context.ApplicationEventPublisher;
 
-import me.moirai.storyengine.common.annotation.Authorize;
-import me.moirai.storyengine.common.annotation.CommandHandler;
-import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
+import es.thalesalv.commons.authorization.annotation.Authorize;
+import es.thalesalv.commons.core.exception.NotFoundException;
+import es.thalesalv.commons.cqs.annotation.CommandHandler;
+import es.thalesalv.commons.cqs.command.AbstractCommandHandler;
 import me.moirai.storyengine.common.enums.NotificationType;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.application.event.notification.NotificationCreatedEvent;
 import me.moirai.storyengine.core.domain.notification.Notification;

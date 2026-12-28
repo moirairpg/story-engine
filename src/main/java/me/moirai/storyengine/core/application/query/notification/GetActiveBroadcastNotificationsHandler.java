@@ -2,8 +2,8 @@ package me.moirai.storyengine.core.application.query.notification;
 
 import java.util.List;
 
-import me.moirai.storyengine.common.annotation.QueryHandler;
-import me.moirai.storyengine.common.cqs.query.AbstractQueryHandler;
+import es.thalesalv.commons.cqs.annotation.QueryHandler;
+import es.thalesalv.commons.cqs.query.AbstractQueryHandler;
 import me.moirai.storyengine.core.port.inbound.notification.GetActiveBroadcastNotifications;
 import me.moirai.storyengine.core.port.inbound.notification.NotificationDetails;
 import me.moirai.storyengine.core.port.outbound.notification.ActiveBroadcastNotificationReader;

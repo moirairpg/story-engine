@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import com.fasterxml.uuid.Generators;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -14,7 +15,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import me.moirai.storyengine.common.domain.Asset;
 import me.moirai.storyengine.common.enums.InvitationStatus;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @Entity
 @Table(name = "adventure_invitation")
@@ -87,7 +87,7 @@ public class Invitation extends Asset {
     public void accept() {
 
         if (status != InvitationStatus.PENDING) {
-            throw new BusinessRuleViolationException("Invitation has already been answered");
+            throw new BusinessException("Invitation has already been answered");
         }
 
         this.status = InvitationStatus.ACCEPTED;
@@ -96,7 +96,7 @@ public class Invitation extends Asset {
     public void decline() {
 
         if (status != InvitationStatus.PENDING) {
-            throw new BusinessRuleViolationException("Invitation has already been answered");
+            throw new BusinessException("Invitation has already been answered");
         }
 
         this.status = InvitationStatus.DECLINED;
@@ -132,15 +132,15 @@ public class Invitation extends Asset {
         public Invitation build() {
 
             if (adventureId == null) {
-                throw new BusinessRuleViolationException("Invitation must belong to an adventure");
+                throw new BusinessException("Invitation must belong to an adventure");
             }
 
             if (userId == null) {
-                throw new BusinessRuleViolationException("Invitation must have a recipient");
+                throw new BusinessException("Invitation must have a recipient");
             }
 
             if (inviterId == null) {
-                throw new BusinessRuleViolationException("Invitation must have an inviter");
+                throw new BusinessException("Invitation must have an inviter");
             }
 
             return new Invitation(this);

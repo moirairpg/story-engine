@@ -2,8 +2,8 @@ package me.moirai.storyengine.core.port.inbound.userdetails;
 
 import java.util.List;
 
-import me.moirai.storyengine.common.cqs.command.Command;
-import me.moirai.storyengine.common.util.Functions;
+import es.thalesalv.commons.core.util.Functions;
+import es.thalesalv.commons.cqs.command.Command;
 
 public record UpdateUsersActiveState(
         List<String> usernames,

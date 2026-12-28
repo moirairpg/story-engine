@@ -13,6 +13,7 @@ import org.hibernate.type.SqlTypes;
 
 import com.fasterxml.uuid.Generators;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -27,7 +28,6 @@ import me.moirai.storyengine.common.domain.Asset;
 import me.moirai.storyengine.common.enums.NotificationLevel;
 import me.moirai.storyengine.common.enums.NotificationStatus;
 import me.moirai.storyengine.common.enums.NotificationType;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @Entity
 @Table(name = "notification")
@@ -165,7 +165,7 @@ public class Notification extends Asset {
     public void markAsRead(Long userId) {
 
         if (type == NotificationType.BROADCAST && level == NotificationLevel.URGENT) {
-            throw new BusinessRuleViolationException(CANNOT_DISMISS_URGENT_BROADCAST);
+            throw new BusinessException(CANNOT_DISMISS_URGENT_BROADCAST);
         }
 
         reads.add(NotificationRead.builder()
@@ -235,23 +235,23 @@ public class Notification extends Asset {
         public Notification build() {
 
             if (message == null || message.isBlank()) {
-                throw new BusinessRuleViolationException("Notification message cannot be null or empty");
+                throw new BusinessException("Notification message cannot be null or empty");
             }
 
             if (type == null) {
-                throw new BusinessRuleViolationException("Notification type cannot be null");
+                throw new BusinessException("Notification type cannot be null");
             }
 
             if (type != NotificationType.GAME && level == null) {
-                throw new BusinessRuleViolationException("Non-GAME notifications require a level");
+                throw new BusinessException("Non-GAME notifications require a level");
             }
 
             if (type == NotificationType.SYSTEM && recipientUserIds.isEmpty()) {
-                throw new BusinessRuleViolationException("SYSTEM notifications require at least one recipient");
+                throw new BusinessException("SYSTEM notifications require at least one recipient");
             }
 
             if (type != NotificationType.SYSTEM && !recipientUserIds.isEmpty()) {
-                throw new BusinessRuleViolationException("Only SYSTEM notifications can have recipients");
+                throw new BusinessException("Only SYSTEM notifications can have recipients");
             }
 
             var notification = new Notification(this);

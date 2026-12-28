@@ -1,8 +1,8 @@
 package me.moirai.storyengine.common.domain;
 
+import es.thalesalv.commons.core.exception.BusinessException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
-import me.moirai.storyengine.common.exception.BusinessRuleViolationException;
 
 @Embeddable
 public record Narrator(
@@ -11,7 +11,7 @@ public record Narrator(
 
     public Narrator {
         if (narratorPersonality == null && narratorName != null) {
-            throw new BusinessRuleViolationException(
+            throw new BusinessException(
                     "Narrator name cannot be set without a personality");
         }
 

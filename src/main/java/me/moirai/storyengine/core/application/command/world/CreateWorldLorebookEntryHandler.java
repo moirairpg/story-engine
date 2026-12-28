@@ -1,10 +1,10 @@
 package me.moirai.storyengine.core.application.command.world;
 
+import es.thalesalv.commons.authorization.annotation.Authorize;
+import es.thalesalv.commons.core.exception.NotFoundException;
+import es.thalesalv.commons.cqs.annotation.CommandHandler;
+import es.thalesalv.commons.cqs.command.AbstractCommandHandler;
 import io.micrometer.common.util.StringUtils;
-import me.moirai.storyengine.common.annotation.Authorize;
-import me.moirai.storyengine.common.annotation.CommandHandler;
-import me.moirai.storyengine.common.cqs.command.AbstractCommandHandler;
-import me.moirai.storyengine.common.exception.NotFoundException;
 import me.moirai.storyengine.common.security.authorization.AuthorizationOperation;
 import me.moirai.storyengine.core.domain.world.World;
 import me.moirai.storyengine.core.domain.world.WorldLorebookEntry;

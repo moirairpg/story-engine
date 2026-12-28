@@ -3,11 +3,11 @@ package me.moirai.storyengine.core.port.inbound.adventure;
 import java.util.Set;
 import java.util.UUID;
 
-import me.moirai.storyengine.common.cqs.command.Command;
+import es.thalesalv.commons.core.util.Functions;
+import es.thalesalv.commons.cqs.command.Command;
 import me.moirai.storyengine.common.dto.PermissionDto;
 import me.moirai.storyengine.common.enums.Moderation;
 import me.moirai.storyengine.common.enums.Visibility;
-import me.moirai.storyengine.common.util.Functions;
 
 public record CreateAdventure(
         String name,
