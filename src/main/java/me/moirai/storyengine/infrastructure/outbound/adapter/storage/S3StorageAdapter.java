@@ -14,16 +14,16 @@ public class S3StorageAdapter implements StoragePort {
 
     private final S3Client s3Client;
     private final String bucket;
-    private final String endpoint;
+    private final String publicEndpoint;
 
     public S3StorageAdapter(
             S3Client s3Client,
             @Value("${moirai.storage.bucket}") String bucket,
-            @Value("${moirai.storage.endpoint}") String endpoint) {
+            @Value("${moirai.storage.public-endpoint}") String publicEndpoint) {
 
         this.s3Client = s3Client;
         this.bucket = bucket;
-        this.endpoint = endpoint;
+        this.publicEndpoint = publicEndpoint;
     }
 
     @Override
@@ -57,6 +57,6 @@ public class S3StorageAdapter implements StoragePort {
             return null;
         }
 
-        return endpoint + "/" + bucket + "/" + key;
+        return publicEndpoint + "/" + bucket + "/" + key;
     }
 }

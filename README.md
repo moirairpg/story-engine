@@ -42,7 +42,7 @@ Then sign in from the web UI as `alice`, `bob` or `carol`, who is an admin (the 
 You will need your OpenAI API key and, outside local development, your Discord OAuth2 client ID and secret and your Discord bot token.
 
 ### Registry token
-The engine depends on the `java-commons` libraries, which are published to a private GitLab Maven registry. Building the engine, from source or with Docker, needs a deploy token for that registry in the `GITLAB_MAVEN_TOKEN` environment variable. Never write the token itself into a file.
+The engine depends on the `java-commons` libraries, which are published to a private GitLab Maven registry. Building the engine from source needs a deploy token for that registry in the `GITLAB_MAVEN_TOKEN` environment variable. Running it with Docker doesn't. Never write the token itself into a file.
 
 ### Building
 1. Clone the repo
@@ -60,6 +60,7 @@ The engine depends on the `java-commons` libraries, which are published to a pri
     - `POSTGRES_HOST`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` — your PostgreSQL connection details
     - `QDRANT_HOST`, `QDRANT_PORT` — your Qdrant instance details
     - `S3_ENDPOINT`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `S3_BUCKET`, `S3_REGION` — your S3 storage details
+    - `S3_PUBLIC_ENDPOINT` — the address browsers load images from, only when it differs from `S3_ENDPOINT`
 3. Start the infrastructure with `docker compose -f docker-compose-infrastructure.yaml up -d`, or bring your own
 4. Set `GITLAB_MAVEN_TOKEN` and compile with `mvn clean install -s .github/maven-settings.xml`, which reads the token from that variable. To use plain `mvn clean install`, add the `gitlab-maven` server from `.github/maven-settings.xml` to your own `~/.m2/settings.xml`
 5. Run the application. For local development, use the `local` profile:
@@ -73,8 +74,23 @@ The engine depends on the `java-commons` libraries, which are published to a pri
 1. Clone the repo
 2. Open `docker-compose.yaml.sample` and fill in your keys and tokens in the `environment` section, replacing all `CHANGE_THIS_VALUE` entries
 3. Save the modified file as `docker-compose.yaml`
-4. Set `GITLAB_MAVEN_TOKEN` in your shell. Compose passes it to the image build as a secret, and it is not stored in the image
-5. Run `docker-compose up` from the project root
+4. In your Discord application, register `http://localhost:5173/api/auth/signin/code` and `http://localhost:5173/api/auth/signup/code` as redirects
+5. Choose the version in the `image` lines of the `moirai` and `moirai-ui` services, the same kind for both:
+    - `latest` — the newest stable release
+    - `snapshot` — the newest development version, built from `develop`
+    - `X.X.X` — a specific release. The engine and the UI have their own version numbers
+6. Run `docker-compose up` from the project root, then open `http://localhost:5173`. Sign-in doesn't work from another device or through an IP address
+
+`docker/moirai-ui/nginx.conf` connects the UI to the engine in this setup. It is only for running MoirAI locally, so don't use it in a deployment.
+
+Docker doesn't update `latest` and `snapshot` by itself. To get the newest image, run `docker-compose pull` and then `docker-compose up` again.
+
+To run your own changes with Docker, build the jar first and copy it into an image, then use `moirai:local` in the `image` line:
+
+```bash
+mvn clean package -s .github/maven-settings.xml
+docker build --build-arg JAR_FILE=target/storyengine-X.X.X.jar -t moirai:local .
+```
 
 ## Features
 * AI-powered text adventure engine with context-aware generation
