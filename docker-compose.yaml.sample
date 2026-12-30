@@ -58,22 +58,36 @@ services:
       mc anonymous set public minio/moirai;
       exit 0;
       "
+  moirai-ui:
+    restart: always
+    container_name: moirai-ui
+    hostname: moirai-ui
+    # latest: newest stable release. snapshot: newest development version
+    image: ghcr.io/moirairpg/moirai-ui:latest
+    depends_on:
+      - moirai
+    networks:
+      - moirai_network
+    ports:
+      - "5173:80"
+    volumes:
+      - ./docker/moirai-ui/nginx.conf:/etc/nginx/conf.d/default.conf:ro
   moirai:
+    # Restarts until PostgreSQL, Qdrant and MinIO are ready
+    restart: always
     container_name: moirai
     hostname: moirai
-    image: moirai:latest
+    # Use the same tag as the UI
+    image: ghcr.io/moirairpg/storyengine:latest
     depends_on:
       - postgresql
+      - qdrant
+      - minio
     networks:
       - moirai_network
     ports:
       - "8081:8080"
       - "8000:8000"
-    build:
-      context: .
-      dockerfile: Dockerfile
-      secrets:
-        - gitlab_maven_token
     environment:
       POSTGRES_HOST: postgresql:5432
       POSTGRES_DB: moirai
@@ -82,6 +96,8 @@ services:
       QDRANT_HOST: qdrant
       QDRANT_PORT: "6334"
       S3_ENDPOINT: http://minio:9000
+      # The address the browser loads images from
+      S3_PUBLIC_ENDPOINT: http://localhost:9000
       S3_ACCESS_KEY: moirairpg
       S3_SECRET_KEY: moirairpg
       S3_BUCKET: moirai
@@ -90,8 +106,9 @@ services:
       DISCORD_BOT_CLIENT_ID: CHANGE_THIS_VALUE
       DISCORD_BOT_CLIENT_SECRET: CHANGE_THIS_VALUE
       DISCORD_BOT_TOKEN: CHANGE_THIS_VALUE
-      DISCORD_BOT_SIGNIN_REDIRECT_URL: http://localhost:8081/auth/signin/code
-      DISCORD_BOT_SIGNUP_REDIRECT_URL: http://localhost:8081/auth/signup/code
+      # Both addresses must be registered in your Discord application
+      DISCORD_BOT_SIGNIN_REDIRECT_URL: http://localhost:5173/api/auth/signin/code
+      DISCORD_BOT_SIGNUP_REDIRECT_URL: http://localhost:5173/api/auth/signup/code
       AUTHORIZE_URL: https://discord.com/oauth2/authorize
       AUTH_SUCCESS_REDIRECT_URL: http://localhost:5173/
       AUTH_FAIL_REDIRECT_URL: http://localhost:5173/auth/error
@@ -105,7 +122,3 @@ services:
 volumes:
   minio_data:
   postgresql_data:
-
-secrets:
-  gitlab_maven_token:
-    environment: GITLAB_MAVEN_TOKEN
